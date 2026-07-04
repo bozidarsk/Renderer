@@ -7,7 +7,7 @@ namespace GLFW;
 
 public static class Program
 {
-	private static unsafe ErrorCallback errorCallback = (code, message) => OnError?.Invoke(null, new(code, new string(message)));
+	private static readonly unsafe ErrorCallback errorCallback = (code, message) => OnError?.Invoke(null, new(code, new string(message)));
 	public static event ErrorEventHandler? OnError;
 
 	public static Platform Platform
@@ -19,6 +19,7 @@ public static class Program
 			[DllImport(GLFW_LIB)] static extern Platform glfwGetPlatform();
 		}
 	}
+
 	public static unsafe string Version
 	{
 		get

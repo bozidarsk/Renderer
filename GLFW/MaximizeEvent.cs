@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void MaximizeCallback(nint window, bool maximized);
+internal delegate void MaximizeCallback(WindowHandle window, bool maximized);
 
 public delegate void MaximizeEventHandler(object? sender, MaximizeEventArgs args);
 

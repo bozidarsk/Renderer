@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal unsafe delegate void DropCallback(nint window, int count, sbyte** paths);
+internal unsafe delegate void DropCallback(WindowHandle window, int count, sbyte** paths);
 
 public delegate void DropEventHandler(object? sender, DropEventArgs args);
 

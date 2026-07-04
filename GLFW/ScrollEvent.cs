@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void ScrollCallback(nint window, double x, double y);
+internal delegate void ScrollCallback(WindowHandle window, double x, double y);
 
 public delegate void ScrollEventHandler(object? sender, ScrollEventArgs args);
 

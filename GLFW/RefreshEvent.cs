@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void RefreshCallback(nint window);
+internal delegate void RefreshCallback(WindowHandle window);
 
 public delegate void RefreshEventHandler(object? sender, RefreshEventArgs args);
 

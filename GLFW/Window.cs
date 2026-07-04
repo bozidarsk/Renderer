@@ -1,11 +1,5 @@
-#pragma warning disable CS0649
-
 using System;
-using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Linq;
 
 using static GLFW.Constants;
 
@@ -13,63 +7,52 @@ namespace GLFW;
 
 public sealed class Window : IDisposable
 {
-	private readonly nint handle;
+	private readonly WindowHandle window;
+
+	internal WindowHandle Handle => window;
+	public nint NativeHandle => (nint)window; // since it may be required outside this project (for example creating a surface in vulkan)
+
+	public event KeyEventHandler? OnKey;
+	public event CharEventHandler? OnChar;
+	public event MouseButtonEventHandler? OnMouseButton;
+	public event CursorPositionEventHandler? OnCursorPosition;
+	public event CursorEnterEventHandler? OnCursorEnter;
+	public event ScrollEventHandler? OnScroll;
+	public event DropEventHandler? OnDrop;
+	public event PositionEventHandler? OnPosition;
+	public event SizeEventHandler? OnSize;
+	public event CloseEventHandler? OnClose;
+	public event RefreshEventHandler? OnRefresh;
+	public event FocusEventHandler? OnFocus;
+	public event IconifyEventHandler? OnIconify;
+	public event MaximizeEventHandler? OnMaximize;
+	public event ContentScaleEventHandler? OnContentScale;
+	public event FramebufferSizeEventHandler? OnFramebufferSize;
 
 	private readonly KeyCallback keyCallback;
-	public event KeyEventHandler? OnKey;
-
 	private readonly CharCallback charCallback;
-	public event CharEventHandler? OnChar;
-
 	private readonly MouseButtonCallback mouseButtonCallback;
-	public event MouseButtonEventHandler? OnMouseButton;
-
 	private readonly CursorPositionCallback cursorPositionCallback;
-	public event CursorPositionEventHandler? OnCursorPosition;
-
 	private readonly CursorEnterCallback cursorEnterCallback;
-	public event CursorEnterEventHandler? OnCursorEnter;
-
 	private readonly ScrollCallback scrollCallback;
-	public event ScrollEventHandler? OnScroll;
-
 	private readonly DropCallback dropCallback;
-	public event DropEventHandler? OnDrop;
-
 	private readonly PositionCallback positionCallback;
-	public event PositionEventHandler? OnPosition;
-
 	private readonly SizeCallback sizeCallback;
-	public event SizeEventHandler? OnSize;
-
 	private readonly CloseCallback closeCallback;
-	public event CloseEventHandler? OnClose;
-
 	private readonly RefreshCallback refreshCallback;
-	public event RefreshEventHandler? OnRefresh;
-
 	private readonly FocusCallback focusCallback;
-	public event FocusEventHandler? OnFocus;
-
 	private readonly IconifyCallback iconifyCallback;
-	public event IconifyEventHandler? OnIconify;
-
 	private readonly MaximizeCallback maximizeCallback;
-	public event MaximizeEventHandler? OnMaximize;
-
 	private readonly ContentScaleCallback contentScaleCallback;
-	public event ContentScaleEventHandler? OnContentScale;
-
 	private readonly FramebufferSizeCallback framebufferSizeCallback;
-	public event FramebufferSizeEventHandler? OnFramebufferSize;
 
 	public string Title
 	{
 		set
 		{
-			glfwSetWindowTitle(this, value);
+			glfwSetWindowTitle(window, value);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowTitle(nint window, string title);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowTitle(WindowHandle window, string title);
 		}
 	}
 
@@ -77,15 +60,15 @@ public sealed class Window : IDisposable
 	{
 		set
 		{
-			glfwSetWindowUserPointer(this, value);
+			glfwSetWindowUserPointer(window, value);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowUserPointer(nint window, nint pointer);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowUserPointer(WindowHandle window, nint pointer);
 		}
 		get
 		{
-			return glfwGetWindowUserPointer(this);
+			return glfwGetWindowUserPointer(window);
 
-			[DllImport(GLFW_LIB)] static extern nint glfwGetWindowUserPointer(nint window);
+			[DllImport(GLFW_LIB)] static extern nint glfwGetWindowUserPointer(WindowHandle window);
 		}
 	}
 
@@ -93,15 +76,15 @@ public sealed class Window : IDisposable
 	{
 		set
 		{
-			glfwSetWindowShouldClose(this, value);
+			glfwSetWindowShouldClose(window, value);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowShouldClose(nint window, bool shouldClose);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowShouldClose(WindowHandle window, bool shouldClose);
 		}
 		get
 		{
-			return glfwWindowShouldClose(this);
+			return glfwWindowShouldClose(window);
 
-			[DllImport(GLFW_LIB)] static extern bool glfwWindowShouldClose(nint window);
+			[DllImport(GLFW_LIB)] static extern bool glfwWindowShouldClose(WindowHandle window);
 		}
 	}
 
@@ -109,15 +92,15 @@ public sealed class Window : IDisposable
 	{
 		set
 		{
-			glfwSetWindowOpacity(this, value);
+			glfwSetWindowOpacity(window, value);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowOpacity(nint window, float opacity);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowOpacity(WindowHandle window, float opacity);
 		}
 		get
 		{
-			return glfwGetWindowOpacity(this);
+			return glfwGetWindowOpacity(window);
 
-			[DllImport(GLFW_LIB)] static extern float glfwGetWindowOpacity(nint window);
+			[DllImport(GLFW_LIB)] static extern float glfwGetWindowOpacity(WindowHandle window);
 		}
 	}
 
@@ -126,16 +109,16 @@ public sealed class Window : IDisposable
 		set
 		{
 			(int x, int y) = value;
-			glfwSetWindowPos(this, x, y);
+			glfwSetWindowPos(window, x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowPos(nint window, int x, int y);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowPos(WindowHandle window, int x, int y);
 		}
 		get
 		{
-			glfwGetWindowPos(this, out int x, out int y);
+			glfwGetWindowPos(window, out int x, out int y);
 			return (x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetWindowPos(nint window, out int x, out int y);
+			[DllImport(GLFW_LIB)] static extern void glfwGetWindowPos(WindowHandle window, out int x, out int y);
 		}
 	}
 
@@ -144,16 +127,16 @@ public sealed class Window : IDisposable
 		set
 		{
 			(int width, int height) = value;
-			glfwSetWindowSize(this, width, height);
+			glfwSetWindowSize(window, width, height);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowSize(nint window, int width, int height);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowSize(WindowHandle window, int width, int height);
 		}
 		get
 		{
-			glfwGetWindowSize(this, out int width, out int height);
+			glfwGetWindowSize(window, out int width, out int height);
 			return (width, height);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetWindowSize(nint window, out int width, out int height);
+			[DllImport(GLFW_LIB)] static extern void glfwGetWindowSize(WindowHandle window, out int width, out int height);
 		}
 	}
 
@@ -162,16 +145,16 @@ public sealed class Window : IDisposable
 		set
 		{
 			(double x, double y) = value;
-			glfwSetCursorPos(this, x, y);
+			glfwSetCursorPos(window, x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetCursorPos(nint window, double x, double y);
+			[DllImport(GLFW_LIB)] static extern void glfwSetCursorPos(WindowHandle window, double x, double y);
 		}
 		get
 		{
-			glfwGetCursorPos(this, out double x, out double y);
+			glfwGetCursorPos(window, out double x, out double y);
 			return (x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetCursorPos(nint window, out double x, out double y);
+			[DllImport(GLFW_LIB)] static extern void glfwGetCursorPos(WindowHandle window, out double x, out double y);
 		}
 	}
 
@@ -179,10 +162,10 @@ public sealed class Window : IDisposable
 	{
 		get
 		{
-			glfwGetFramebufferSize(this, out int width, out int height);
+			glfwGetFramebufferSize(window, out int width, out int height);
 			return (width, height);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetFramebufferSize(nint window, out int width, out int height);
+			[DllImport(GLFW_LIB)] static extern void glfwGetFramebufferSize(WindowHandle window, out int width, out int height);
 		}
 	}
 
@@ -190,10 +173,10 @@ public sealed class Window : IDisposable
 	{
 		get
 		{
-			glfwGetWindowContentScale(this, out float x, out float y);
+			glfwGetWindowContentScale(window, out float x, out float y);
 			return (x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetWindowContentScale(nint window, out float x, out float y);
+			[DllImport(GLFW_LIB)] static extern void glfwGetWindowContentScale(WindowHandle window, out float x, out float y);
 		}
 	}
 
@@ -201,15 +184,15 @@ public sealed class Window : IDisposable
 	{
 		set
 		{
-			glfwSetClipboardString(this, value);
+			glfwSetClipboardString(window, value);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetClipboardString(nint window, string text);
+			[DllImport(GLFW_LIB)] static extern void glfwSetClipboardString(WindowHandle window, string text);
 		}
 		get
 		{
-			return new(glfwGetClipboardString(this));
+			return new(glfwGetClipboardString(window));
 
-			[DllImport(GLFW_LIB)] static extern sbyte* glfwGetClipboardString(nint window);
+			[DllImport(GLFW_LIB)] static extern sbyte* glfwGetClipboardString(WindowHandle window);
 		}
 	}
 
@@ -217,9 +200,9 @@ public sealed class Window : IDisposable
 	{
 		set
 		{
-			glfwSetWindowIcon(this, 1, value);
+			glfwSetWindowIcon(window, 1, value.Handle);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetWindowIcon(nint window, int count, Image image);
+			[DllImport(GLFW_LIB)] static extern void glfwSetWindowIcon(WindowHandle window, int count, ImageHandle image);
 		}
 	}
 
@@ -227,9 +210,9 @@ public sealed class Window : IDisposable
 	{
 		set
 		{
-			glfwSetCursor(this, value);
+			glfwSetCursor(window, value.Handle);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetCursor(nint window, Cursor cursor);
+			[DllImport(GLFW_LIB)] static extern void glfwSetCursor(WindowHandle window, CursorHandle cursor);
 		}
 	}
 
@@ -237,110 +220,109 @@ public sealed class Window : IDisposable
 	{
 		get
 		{
-			return glfwGetWindowMonitor(this);
+			return new(glfwGetWindowMonitor(window));
 
-			[DllImport(GLFW_LIB)] static extern Monitor glfwGetWindowMonitor(nint window);
+			[DllImport(GLFW_LIB)] static extern MonitorHandle glfwGetWindowMonitor(WindowHandle window);
 		}
 	}
 
 	public void SetMonitor(Monitor monitor, int x, int y, int width, int height, int refreshRate)
 	{
-		glfwSetWindowMonitor(this, monitor, x, y, width, height, refreshRate);
+		glfwSetWindowMonitor(window, monitor.Handle, x, y, width, height, refreshRate);
 
-		[DllImport(GLFW_LIB)] static extern void glfwSetWindowMonitor(nint window, Monitor monitor, int x, int y, int width, int height, int refreshRate);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowMonitor(WindowHandle window, MonitorHandle monitor, int x, int y, int width, int height, int refreshRate);
 	}
 
 	public bool GetKey(KeyCode key)
 	{
-		return glfwGetKey(this, key);
+		return glfwGetKey(window, key);
 
-		[DllImport(GLFW_LIB)] static extern bool glfwGetKey(nint window, KeyCode key);
+		[DllImport(GLFW_LIB)] static extern bool glfwGetKey(WindowHandle window, KeyCode key);
 	}
 
 	public bool GetMouseButton(KeyCode button)
 	{
-		return glfwGetKey(this, button);
+		return glfwGetKey(window, button);
 
-		[DllImport(GLFW_LIB)] static extern bool glfwGetKey(nint window, KeyCode button);
+		[DllImport(GLFW_LIB)] static extern bool glfwGetKey(WindowHandle window, KeyCode button);
 	}
 
 	public void SetInputMode(InputMode mode, int value)
 	{
-		glfwSetInputMode(this, mode, value);
+		glfwSetInputMode(window, mode, value);
 
-		[DllImport(GLFW_LIB)] static extern void glfwSetInputMode(nint window, InputMode mode, int value);
+		[DllImport(GLFW_LIB)] static extern void glfwSetInputMode(WindowHandle window, InputMode mode, int value);
 	}
 
 	public int GetInputMode(InputMode mode)
 	{
-		return glfwGetInputMode(this, mode);
+		return glfwGetInputMode(window, mode);
 
-		[DllImport(GLFW_LIB)] static extern int glfwGetInputMode(nint window, InputMode mode);
+		[DllImport(GLFW_LIB)] static extern int glfwGetInputMode(WindowHandle window, InputMode mode);
 	}
 
 	public void SwapBuffers()
 	{
-		glfwSwapBuffers(this);
+		glfwSwapBuffers(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwSwapBuffers(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwSwapBuffers(WindowHandle window);
 	}
 
 	public void MakeCurrentContext()
 	{
-		glfwMakeContextCurrent(this);
+		glfwMakeContextCurrent(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwMakeContextCurrent(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwMakeContextCurrent(WindowHandle window);
 	}
 
 	public void Iconify()
 	{
-		glfwIconifyWindow(this);
+		glfwIconifyWindow(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwIconifyWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwIconifyWindow(WindowHandle window);
 	}
 
 	public void Restore()
 	{
-		glfwRestoreWindow(this);
+		glfwRestoreWindow(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwRestoreWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwRestoreWindow(WindowHandle window);
 	}
 
 	public void Maximize()
 	{
-		glfwMaximizeWindow(this);
+		glfwMaximizeWindow(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwMaximizeWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwMaximizeWindow(WindowHandle window);
 	}
 
 	public void Show()
 	{
-		glfwShowWindow(this);
+		glfwShowWindow(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwShowWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwShowWindow(WindowHandle window);
 	}
 
 	public void Hide()
 	{
-		glfwHideWindow(this);
+		glfwHideWindow(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwHideWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwHideWindow(WindowHandle window);
 	}
 
 	public void Focus()
 	{
-		glfwFocusWindow(this);
+		glfwFocusWindow(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwFocusWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwFocusWindow(WindowHandle window);
 	}
 
 	public void RequestAttention()
 	{
-		glfwRequestWindowAttention(this);
+		glfwRequestWindowAttention(window);
 
-		[DllImport(GLFW_LIB)] static extern void glfwRequestWindowAttention(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwRequestWindowAttention(WindowHandle window);
 	}
-
 
 	public static void ResetHints()
 	{
@@ -365,45 +347,27 @@ public sealed class Window : IDisposable
 
 	public void Dispose()
 	{
-		glfwSetKeyCallback(this, null);
-		glfwSetCharCallback(this, null);
-		glfwSetMouseButtonCallback(this, null);
-		glfwSetCursorPosCallback(this, null);
-		glfwSetCursorEnterCallback(this, null);
-		glfwSetScrollCallback(this, null);
-		glfwSetDropCallback(this, null);
-		glfwSetWindowPosCallback(this, null);
-		glfwSetWindowSizeCallback(this, null);
-		glfwSetWindowCloseCallback(this, null);
-		glfwSetWindowRefreshCallback(this, null);
-		glfwSetWindowFocusCallback(this, null);
-		glfwSetWindowIconifyCallback(this, null);
-		glfwSetWindowMaximizeCallback(this, null);
-		glfwSetWindowContentScaleCallback(this, null);
-		glfwSetFramebufferSizeCallback(this, null);
+		glfwDestroyWindow(window);
 
-		glfwDestroyWindow(this);
-
-		[DllImport(GLFW_LIB)] static extern void glfwDestroyWindow(nint window);
+		[DllImport(GLFW_LIB)] static extern void glfwDestroyWindow(WindowHandle window);
 	}
 
-	public static bool operator ==(Window a, Window b) => a.handle == b.handle;
-	public static bool operator !=(Window a, Window b) => a.handle != b.handle;
-	public override bool Equals(object? other) => (other is Window x) ? x.handle == handle : false;
-
-	public static implicit operator nint(Window x) => x.handle;
-
-	public override string ToString() => handle.ToString();
-	public override int GetHashCode() => handle.GetHashCode();
+	public override string ToString() => window.ToString();
 
 	public unsafe Window(int width, int height, string title = "Managed GLFW Window", Monitor? monitor = null, Window? share = null)
 	{
-		handle = glfwCreateWindow(
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (title == null)
+			throw new ArgumentNullException();
+
+		this.window = glfwCreateWindow(
 			width,
 			height,
 			title,
-			(monitor is Monitor m) ? m : default,
-			(share is Window w) ? (nint)w : default
+			(monitor != null) ? monitor.Handle : default,
+			(share != null) ? share.Handle : default
 		);
 
 		keyCallback = (window, key, scancode, state, modifiers) => OnKey?.Invoke(this, new(key, scancode, state, modifiers));
@@ -412,7 +376,15 @@ public sealed class Window : IDisposable
 		cursorPositionCallback = (window, x, y) => OnCursorPosition?.Invoke(this, new(x, y));
 		cursorEnterCallback = (window, entered) => OnCursorEnter?.Invoke(this, new(entered));
 		scrollCallback = (window, x, y) => OnScroll?.Invoke(this, new(x, y));
-		dropCallback = (window, count, paths) => OnDrop?.Invoke(this, new(new ReadOnlySpan<nint>(paths, count).ToImmutableArray().Select(x => new string((sbyte*)x)).ToArray()));
+		dropCallback = (window, count, paths) =>
+		{
+			var strings = new string[count];
+
+			for (int i = 0; i < strings.Length; i++)
+				strings[i] = new(paths[i]);
+
+			OnDrop?.Invoke(this, new(strings));
+		};
 		positionCallback = (window, x, y) => OnPosition?.Invoke(this, new(x, y));
 		sizeCallback = (window, width, height) => OnSize?.Invoke(this, new(width, height));
 		closeCallback = (window) => OnClose?.Invoke(this, new());
@@ -423,40 +395,40 @@ public sealed class Window : IDisposable
 		contentScaleCallback = (window, x, y) => OnContentScale?.Invoke(this, new(x, y));
 		framebufferSizeCallback = (window, width, height) => OnFramebufferSize?.Invoke(this, new(width, height));
 
-		glfwSetKeyCallback(this, keyCallback);
-		glfwSetCharCallback(this, charCallback);
-		glfwSetMouseButtonCallback(this, mouseButtonCallback);
-		glfwSetCursorPosCallback(this, cursorPositionCallback);
-		glfwSetCursorEnterCallback(this, cursorEnterCallback);
-		glfwSetScrollCallback(this, scrollCallback);
-		glfwSetDropCallback(this, dropCallback);
-		glfwSetWindowPosCallback(this, positionCallback);
-		glfwSetWindowSizeCallback(this, sizeCallback);
-		glfwSetWindowCloseCallback(this, closeCallback);
-		glfwSetWindowRefreshCallback(this, refreshCallback);
-		glfwSetWindowFocusCallback(this, focusCallback);
-		glfwSetWindowIconifyCallback(this, iconifyCallback);
-		glfwSetWindowMaximizeCallback(this, maximizeCallback);
-		glfwSetWindowContentScaleCallback(this, contentScaleCallback);
-		glfwSetFramebufferSizeCallback(this, framebufferSizeCallback);
+		glfwSetKeyCallback(window, keyCallback);
+		glfwSetCharCallback(window, charCallback);
+		glfwSetMouseButtonCallback(window, mouseButtonCallback);
+		glfwSetCursorPosCallback(window, cursorPositionCallback);
+		glfwSetCursorEnterCallback(window, cursorEnterCallback);
+		glfwSetScrollCallback(window, scrollCallback);
+		glfwSetDropCallback(window, dropCallback);
+		glfwSetWindowPosCallback(window, positionCallback);
+		glfwSetWindowSizeCallback(window, sizeCallback);
+		glfwSetWindowCloseCallback(window, closeCallback);
+		glfwSetWindowRefreshCallback(window, refreshCallback);
+		glfwSetWindowFocusCallback(window, focusCallback);
+		glfwSetWindowIconifyCallback(window, iconifyCallback);
+		glfwSetWindowMaximizeCallback(window, maximizeCallback);
+		glfwSetWindowContentScaleCallback(window, contentScaleCallback);
+		glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
 
-		[DllImport(GLFW_LIB)] static extern nint glfwCreateWindow(int width, int height, string title, Monitor monitor, nint share);
+		[DllImport(GLFW_LIB)] static extern void glfwSetKeyCallback(WindowHandle window, KeyCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetCharCallback(WindowHandle window, CharCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetMouseButtonCallback(WindowHandle window, MouseButtonCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetCursorPosCallback(WindowHandle window, CursorPositionCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetCursorEnterCallback(WindowHandle window, CursorEnterCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetScrollCallback(WindowHandle window, ScrollCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetDropCallback(WindowHandle window, DropCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowPosCallback(WindowHandle window, PositionCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowSizeCallback(WindowHandle window, SizeCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowCloseCallback(WindowHandle window, CloseCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowRefreshCallback(WindowHandle window, RefreshCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowFocusCallback(WindowHandle window, FocusCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowIconifyCallback(WindowHandle window, IconifyCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowMaximizeCallback(WindowHandle window, MaximizeCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetWindowContentScaleCallback(WindowHandle window, ContentScaleCallback? callback);
+		[DllImport(GLFW_LIB)] static extern void glfwSetFramebufferSizeCallback(WindowHandle window, FramebufferSizeCallback? callback);
+
+		[DllImport(GLFW_LIB)] static extern WindowHandle glfwCreateWindow(int width, int height, string title, MonitorHandle monitor, WindowHandle share);
 	}
-
-	[DllImport(GLFW_LIB)] static extern void glfwSetKeyCallback(nint window, KeyCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetCharCallback(nint window, CharCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetMouseButtonCallback(nint window, MouseButtonCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetCursorPosCallback(nint window, CursorPositionCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetCursorEnterCallback(nint window, CursorEnterCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetScrollCallback(nint window, ScrollCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetDropCallback(nint window, DropCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowPosCallback(nint window, PositionCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowSizeCallback(nint window, SizeCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowCloseCallback(nint window, CloseCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowRefreshCallback(nint window, RefreshCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowFocusCallback(nint window, FocusCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowIconifyCallback(nint window, IconifyCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowMaximizeCallback(nint window, MaximizeCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetWindowContentScaleCallback(nint window, ContentScaleCallback? callback);
-	[DllImport(GLFW_LIB)] static extern void glfwSetFramebufferSizeCallback(nint window, FramebufferSizeCallback? callback);
 }

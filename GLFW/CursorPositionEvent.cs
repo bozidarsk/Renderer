@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void CursorPositionCallback(nint window, double x, double y);
+internal delegate void CursorPositionCallback(WindowHandle window, double x, double y);
 
 public delegate void CursorPositionEventHandler(object? sender, CursorPositionEventArgs args);
 

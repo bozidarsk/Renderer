@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void ContentScaleCallback(nint window, float x, float y);
+internal delegate void ContentScaleCallback(WindowHandle window, float x, float y);
 
 public delegate void ContentScaleEventHandler(object? sender, ContentScaleEventArgs args);
 

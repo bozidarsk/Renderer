@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void FramebufferSizeCallback(nint window, int width, int height);
+internal delegate void FramebufferSizeCallback(WindowHandle window, int width, int height);
 
 public delegate void FramebufferSizeEventHandler(object? sender, FramebufferSizeEventArgs args);
 

@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void FocusCallback(nint window, bool focused);
+internal delegate void FocusCallback(WindowHandle window, bool focused);
 
 public delegate void FocusEventHandler(object? sender, FocusEventArgs args);
 

@@ -1,24 +1,23 @@
-#pragma warning disable CS0649
-
-using System.Collections.Generic;
+using System;
 using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
 using static GLFW.Constants;
 
 namespace GLFW;
 
-public readonly struct Monitor
+public sealed class Monitor
 {
-	private readonly nint handle;
+	private readonly MonitorHandle monitor;
+
+	internal MonitorHandle Handle => monitor;
 
 	public unsafe string Name
 	{
 		get
 		{
-			return new(glfwGetMonitorName(this));
+			return new(glfwGetMonitorName(monitor));
 
-			[DllImport(GLFW_LIB)] static extern sbyte* glfwGetMonitorName(Monitor monitor);
+			[DllImport(GLFW_LIB)] static extern sbyte* glfwGetMonitorName(MonitorHandle monitor);
 		}
 	}
 
@@ -26,10 +25,10 @@ public readonly struct Monitor
 	{
 		get
 		{
-			glfwGetMonitorPos(this, out int x, out int y);
+			glfwGetMonitorPos(monitor, out int x, out int y);
 			return (x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorPos(Monitor monitor, out int x, out int y);
+			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorPos(MonitorHandle monitor, out int x, out int y);
 		}
 	}
 
@@ -37,10 +36,10 @@ public readonly struct Monitor
 	{
 		get
 		{
-			glfwGetMonitorPhysicalSize(this, out int x, out int y);
+			glfwGetMonitorPhysicalSize(monitor, out int x, out int y);
 			return (x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorPhysicalSize(Monitor monitor, out int x, out int y);
+			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorPhysicalSize(MonitorHandle monitor, out int x, out int y);
 		}
 	}
 
@@ -48,10 +47,10 @@ public readonly struct Monitor
 	{
 		get
 		{
-			glfwGetMonitorContentSize(this, out float x, out float y);
+			glfwGetMonitorContentSize(monitor, out float x, out float y);
 			return (x, y);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorContentSize(Monitor monitor, out float x, out float y);
+			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorContentSize(MonitorHandle monitor, out float x, out float y);
 		}
 	}
 
@@ -59,10 +58,10 @@ public readonly struct Monitor
 	{
 		get
 		{
-			glfwGetMonitorWorkarea(this, out int x, out int y, out int width, out int height);
+			glfwGetMonitorWorkarea(monitor, out int x, out int y, out int width, out int height);
 			return (x, y, width, height);
 
-			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorWorkarea(Monitor monitor, out int x, out int y, out int width, out int height);
+			[DllImport(GLFW_LIB)] static extern void glfwGetMonitorWorkarea(MonitorHandle monitor, out int x, out int y, out int width, out int height);
 		}
 	}
 
@@ -70,15 +69,15 @@ public readonly struct Monitor
 	{
 		set
 		{
-			glfwSetMonitorUserPointer(this, value);
+			glfwSetMonitorUserPointer(monitor, value);
 
-			[DllImport(GLFW_LIB)] static extern void glfwSetMonitorUserPointer(Monitor monitor, nint pointer);
+			[DllImport(GLFW_LIB)] static extern void glfwSetMonitorUserPointer(MonitorHandle monitor, nint pointer);
 		}
 		get
 		{
-			return glfwGetMonitorUserPointer(this);
+			return glfwGetMonitorUserPointer(monitor);
 
-			[DllImport(GLFW_LIB)] static extern nint glfwGetMonitorUserPointer(Monitor monitor);
+			[DllImport(GLFW_LIB)] static extern nint glfwGetMonitorUserPointer(MonitorHandle monitor);
 		}
 	}
 
@@ -86,9 +85,9 @@ public readonly struct Monitor
 	{
 		get
 		{
-			return glfwGetPrimaryMonitor();
+			return new(glfwGetPrimaryMonitor());
 
-			[DllImport(GLFW_LIB)] static extern Monitor glfwGetPrimaryMonitor();
+			[DllImport(GLFW_LIB)] static extern MonitorHandle glfwGetPrimaryMonitor();
 		}
 	}
 
@@ -96,22 +95,19 @@ public readonly struct Monitor
 	{
 		get
 		{
-			Monitor* src = glfwGetMonitors(out int count);
-			var dest = new Monitor[count];
+			var span = new Span<MonitorHandle>(glfwGetMonitors(out int count), count);
+			var monitors = new Monitor[span.Length];
 
-			for (int i = 0; i < count; i++)
-				dest[i] = src[i];
+			for (int i = 0; i < monitors.Length; i++)
+				monitors[i] = new(span[i]);
 
-			return dest;
+			return monitors;
 
-			[DllImport(GLFW_LIB)] static extern Monitor* glfwGetMonitors(out int count);
+			[DllImport(GLFW_LIB)] static extern MonitorHandle* glfwGetMonitors(out int count);
 		}
 	}
 
-	public static bool operator ==(Monitor a, Monitor b) => a.handle == b.handle;
-	public static bool operator !=(Monitor a, Monitor b) => a.handle != b.handle;
-	public override bool Equals(object? other) => (other is Monitor x) ? x.handle == handle : false;
+	public override string ToString() => monitor.ToString();
 
-	public override string ToString() => this.Name;
-	public override int GetHashCode() => handle.GetHashCode();
+	internal Monitor(MonitorHandle monitor) => this.monitor = monitor;
 }

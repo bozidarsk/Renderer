@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void CursorEnterCallback(nint window, bool entered);
+internal delegate void CursorEnterCallback(WindowHandle window, bool entered);
 
 public delegate void CursorEnterEventHandler(object? sender, CursorEnterEventArgs args);
 

@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void CharCallback(nint window, uint codepoint);
+internal delegate void CharCallback(WindowHandle window, uint codepoint);
 
 public delegate void CharEventHandler(object? sender, CharEventArgs args);
 

@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void MouseButtonCallback(nint window, KeyCode button, KeyState state, KeyModifier modifiers);
+internal delegate void MouseButtonCallback(WindowHandle window, KeyCode button, KeyState state, KeyModifier modifiers);
 
 public delegate void MouseButtonEventHandler(object? sender, MouseButtonEventArgs args);
 

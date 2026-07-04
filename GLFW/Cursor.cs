@@ -1,5 +1,3 @@
-#pragma warning disable CS0649
-
 using System;
 using System.Runtime.InteropServices;
 
@@ -7,35 +5,34 @@ using static GLFW.Constants;
 
 namespace GLFW;
 
-public readonly struct Cursor : IDisposable
+public sealed class Cursor : IDisposable
 {
-	private readonly nint handle;
+	private readonly CursorHandle cursor;
+
+	internal CursorHandle Handle => cursor;
 
 	public void Dispose()
 	{
-		glfwDestroyCursor(this);
+		glfwDestroyCursor(cursor);
 
-		[DllImport(GLFW_LIB)] static extern void glfwDestroyCursor(Cursor cursor);
+		[DllImport(GLFW_LIB)] static extern void glfwDestroyCursor(CursorHandle cursor);
 	}
 
-	public static bool operator ==(Cursor a, Cursor b) => a.handle == b.handle;
-	public static bool operator !=(Cursor a, Cursor b) => a.handle != b.handle;
-	public override bool Equals(object? other) => (other is Cursor x) ? x.handle == handle : false;
-
-	public override string ToString() => handle.ToString();
-	public override int GetHashCode() => handle.GetHashCode();
+	public override string ToString() => cursor.ToString();
 
 	public Cursor(Image image, int xhot, int yhot)
 	{
-		this = glfwCreateCursor(image, xhot, yhot);
+		this.cursor = glfwCreateCursor(image.Handle, xhot, yhot);
 
-		[DllImport(GLFW_LIB)] static extern Cursor glfwCreateCursor(Image image, int xhot, int yhot);
+		[DllImport(GLFW_LIB)] static extern CursorHandle glfwCreateCursor(ImageHandle image, int xhot, int yhot);
 	}
 
 	public Cursor(CursorShape shape)
 	{
-		this = glfwCreateStandardCursor(shape);
+		this.cursor = glfwCreateStandardCursor(shape);
 
-		[DllImport(GLFW_LIB)] static extern Cursor glfwCreateStandardCursor(CursorShape shape);
+		[DllImport(GLFW_LIB)] static extern CursorHandle glfwCreateStandardCursor(CursorShape shape);
 	}
+
+	internal Cursor(CursorHandle cursor) => this.cursor = cursor;
 }

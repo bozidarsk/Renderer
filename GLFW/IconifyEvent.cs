@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void IconifyCallback(nint window, bool iconified);
+internal delegate void IconifyCallback(WindowHandle window, bool iconified);
 
 public delegate void IconifyEventHandler(object? sender, IconifyEventArgs args);
 

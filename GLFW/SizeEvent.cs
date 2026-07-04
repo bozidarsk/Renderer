@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void SizeCallback(nint window, int width, int height);
+internal delegate void SizeCallback(WindowHandle window, int width, int height);
 
 public delegate void SizeEventHandler(object? sender, SizeEventArgs args);
 

@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace GLFW;
 
 [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-internal delegate void PositionCallback(nint window, int x, int y);
+internal delegate void PositionCallback(WindowHandle window, int x, int y);
 
 public delegate void PositionEventHandler(object? sender, PositionEventArgs args);
 
