@@ -15,9 +15,9 @@ public sealed class Swapchain : IDisposable
 
 	internal SwapchainHandle Handle => swapchain;
 
-	public uint GetNextImage(Semaphore semaphore)
+	public uint GetNextImage(Semaphore? semaphore, Fence? fence)
 	{
-		Result result = vkAcquireNextImageKHR(device.Handle, swapchain, ulong.MaxValue, semaphore.Handle, default, out uint imageIndex);
+		Result result = vkAcquireNextImageKHR(device.Handle, swapchain, ulong.MaxValue, semaphore?.Handle ?? default, fence?.Handle ?? default, out uint imageIndex);
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return imageIndex;
