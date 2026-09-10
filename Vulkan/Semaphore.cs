@@ -13,6 +13,31 @@ public sealed class Semaphore : IDisposable
 
 	internal SemaphoreHandle Handle => semaphore;
 
+	public void Wait(ulong value)
+	{
+		using var waitInfo = new SemaphoreWaitInfo(
+			next: default,
+			flags: SemaphoreWaitFlags.Any,
+			semaphores: [this],
+			values: [value]
+		);
+
+		Result result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
+		if (result != Result.Success) throw new VulkanException(result);
+
+		[DllImport(VK_LIB)] static extern Result vkWaitSemaphores(DeviceHandle device, in SemaphoreWaitInfo waitInfo, ulong timeout);
+	}
+
+	public ulong GetCounterValue()
+	{
+		Result result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out ulong value);
+		if (result != Result.Success) throw new VulkanException(result);
+
+		return value;
+
+		[DllImport(VK_LIB)] static extern Result vkGetSemaphoreCounterValue(DeviceHandle device, SemaphoreHandle semaphore, out ulong value);
+	}
+
 	public string Name
 	{
 		set
