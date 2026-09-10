@@ -109,7 +109,7 @@ public sealed class CommandBuffer : IDisposable
 		[DllImport(VK_LIB)] static extern void vkCmdCopyBuffer(CommandBufferHandle commandBuffer, BufferHandle source, BufferHandle destination, uint regionCount, ref BufferCopy pRegions);
 	}
 
-	public void CopyBuffer(Buffer source, Buffer destination, DeviceSize size, params BufferCopy[] regions)
+	public void CopyBuffer(Buffer source, Buffer destination, params BufferCopy[] regions)
 	{
 		if (source == null || destination == null || regions == null)
 			throw new ArgumentNullException();
