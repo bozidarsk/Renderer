@@ -5,8 +5,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <NoWarn>$(DisableWarnings);CS8500</NoWarn>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -14,18 +12,5 @@
     <DefineConstants Condition="$([MSBuild]::IsOSPlatform('Linux'))">$(DefineConstants);LINUX</DefineConstants>
     <DefineConstants Condition="$([MSBuild]::IsOSPlatform('macOS'))">$(DefineConstants);MAC</DefineConstants>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Include="Renderer/**/*.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="Vulkan/Vulkan-cs.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Clipper2" Version="1.5.4" />
-    <PackageReference Include="System.IO.Hashing" Version="9.0.7" />
-  </ItemGroup>
 
 </Project>

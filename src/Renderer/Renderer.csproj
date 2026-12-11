@@ -5,8 +5,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <NoWarn>$(DisableWarnings);CS8500</NoWarn>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -16,11 +14,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Vulkan/**/*.cs" />
+    <ProjectReference Include="../Vulkan/Vulkan.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="GLFW/GLFW-cs.csproj" />
+    <PackageReference Include="Clipper2" Version="1.5.4" />
+    <PackageReference Include="System.IO.Hashing" Version="9.0.7" />
   </ItemGroup>
 
 </Project>

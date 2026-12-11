@@ -27,7 +27,7 @@ public class ShaderProgram : Asset
 	{
 		Environment = (TargetEnvironment.Vulkan, EnvironmentVersion.Vulkan13),
 		SPIRVVersion = SPIRVVersion.Version14,
-		IncludeDirectories = ["Renderer/Shaders"],
+		IncludeDirectories = ["Shaders"],
 		InvertY = true,
 		MacroDefinitions = new[]
 		{

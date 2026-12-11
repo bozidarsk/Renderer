@@ -173,7 +173,7 @@ public class Canvas : Panel
 		canvasTexture = new SceneObject(this.Scene,
 			new Transform(),
 			new MeshFilter(Mesh.CreateAsync<CanvasVertex>(vertices, indices).Result),
-			new MeshRenderer(new Material(shaders: ["Renderer/Shaders/canvas.vert.hlsl", "Renderer/Shaders/canvas.frag.hlsl"], uniforms: [new("texture0", typeof(Texture))]))
+			new MeshRenderer(new Material(shaders: ["Shaders/canvas.vert.hlsl", "Shaders/canvas.frag.hlsl"], uniforms: [new("texture0", typeof(Texture))]))
 		)
 		{ Layer = this.TextureLayer };
 

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Renderer/Renderer.csproj" DefaultStartup="true" />
+  <Project Path="src/Vulkan/Vulkan.csproj" />
+  <Project Path="src/GLFW/GLFW.csproj" />
+</Solution>
