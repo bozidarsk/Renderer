@@ -1,3 +1,0 @@
-[submodule "Vulkan"]
-	path = Vulkan
-	url = git@github.com:bozidarsk/Vulkan-cs
