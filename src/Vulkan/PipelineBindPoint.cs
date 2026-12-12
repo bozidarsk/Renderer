@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineBindPoint.html">VkPipelineBindPoint</see>
-///  - Specify the bind point of a pipeline object to a command buffer.
+/// Specify the bind point of a pipeline object to a command buffer.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineBindPoint.html">VkPipelineBindPoint</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum PipelineBindPoint : uint
 {
 	Graphics = 0,

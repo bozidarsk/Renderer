@@ -7,10 +7,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceKHR.html">VkSurfaceKHR</see>
-///  - Opaque handle to a surface object.
+/// Opaque handle to a surface object.
 /// </summary>
-/// <remarks>Provided by: VK_KHR_surface</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceKHR.html">VkSurfaceKHR</see></term>
+/// <description>Provided by: VK_KHR_surface</description>
+/// </item>
+/// </list>
+/// </remarks>
 public sealed class Surface : IDisposable
 {
 	private readonly SurfaceHandle surface;

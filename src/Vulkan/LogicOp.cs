@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkLogicOp.html">VkLogicOp</see>
-///  - Framebuffer logical operations.
+/// Framebuffer logical operations.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkLogicOp.html">VkLogicOp</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum LogicOp : uint
 {
 	Clear = 0,

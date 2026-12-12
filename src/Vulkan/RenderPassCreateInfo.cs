@@ -6,10 +6,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreateInfo.html">VkRenderPassCreateInfo</see>
-///  - Structure specifying parameters of a newly created render pass.
+/// Structure specifying parameters of a newly created render pass.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreateInfo.html">VkRenderPassCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct RenderPassCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.RenderPassCreateInfo;

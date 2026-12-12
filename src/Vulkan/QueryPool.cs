@@ -6,10 +6,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPool.html">VkQueryPool</see>
-///  - Opaque handle to a query pool object.
+/// Opaque handle to a query pool object.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPool.html">VkQueryPool</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public sealed class QueryPool : IDisposable
 {
 	private readonly QueryPoolHandle queryPool;

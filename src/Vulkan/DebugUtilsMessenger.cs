@@ -6,10 +6,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerEXT.html">VkDebugUtilsMessengerEXT</see>
-///  - Opaque handle to a debug messenger object.
+/// Opaque handle to a debug messenger object.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerEXT.html">VkDebugUtilsMessengerEXT</see></term>
+/// <description>Provided by: VK_EXT_debug_utils</description>
+/// </item>
+/// </list>
+/// </remarks>
 public sealed class DebugUtilsMessenger : IDisposable
 {
 	private readonly DebugUtilsMessengerHandle debugUtilsMessenger;

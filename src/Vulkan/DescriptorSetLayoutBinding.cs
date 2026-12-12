@@ -3,10 +3,16 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBinding.html">VkDescriptorSetLayoutBinding</see>
-///  - Structure specifying a descriptor set layout binding.
+/// Structure specifying a descriptor set layout binding.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBinding.html">VkDescriptorSetLayoutBinding</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DescriptorSetLayoutBinding
 {
 	public readonly uint Binding;

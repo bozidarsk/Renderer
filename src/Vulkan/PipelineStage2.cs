@@ -1,10 +1,20 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineStageFlags2.html">VkPipelineStageFlags2</see>
-///  - A 64-bit mask of pipeline stage flags.
+/// A 64-bit mask of pipeline stage flags.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineStageFlags2.html">VkPipelineStageFlags2</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineStageFlags2KHR.html">VkPipelineStageFlags2KHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum PipelineStage2 : ulong
 {

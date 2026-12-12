@@ -7,10 +7,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetAllocateInfo.html">VkDescriptorSetAllocateInfo</see>
-///  - Structure specifying the allocation parameters for descriptor sets.
+/// Structure specifying the allocation parameters for descriptor sets.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetAllocateInfo.html">VkDescriptorSetAllocateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DescriptorSetAllocateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetAllocateInfo;

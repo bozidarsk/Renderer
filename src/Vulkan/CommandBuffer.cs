@@ -8,10 +8,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBuffer.html">VkCommandBuffer</see>
-///  - Opaque handle to a command buffer object.
+/// Opaque handle to a command buffer object.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBuffer.html">VkCommandBuffer</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public sealed class CommandBuffer : IDisposable
 {
 	private readonly CommandBufferHandle commandBuffer;

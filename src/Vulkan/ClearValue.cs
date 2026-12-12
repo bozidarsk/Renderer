@@ -3,10 +3,16 @@ using System.Runtime.InteropServices;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkClearValue.html">VkClearValue</see>
-///  - Structure specifying a clear value.
+/// Structure specifying a clear value.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkClearValue.html">VkClearValue</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 [StructLayout(LayoutKind.Explicit)]
 public readonly struct ClearValue
 {

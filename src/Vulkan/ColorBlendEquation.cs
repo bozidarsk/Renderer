@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkColorBlendEquationEXT.html">VkColorBlendEquationEXT</see>
-///  - Structure specifying the color blend factors and operations for an attachment.
+/// Structure specifying the color blend factors and operations for an attachment.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkColorBlendEquationEXT.html">VkColorBlendEquationEXT</see></term>
+/// <description>Provided by: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ColorBlendEquation
 {
 	public readonly BlendFactor SourceColorBlendFactor;

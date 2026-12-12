@@ -6,10 +6,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerCreateInfoEXT.html">VkDebugUtilsMessengerCreateInfoEXT</see>
-///  - Structure specifying parameters of a newly created debug messenger.
+/// Structure specifying parameters of a newly created debug messenger.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerCreateInfoEXT.html">VkDebugUtilsMessengerCreateInfoEXT</see></term>
+/// <description>Provided by: VK_EXT_debug_utils</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DebugUtilsMessengerCreateInfo
 {
 	public readonly StructureType Type = StructureType.DebugUtilsMessengerCreateInfoExt;

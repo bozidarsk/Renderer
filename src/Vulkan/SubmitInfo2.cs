@@ -3,10 +3,20 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubmitInfo2.html">VkSubmitInfo2</see>
-///  - Structure specifying a queue submit operation.
+/// Structure specifying a queue submit operation.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubmitInfo2.html">VkSubmitInfo2</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubmitInfo2KHR.html">VkSubmitInfo2KHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SubmitInfo2 : IDisposable
 {
 	public readonly StructureType Type = StructureType.SubmitInfo2;

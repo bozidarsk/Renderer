@@ -7,10 +7,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineLayoutCreateInfo.html">VkPipelineLayoutCreateInfo</see>
-///  - Structure specifying the parameters of a newly created pipeline layout object.
+/// Structure specifying the parameters of a newly created pipeline layout object.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineLayoutCreateInfo.html">VkPipelineLayoutCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineLayoutCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineLayoutCreateInfo;

@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineShaderStageCreateFlagBits.html">VkPipelineShaderStageCreateFlagBits</see>
-///  - Bitmask controlling how a pipeline shader stage is created.
+/// Bitmask controlling how a pipeline shader stage is created.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineShaderStageCreateFlagBits.html">VkPipelineShaderStageCreateFlagBits</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum PipelineShaderStageCreateFlags : uint
 {

@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceType.html">VkPhysicalDeviceType</see>
-///  - Supported physical device types.
+/// Supported physical device types.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceType.html">VkPhysicalDeviceType</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum PhysicalDeviceType : int
 {
 	Other = 0,

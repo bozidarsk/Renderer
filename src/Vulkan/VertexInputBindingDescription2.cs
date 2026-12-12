@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkVertexInputBindingDescription2EXT.html">VkVertexInputBindingDescription2EXT</see>
-///  - Structure specifying the extended vertex input binding description.
+/// Structure specifying the extended vertex input binding description.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_vertex_input_dynamic_state, VK_EXT_shader_object</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkVertexInputBindingDescription2EXT.html">VkVertexInputBindingDescription2EXT</see></term>
+/// <description>Provided by: VK_EXT_vertex_input_dynamic_state, VK_EXT_shader_object</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct VertexInputBindingDescription2
 {
 	public readonly StructureType Type = StructureType.VertexInputBindingDescription2Ext;

@@ -5,10 +5,16 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsLabelEXT.html">VkDebugUtilsLabelEXT</see>
-///  - Specify parameters of a label region.
+/// Specify parameters of a label region.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsLabelEXT.html">VkDebugUtilsLabelEXT</see></term>
+/// <description>Provided by: VK_EXT_debug_utils</description>
+/// </item>
+/// </list>
+/// </remarks>
 public unsafe struct DebugUtilsLabel : IDisposable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsLabelExt;

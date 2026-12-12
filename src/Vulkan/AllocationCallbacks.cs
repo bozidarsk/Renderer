@@ -20,10 +20,16 @@ public delegate void InternalAllocationNotificationDelegate(nint userData, nuint
 public delegate void InternalFreeNotificationDelegate(nint userData, nuint size, InternalAllocationType allocationType, SystemAllocationScope allocationScope);
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAllocationCallbacks.html">VkAllocationCallbacks</see>
-///  - Structure containing callback function pointers for memory allocation.
+/// Structure containing callback function pointers for memory allocation.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAllocationCallbacks.html">VkAllocationCallbacks</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public sealed class AllocationCallbacks : IDisposable
 {
 	private readonly AllocationCallbacksHandle allocationCallbacks;

@@ -3,10 +3,16 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkApplicationInfo.html">VkApplicationInfo</see>
-///  - Structure specifying application information.
+/// Structure specifying application information.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkApplicationInfo.html">VkApplicationInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ApplicationInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.ApplicationInfo;

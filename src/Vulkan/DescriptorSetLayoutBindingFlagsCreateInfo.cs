@@ -3,10 +3,20 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBindingFlagsCreateInfo.html">VkDescriptorSetLayoutBindingFlagsCreateInfo</see>
-///  - Structure specifying creation flags for descriptor set layout bindings.
+/// Structure specifying creation flags for descriptor set layout bindings.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_2</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBindingFlagsCreateInfo.html">VkDescriptorSetLayoutBindingFlagsCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_2</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBindingFlagsCreateInfoEXT.html">VkDescriptorSetLayoutBindingFlagsCreateInfoEXT</see></term>
+/// <description>Provided by: VK_EXT_descriptor_indexing</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DescriptorSetLayoutBindingFlagsCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetLayoutBindingFlagsCreateInfo;

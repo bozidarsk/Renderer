@@ -8,10 +8,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainKHR.html">VkSwapchainKHR</see>
-///  - Opaque handle to a swapchain object.
+/// Opaque handle to a swapchain object.
 /// </summary>
-/// <remarks>Provided by: VK_KHR_swapchain</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainKHR.html">VkSwapchainKHR</see></term>
+/// <description>Provided by: VK_KHR_swapchain</description>
+/// </item>
+/// </list>
+/// </remarks>
 public sealed class Swapchain : IDisposable
 {
 	private readonly SwapchainHandle swapchain;

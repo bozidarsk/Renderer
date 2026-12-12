@@ -3,10 +3,16 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferInheritanceInfo.html">VkCommandBufferInheritanceInfo</see>
-///  - Structure specifying command buffer inheritance information.
+/// Structure specifying command buffer inheritance information.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferInheritanceInfo.html">VkCommandBufferInheritanceInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct CommandBufferInheritanceInfo
 {
 	public readonly StructureType Type = StructureType.CommandBufferInheritanceInfo;

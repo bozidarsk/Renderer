@@ -1,10 +1,20 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingFlagBits.html">VkRenderingFlagBits</see>
-///  - Bitmask specifying additional properties of a dynamic render pass instance.
+/// Bitmask specifying additional properties of a dynamic render pass instance.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingFlagBits.html">VkRenderingFlagBits</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingFlagBitsKHR.html">VkRenderingFlagBitsKHR</see></term>
+/// <description>Provided by: VK_KHR_dynamic_rendering</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum RenderingFlags : uint
 {

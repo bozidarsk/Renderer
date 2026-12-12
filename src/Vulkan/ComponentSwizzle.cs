@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkComponentSwizzle.html">VkComponentSwizzle</see>
-///  - Specify how a component is swizzled.
+/// Specify how a component is swizzled.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkComponentSwizzle.html">VkComponentSwizzle</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum ComponentSwizzle
 {
 	Identity = 0,

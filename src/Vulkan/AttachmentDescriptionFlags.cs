@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentDescriptionFlagBits.html">VkAttachmentDescriptionFlagBits</see>
-///  - Bitmask specifying additional properties of an attachment.
+/// Bitmask specifying additional properties of an attachment.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentDescriptionFlagBits.html">VkAttachmentDescriptionFlagBits</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum AttachmentDescriptionFlags : uint
 {

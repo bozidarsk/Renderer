@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCompositeAlphaFlagBitsKHR.html">VkCompositeAlphaFlagBitsKHR</see>
-///  - Alpha compositing modes supported on a device.
+/// Alpha compositing modes supported on a device.
 /// </summary>
-/// <remarks>Provided by: VK_KHR_surface</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCompositeAlphaFlagBitsKHR.html">VkCompositeAlphaFlagBitsKHR</see></term>
+/// <description>Provided by: VK_KHR_surface</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum CompositeAlphaFlags : uint
 {

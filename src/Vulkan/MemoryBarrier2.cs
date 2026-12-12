@@ -1,10 +1,20 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryBarrier2.html">VkMemoryBarrier2</see>
-///  - Structure specifying a global memory barrier.
+/// Structure specifying a global memory barrier.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryBarrier2.html">VkMemoryBarrier2</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryBarrier2KHR.html">VkMemoryBarrier2KHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct MemoryBarrier2
 {
 	public readonly StructureType Type = StructureType.MemoryBarrier2;

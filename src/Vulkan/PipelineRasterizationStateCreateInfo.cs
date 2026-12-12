@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineRasterizationStateCreateInfo.html">VkPipelineRasterizationStateCreateInfo</see>
-///  - Structure specifying parameters of a newly created pipeline rasterization state.
+/// Structure specifying parameters of a newly created pipeline rasterization state.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineRasterizationStateCreateInfo.html">VkPipelineRasterizationStateCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineRasterizationStateCreateInfo
 {
 	public readonly StructureType Type = StructureType.PipelineRasterizationStateCreateInfo;

@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSampleCountFlagBits.html">VkSampleCountFlagBits</see>
-///  - Bitmask specifying sample counts supported for an image used for storage operations.
+/// Bitmask specifying sample counts supported for an image used for storage operations.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSampleCountFlagBits.html">VkSampleCountFlagBits</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum SampleCount : uint
 {

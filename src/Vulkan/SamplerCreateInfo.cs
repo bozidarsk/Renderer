@@ -5,10 +5,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerCreateInfo.html">VkSamplerCreateInfo</see>
-///  - Structure specifying parameters of a newly created sampler.
+/// Structure specifying parameters of a newly created sampler.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerCreateInfo.html">VkSamplerCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SamplerCreateInfo
 {
 	public readonly StructureType Type = StructureType.SamplerCreateInfo;

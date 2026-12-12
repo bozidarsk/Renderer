@@ -3,10 +3,20 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageMemoryBarrier2.html">VkImageMemoryBarrier2</see>
-///  - Structure specifying an image memory barrier.
+/// Structure specifying an image memory barrier.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageMemoryBarrier2.html">VkImageMemoryBarrier2</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageMemoryBarrier2KHR.html">VkImageMemoryBarrier2KHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ImageMemoryBarrier2
 {
 	public readonly StructureType Type = StructureType.ImageMemoryBarrier2;

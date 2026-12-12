@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html">VkPresentModeKHR</see>
-///  - Presentation mode supported for a surface.
+/// Presentation mode supported for a surface.
 /// </summary>
-/// <remarks>Provided by: VK_KHR_surface</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html">VkPresentModeKHR</see></term>
+/// <description>Provided by: VK_KHR_surface</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum PresentMode : uint
 {
 	Immediate = 0,

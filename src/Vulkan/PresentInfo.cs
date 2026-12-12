@@ -4,10 +4,16 @@ using System.Linq;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentInfoKHR.html">VkPresentInfoKHR</see>
-///  - Structure describing parameters of a queue presentation.
+/// Structure describing parameters of a queue presentation.
 /// </summary>
-/// <remarks>Provided by: VK_KHR_swapchain</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentInfoKHR.html">VkPresentInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_swapchain</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PresentInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PresentInfo;

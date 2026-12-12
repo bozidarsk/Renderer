@@ -4,10 +4,20 @@ using System.Linq;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreWaitInfo.html">VkSemaphoreWaitInfo</see>
-///  - Structure containing information about the semaphore wait condition.
+/// Structure containing information about the semaphore wait condition.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_2</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreWaitInfo.html">VkSemaphoreWaitInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_2</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreWaitInfoKHR.html">VkSemaphoreWaitInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_timeline_semaphore</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SemaphoreWaitInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.SemaphoreWaitInfo;

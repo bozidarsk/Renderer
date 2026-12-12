@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerAddressMode.html">VkSamplerAddressMode</see>
-///  - Specify behavior of sampling with texture coordinates outside an image.
+/// Specify behavior of sampling with texture coordinates outside an image.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerAddressMode.html">VkSamplerAddressMode</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum SamplerAddressMode : uint
 {
 	Repeat = 0,

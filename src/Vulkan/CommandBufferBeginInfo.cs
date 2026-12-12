@@ -3,10 +3,16 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferBeginInfo.html">VkCommandBufferBeginInfo</see>
-///  - Structure specifying a command buffer begin operation.
+/// Structure specifying a command buffer begin operation.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferBeginInfo.html">VkCommandBufferBeginInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct CommandBufferBeginInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.CommandBufferBeginInfo;

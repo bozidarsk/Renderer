@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDependency.html">VkSubpassDependency</see>
-///  - Structure specifying a subpass dependency.
+/// Structure specifying a subpass dependency.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDependency.html">VkSubpassDependency</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SubpassDependency
 {
 	public readonly uint SrcSubpass;

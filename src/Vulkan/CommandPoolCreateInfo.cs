@@ -5,10 +5,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandPoolCreateInfo.html">VkCommandPoolCreateInfo</see>
-///  - Structure specifying parameters of a newly created command pool.
+/// Structure specifying parameters of a newly created command pool.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandPoolCreateInfo.html">VkCommandPoolCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct CommandPoolCreateInfo
 {
 	public readonly StructureType Type = StructureType.CommandPoolCreateInfo;

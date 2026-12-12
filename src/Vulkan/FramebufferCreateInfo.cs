@@ -7,10 +7,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebufferCreateInfo.html">VkFramebufferCreateInfo</see>
-///  - Structure specifying parameters of a newly created framebuffer.
+/// Structure specifying parameters of a newly created framebuffer.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebufferCreateInfo.html">VkFramebufferCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct FramebufferCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.FramebufferCreateInfo;

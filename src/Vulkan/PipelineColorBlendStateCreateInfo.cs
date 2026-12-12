@@ -3,10 +3,16 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineColorBlendStateCreateInfo.html">VkPipelineColorBlendStateCreateInfo</see>
-///  - Structure specifying parameters of a newly created pipeline color blend state.
+/// Structure specifying parameters of a newly created pipeline color blend state.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineColorBlendStateCreateInfo.html">VkPipelineColorBlendStateCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineColorBlendStateCreateInfo;

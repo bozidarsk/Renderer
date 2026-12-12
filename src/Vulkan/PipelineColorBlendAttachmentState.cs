@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineColorBlendAttachmentState.html">VkPipelineColorBlendAttachmentState</see>
-///  - Structure specifying a pipeline color blend attachment state.
+/// Structure specifying a pipeline color blend attachment state.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineColorBlendAttachmentState.html">VkPipelineColorBlendAttachmentState</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineColorBlendAttachmentState
 {
 	public readonly bool32 BlendEnable;

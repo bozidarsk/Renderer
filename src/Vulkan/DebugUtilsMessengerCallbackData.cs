@@ -6,10 +6,16 @@ using System.Linq;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerCallbackDataEXT.html">VkDebugUtilsMessengerCallbackDataEXT</see>
-///  - Structure specifying parameters returned to the callback.
+/// Structure specifying parameters returned to the callback.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerCallbackDataEXT.html">VkDebugUtilsMessengerCallbackDataEXT</see></term>
+/// <description>Provided by: VK_EXT_debug_utils</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DebugUtilsMessengerCallbackData : IDisposable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsMessengerCallbackDataExt;

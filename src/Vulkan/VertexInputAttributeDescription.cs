@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkVertexInputAttributeDescription.html">VkVertexInputAttributeDescription</see>
-///  - Structure specifying vertex input attribute description.
+/// Structure specifying vertex input attribute description.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkVertexInputAttributeDescription.html">VkVertexInputAttributeDescription</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct VertexInputAttributeDescription
 {
 	public readonly uint Location;

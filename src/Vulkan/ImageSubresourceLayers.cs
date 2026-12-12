@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageSubresourceLayers.html">VkImageSubresourceLayers</see>
-///  - Structure specifying an image subresource layers.
+/// Structure specifying an image subresource layers.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageSubresourceLayers.html">VkImageSubresourceLayers</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ImageSubresourceLayers
 {
 	public readonly ImageAspect Aspect;

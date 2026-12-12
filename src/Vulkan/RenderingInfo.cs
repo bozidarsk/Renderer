@@ -3,10 +3,20 @@ using System;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingInfo.html">VkRenderingInfo</see>
-///  - Structure specifying render pass instance begin info.
+/// Structure specifying render pass instance begin info.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingInfo.html">VkRenderingInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingInfoKHR.html">VkRenderingInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_dynamic_rendering</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct RenderingInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.RenderingInfo;

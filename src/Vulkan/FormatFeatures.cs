@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFormatFeatureFlagBits.html">VkFormatFeatureFlagBits</see>
-///  - Bitmask specifying features supported by a buffer.
+/// Bitmask specifying features supported by a buffer.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFormatFeatureFlagBits.html">VkFormatFeatureFlagBits</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum FormatFeatures : uint
 {

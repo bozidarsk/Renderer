@@ -6,10 +6,16 @@ using static Vulkan.Constants;
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainCreateInfoKHR.html">VkSwapchainCreateInfoKHR</see>
-///  - Structure specifying parameters of a newly created swapchain object.
+/// Structure specifying parameters of a newly created swapchain object.
 /// </summary>
-/// <remarks>Provided by: VK_KHR_swapchain</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainCreateInfoKHR.html">VkSwapchainCreateInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_swapchain</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SwapchainCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.SwapchainCreateInfo;

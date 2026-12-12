@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.html">VkPhysicalDeviceExtendedDynamicState3FeaturesEXT</see>
-///  - Structure describing what extended dynamic state is supported by the implementation.
+/// Structure describing what extended dynamic state is supported by the implementation.
 /// </summary>
-/// <remarks>Provided by: VK_EXT_extended_dynamic_state3</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.html">VkPhysicalDeviceExtendedDynamicState3FeaturesEXT</see></term>
+/// <description>Provided by: VK_EXT_extended_dynamic_state3</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PhysicalDeviceExtendedDynamicState3Features
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicState3FeaturesExt;

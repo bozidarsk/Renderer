@@ -1,10 +1,16 @@
 namespace Vulkan;
 
 /// <summary>
-/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkVertexInputRate.html">VkVertexInputRate</see>
-///  - Specify rate at which vertex attributes are pulled from buffers.
+/// Specify rate at which vertex attributes are pulled from buffers.
 /// </summary>
-/// <remarks>Provided by: VK_VERSION_1_0</remarks>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkVertexInputRate.html">VkVertexInputRate</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public enum VertexInputRate : uint
 {
 	Vertex = 0,
