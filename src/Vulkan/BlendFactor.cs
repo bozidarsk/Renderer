@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBlendFactor.html">VkBlendFactor</see>
+///  - Framebuffer blending factors.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum BlendFactor : uint
 {
 	Zero = 0,

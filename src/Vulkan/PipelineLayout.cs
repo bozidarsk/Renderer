@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineLayout.html">VkPipelineLayout</see>
+///  - Opaque handle to a pipeline layout object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class PipelineLayout : IDisposable
 {
 	private readonly PipelineLayoutHandle pipelineLayout;

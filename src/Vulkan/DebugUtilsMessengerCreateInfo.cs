@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerCreateInfoEXT.html">VkDebugUtilsMessengerCreateInfoEXT</see>
+///  - Structure specifying parameters of a newly created debug messenger.
+/// </summary>
+/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
 public readonly struct DebugUtilsMessengerCreateInfo
 {
 	public readonly StructureType Type = StructureType.DebugUtilsMessengerCreateInfoExt;

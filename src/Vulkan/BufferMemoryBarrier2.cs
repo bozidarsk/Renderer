@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferMemoryBarrier2.html">VkBufferMemoryBarrier2</see>
+///  - Structure specifying a buffer memory barrier.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct BufferMemoryBarrier2
 {
 	public readonly StructureType Type = StructureType.BufferMemoryBarrier2;

@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAccessFlagBits2.html">VkAccessFlagBits2</see>
+///  - A 64-bit mask of access flags.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 [System.Flags]
 public enum Access2 : ulong
 {

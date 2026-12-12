@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferUsageFlagBits.html">VkBufferUsageFlagBits</see>
+///  - Bitmask specifying allowed usage of a buffer.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum BufferUsage : uint
 {

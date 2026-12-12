@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferAllocateInfo.html">VkCommandBufferAllocateInfo</see>
+///  - Structure specifying the allocation parameters for command buffer object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct CommandBufferAllocateInfo
 {
 	public readonly StructureType Type = StructureType.CommandBufferAllocateInfo;

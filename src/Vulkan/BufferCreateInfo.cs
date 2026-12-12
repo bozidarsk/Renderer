@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCreateInfo.html">VkBufferCreateInfo</see>
+///  - Structure specifying the parameters of a newly created buffer object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct BufferCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.BufferCreateInfo;

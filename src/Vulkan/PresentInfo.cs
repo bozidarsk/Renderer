@@ -3,6 +3,11 @@ using System.Linq;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentInfoKHR.html">VkPresentInfoKHR</see>
+///  - Structure describing parameters of a queue presentation.
+/// </summary>
+/// <remarks>Provided by: VK_KHR_swapchain</remarks>
 public readonly struct PresentInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PresentInfo;

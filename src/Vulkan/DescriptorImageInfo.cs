@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorImageInfo.html">VkDescriptorImageInfo</see>
+///  - Structure specifying descriptor image information.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct DescriptorImageInfo
 {
 	private readonly SamplerHandle sampler;

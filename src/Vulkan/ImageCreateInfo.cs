@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateInfo.html">VkImageCreateInfo</see>
+///  - Structure specifying the parameters of a newly created image object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct ImageCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.ImageCreateInfo;

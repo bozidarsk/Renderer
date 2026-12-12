@@ -4,6 +4,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsLabelEXT.html">VkDebugUtilsLabelEXT</see>
+///  - Specify parameters of a label region.
+/// </summary>
+/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
 public unsafe struct DebugUtilsLabel : IDisposable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsLabelExt;

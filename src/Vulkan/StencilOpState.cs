@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkStencilOpState.html">VkStencilOpState</see>
+///  - Structure specifying stencil operation state.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct StencilOpState
 {
 	public readonly StencilOp FailOp;

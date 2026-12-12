@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDescriptionFlagBits.html">VkSubpassDescriptionFlagBits</see>
+///  - Bitmask specifying usage of a subpass.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum SubpassDescriptionFlags : uint
 {

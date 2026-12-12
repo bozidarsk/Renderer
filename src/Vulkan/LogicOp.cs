@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkLogicOp.html">VkLogicOp</see>
+///  - Framebuffer logical operations.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum LogicOp : uint
 {
 	Clear = 0,

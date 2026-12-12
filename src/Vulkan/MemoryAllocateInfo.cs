@@ -4,6 +4,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryAllocateInfo.html">VkMemoryAllocateInfo</see>
+///  - Structure containing parameters of a memory allocation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct MemoryAllocateInfo
 {
 	public readonly StructureType Type = StructureType.MemoryAllocateInfo;

@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkStructureType.html">VkStructureType</see>
+///  - Vulkan structure types ( sType ).
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum StructureType : int
 {
 	ApplicationInfo = 0,

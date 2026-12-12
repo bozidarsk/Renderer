@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageViewType.html">VkImageViewType</see>
+///  - Image view types.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum ImageViewType : uint
 {
 	Generic1D = 0,

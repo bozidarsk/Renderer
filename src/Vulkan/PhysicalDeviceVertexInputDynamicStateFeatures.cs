@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT.html">VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT</see>
+///  - Structure describing whether the dynamic vertex input state can be used.
+/// </summary>
+/// <remarks>Provided by: VK_EXT_vertex_input_dynamic_state</remarks>
 public readonly struct PhysicalDeviceVertexInputDynamicStateFeatures
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceVertexInputDynamicStateFeaturesExt;

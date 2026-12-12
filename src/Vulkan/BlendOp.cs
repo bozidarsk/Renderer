@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBlendOp.html">VkBlendOp</see>
+///  - Framebuffer blending operations.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum BlendOp : uint
 {
 	Add = 0,

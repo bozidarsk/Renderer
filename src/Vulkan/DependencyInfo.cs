@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDependencyInfo.html">VkDependencyInfo</see>
+///  - Structure specifying dependency information for a synchronization command.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct DependencyInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DependencyInfo;

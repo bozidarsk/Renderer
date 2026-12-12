@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryBarrier2.html">VkMemoryBarrier2</see>
+///  - Structure specifying a global memory barrier.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct MemoryBarrier2
 {
 	public readonly StructureType Type = StructureType.MemoryBarrier2;

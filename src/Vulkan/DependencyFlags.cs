@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDependencyFlagBits.html">VkDependencyFlagBits</see>
+///  - Bitmask specifying how execution and memory dependencies are formed.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum DependencyFlags : uint
 {

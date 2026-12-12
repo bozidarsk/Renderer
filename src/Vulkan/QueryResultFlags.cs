@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryResultFlagBits.html">VkQueryResultFlagBits</see>
+///  - Bitmask specifying how and when query results are returned.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum QueryResultFlags : uint
 {
 	Bits64 = 0x00000001,

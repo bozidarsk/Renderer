@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImage.html">VkImage</see>
+///  - Opaque handle to an image object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class Image : IDisposable
 {
 	private readonly ImageHandle image;

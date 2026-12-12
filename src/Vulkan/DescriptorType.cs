@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorType.html">VkDescriptorType</see>
+///  - Specifies the type of a descriptor in a descriptor set.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum DescriptorType : uint
 {
 	Sampler = 0,

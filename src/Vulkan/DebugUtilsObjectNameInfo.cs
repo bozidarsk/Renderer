@@ -4,6 +4,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsObjectNameInfoEXT.html">VkDebugUtilsObjectNameInfoEXT</see>
+///  - Specify parameters of a name to give to an object.
+/// </summary>
+/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
 public readonly struct DebugUtilsObjectNameInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsObjectNameInfoExt;

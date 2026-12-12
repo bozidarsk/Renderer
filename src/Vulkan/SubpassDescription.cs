@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDescription.html">VkSubpassDescription</see>
+///  - Structure specifying a subpass description.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct SubpassDescription : IDisposable
 {
 	public readonly SubpassDescriptionFlags Flags;

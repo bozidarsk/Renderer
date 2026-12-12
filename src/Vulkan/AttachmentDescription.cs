@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentDescription.html">VkAttachmentDescription</see>
+///  - Structure specifying an attachment description.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct AttachmentDescription
 {
 	public readonly AttachmentDescriptionFlags Flags;

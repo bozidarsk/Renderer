@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceLimits.html">VkPhysicalDeviceLimits</see>
+///  - Structure reporting implementation-dependent physical device limits.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public unsafe struct PhysicalDeviceLimits
 {
 	public readonly uint MaxImageDimension1D;

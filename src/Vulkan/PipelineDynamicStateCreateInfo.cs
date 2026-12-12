@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineDynamicStateCreateInfo.html">VkPipelineDynamicStateCreateInfo</see>
+///  - Structure specifying parameters of a newly created pipeline dynamic state.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct PipelineDynamicStateCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineDynamicStateCreateInfo;

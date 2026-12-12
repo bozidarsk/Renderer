@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSpecializationInfo.html">VkSpecializationInfo</see>
+///  - Structure specifying specialization information.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct SpecializationInfo : IDisposable
 {
 	private readonly uint mapEntryCount;

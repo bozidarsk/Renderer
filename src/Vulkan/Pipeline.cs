@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipeline.html">VkPipeline</see>
+///  - Opaque handle to a pipeline object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class Pipeline : IDisposable
 {
 	private readonly PipelineHandle pipeline;

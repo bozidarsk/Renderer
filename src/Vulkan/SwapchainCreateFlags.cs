@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainCreateFlagBitsKHR.html">VkSwapchainCreateFlagBitsKHR</see>
+///  - Bitmask controlling swapchain creation.
+/// </summary>
+/// <remarks>Provided by: VK_KHR_swapchain</remarks>
 [System.Flags]
 public enum SwapchainCreateFlags : uint
 {

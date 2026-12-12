@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessageSeverityFlagBitsEXT.html">VkDebugUtilsMessageSeverityFlagBitsEXT</see>
+///  - Bitmask specifying which severities of events cause a debug messenger callback.
+/// </summary>
+/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
 [System.Flags]
 public enum DebugUtilsMessageSeverity : uint
 {

@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceCreateInfo.html">VkDeviceCreateInfo</see>
+///  - Structure specifying parameters of a newly created device.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct DeviceCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DeviceCreateInfo;

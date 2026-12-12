@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreTypeCreateInfo.html">VkSemaphoreTypeCreateInfo</see>
+///  - Structure specifying the type of a newly created semaphore.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 public readonly struct SemaphoreTypeCreateInfo
 {
 	public readonly StructureType Type = StructureType.SemaphoreTypeCreateInfo;

@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutCreateFlagBits.html">VkDescriptorSetLayoutCreateFlagBits</see>
+///  - Bitmask specifying descriptor set layout properties.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum DescriptorSetLayoutCreateFlags : uint
 {

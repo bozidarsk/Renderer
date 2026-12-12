@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDynamicState.html">VkDynamicState</see>
+///  - Indicate which dynamic state is taken from dynamic state commands.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum DynamicState : uint
 {
 	Viewport = 0,

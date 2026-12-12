@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceTransformFlagBitsKHR.html">VkSurfaceTransformFlagBitsKHR</see>
+///  - Presentation transforms supported on a device.
+/// </summary>
+/// <remarks>Provided by: VK_KHR_surface</remarks>
 [System.Flags]
 public enum SurfaceTransformFlags : uint
 {

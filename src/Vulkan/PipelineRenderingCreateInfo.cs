@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineRenderingCreateInfo.html">VkPipelineRenderingCreateInfo</see>
+///  - Structure specifying attachment formats.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct PipelineRenderingCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineRenderingCreateInfo;

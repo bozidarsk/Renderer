@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferImageCopy.html">VkBufferImageCopy</see>
+///  - Structure specifying a buffer image copy operation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct BufferImageCopy
 {
 	public readonly DeviceSize BufferOffset;

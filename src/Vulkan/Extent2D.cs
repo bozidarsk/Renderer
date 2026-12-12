@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkExtent2D.html">VkExtent2D</see>
+///  - Structure specifying a two-dimensional extent.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct Extent2D
 {
 	public readonly uint Width;

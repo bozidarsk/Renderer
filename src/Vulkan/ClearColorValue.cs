@@ -2,6 +2,11 @@ using System.Runtime.InteropServices;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkClearColorValue.html">VkClearColorValue</see>
+///  - Structure specifying a clear color value.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [StructLayout(LayoutKind.Explicit)]
 public unsafe struct ClearColorValue
 {

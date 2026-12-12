@@ -7,6 +7,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkInstance.html">VkInstance</see>
+///  - Opaque handle to an instance object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class Instance : IDisposable
 {
 	private readonly InstanceHandle instance;

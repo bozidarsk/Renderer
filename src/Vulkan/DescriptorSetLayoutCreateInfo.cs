@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutCreateInfo.html">VkDescriptorSetLayoutCreateInfo</see>
+///  - Structure specifying parameters of a newly created descriptor set layout.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct DescriptorSetLayoutCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetLayoutCreateInfo;

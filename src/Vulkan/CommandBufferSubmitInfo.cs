@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferSubmitInfo.html">VkCommandBufferSubmitInfo</see>
+///  - Structure specifying a command buffer submission.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct CommandBufferSubmitInfo
 {
 	public readonly StructureType Type = StructureType.CommandBufferSubmitInfo;

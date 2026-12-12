@@ -4,6 +4,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceMemoryProperties.html">VkPhysicalDeviceMemoryProperties</see>
+///  - Structure specifying physical device memory properties.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public unsafe struct PhysicalDeviceMemoryProperties
 {
 	private uint memoryTypeCount;

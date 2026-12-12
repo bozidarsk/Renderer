@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSubmitInfo2.html">VkSubmitInfo2</see>
+///  - Structure specifying a queue submit operation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct SubmitInfo2 : IDisposable
 {
 	public readonly StructureType Type = StructureType.SubmitInfo2;

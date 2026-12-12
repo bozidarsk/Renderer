@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkObjectType.html">VkObjectType</see>
+///  - Specify an enumeration to track object handle types.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum ObjectType : uint
 {
 	Unknown = 0,

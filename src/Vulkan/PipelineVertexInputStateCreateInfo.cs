@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineVertexInputStateCreateInfo.html">VkPipelineVertexInputStateCreateInfo</see>
+///  - Structure specifying parameters of a newly created pipeline vertex input state.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct PipelineVertexInputStateCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineVertexInputStateCreateInfo;

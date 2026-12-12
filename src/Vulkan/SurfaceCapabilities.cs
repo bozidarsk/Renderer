@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceCapabilitiesKHR.html">VkSurfaceCapabilitiesKHR</see>
+///  - Structure describing capabilities of a surface.
+/// </summary>
+/// <remarks>Provided by: VK_KHR_surface</remarks>
 public readonly struct SurfaceCapabilities
 {
 	public readonly uint MinImageCount;

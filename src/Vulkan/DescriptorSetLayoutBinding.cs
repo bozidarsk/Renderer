@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBinding.html">VkDescriptorSetLayoutBinding</see>
+///  - Structure specifying a descriptor set layout binding.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct DescriptorSetLayoutBinding
 {
 	public readonly uint Binding;

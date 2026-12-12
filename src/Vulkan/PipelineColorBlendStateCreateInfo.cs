@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineColorBlendStateCreateInfo.html">VkPipelineColorBlendStateCreateInfo</see>
+///  - Structure specifying parameters of a newly created pipeline color blend state.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineColorBlendStateCreateInfo;

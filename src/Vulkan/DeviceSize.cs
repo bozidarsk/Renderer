@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceSize.html">VkDeviceSize</see>
+///  - Vulkan device memory size and offsets.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct DeviceSize
 {
 	private readonly ulong value;

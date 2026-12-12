@@ -4,6 +4,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueue.html">VkQueue</see>
+///  - Opaque handle to a queue object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class Queue
 {
 	private readonly QueueHandle queue;

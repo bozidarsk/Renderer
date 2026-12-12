@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkColorSpaceKHR.html">VkColorSpaceKHR</see>
+///  - Supported color space of the presentation engine.
+/// </summary>
+/// <remarks>Provided by: VK_KHR_surface</remarks>
 public enum ColorSpace : int
 {
 	SRGBNonlinear = 0,

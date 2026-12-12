@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceKHR.html">VkSurfaceKHR</see>
+///  - Opaque handle to a surface object.
+/// </summary>
+/// <remarks>Provided by: VK_KHR_surface</remarks>
 public sealed class Surface : IDisposable
 {
 	private readonly SurfaceHandle surface;

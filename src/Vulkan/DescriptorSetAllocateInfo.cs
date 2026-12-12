@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetAllocateInfo.html">VkDescriptorSetAllocateInfo</see>
+///  - Structure specifying the allocation parameters for descriptor sets.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct DescriptorSetAllocateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetAllocateInfo;

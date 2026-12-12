@@ -2,6 +2,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkLayerProperties.html">VkLayerProperties</see>
+///  - Structure specifying layer properties.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public struct LayerProperties
 {
 	private unsafe fixed sbyte layerName[VK_MAX_EXTENSION_NAME_SIZE];

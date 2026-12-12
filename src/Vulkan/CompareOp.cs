@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCompareOp.html">VkCompareOp</see>
+///  - Comparison operator for depth, stencil, and sampler operations.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum CompareOp : uint
 {
 	Never = 0,

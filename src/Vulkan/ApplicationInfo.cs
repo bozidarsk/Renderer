@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkApplicationInfo.html">VkApplicationInfo</see>
+///  - Structure specifying application information.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct ApplicationInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.ApplicationInfo;

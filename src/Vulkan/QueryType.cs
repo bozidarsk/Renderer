@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryType.html">VkQueryType</see>
+///  - Specify the type of queries managed by a query pool.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum QueryType : uint
 {
 	Occlusion = 0,

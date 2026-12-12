@@ -3,6 +3,11 @@ using System.Linq;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreWaitInfo.html">VkSemaphoreWaitInfo</see>
+///  - Structure containing information about the semaphore wait condition.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 public readonly struct SemaphoreWaitInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.SemaphoreWaitInfo;

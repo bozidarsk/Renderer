@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBuffer.html">VkBuffer</see>
+///  - Opaque handle to a buffer object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class Buffer : IDisposable
 {
 	private readonly BufferHandle buffer;

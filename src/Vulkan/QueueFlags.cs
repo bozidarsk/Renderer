@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueueFlagBits.html">VkQueueFlagBits</see>
+///  - Bitmask specifying capabilities of queues in a queue family.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum QueueFlags : uint
 {

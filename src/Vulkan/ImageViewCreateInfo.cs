@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageViewCreateInfo.html">VkImageViewCreateInfo</see>
+///  - Structure specifying parameters of a newly created image view.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct ImageViewCreateInfo
 {
 	public readonly StructureType Type = StructureType.ImageViewCreateInfo;

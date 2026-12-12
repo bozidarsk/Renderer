@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderModuleCreateInfo.html">VkShaderModuleCreateInfo</see>
+///  - Structure specifying parameters of a newly created shader module.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct ShaderModuleCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.ShaderModuleCreateInfo;

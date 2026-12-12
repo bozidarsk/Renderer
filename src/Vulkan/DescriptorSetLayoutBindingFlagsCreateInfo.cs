@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBindingFlagsCreateInfo.html">VkDescriptorSetLayoutBindingFlagsCreateInfo</see>
+///  - Structure specifying creation flags for descriptor set layout bindings.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 public readonly struct DescriptorSetLayoutBindingFlagsCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetLayoutBindingFlagsCreateInfo;

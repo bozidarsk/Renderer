@@ -3,6 +3,11 @@ using System.Linq;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkWriteDescriptorSet.html">VkWriteDescriptorSet</see>
+///  - Structure specifying the parameters of a descriptor set write operation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct WriteDescriptorSet : IDisposable
 {
 	public readonly StructureType Type = StructureType.WriteDescriptorSet;

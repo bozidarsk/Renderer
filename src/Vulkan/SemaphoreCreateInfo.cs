@@ -4,6 +4,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreCreateInfo.html">VkSemaphoreCreateInfo</see>
+///  - Structure specifying parameters of a newly created semaphore.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct SemaphoreCreateInfo
 {
 	public readonly StructureType Type = StructureType.SemaphoreCreateInfo;

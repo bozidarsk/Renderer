@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPoolCreateInfo.html">VkQueryPoolCreateInfo</see>
+///  - Structure specifying parameters of a newly created query pool.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct QueryPoolCreateInfo
 {
 	public readonly StructureType Type = StructureType.QueryPoolCreateInfo;

@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferBeginInfo.html">VkCommandBufferBeginInfo</see>
+///  - Structure specifying a command buffer begin operation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct CommandBufferBeginInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.CommandBufferBeginInfo;

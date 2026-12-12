@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFormat.html">VkFormat</see>
+///  - Available image formats.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum Format : int
 {
 	Undefined = 0,

@@ -4,6 +4,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceFeatures.html">VkPhysicalDeviceFeatures</see>
+///  - Structure describing the fine-grained features that can be supported by an implementation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 internal readonly struct PhysicalDeviceFeaturesStruct
 {
 	private readonly uint RobustBufferAccess;

@@ -6,6 +6,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandPool.html">VkCommandPool</see>
+///  - Opaque handle to a command pool object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class CommandPool : IDisposable
 {
 	private readonly CommandPoolHandle commandPool;

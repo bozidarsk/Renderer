@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreSubmitInfo.html">VkSemaphoreSubmitInfo</see>
+///  - Structure specifying a semaphore signal or wait operation.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct SemaphoreSubmitInfo
 {
 	public readonly StructureType Type = StructureType.SemaphoreSubmitInfo;

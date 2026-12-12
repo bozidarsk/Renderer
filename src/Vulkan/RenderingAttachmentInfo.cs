@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingAttachmentInfo.html">VkRenderingAttachmentInfo</see>
+///  - Structure specifying attachment information.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct RenderingAttachmentInfo
 {
 	public readonly StructureType Type = StructureType.RenderingAttachmentInfo;

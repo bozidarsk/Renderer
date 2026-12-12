@@ -5,6 +5,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayout.html">VkDescriptorSetLayout</see>
+///  - Opaque handle to a descriptor set layout object.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public sealed class DescriptorSetLayout : IDisposable
 {
 	private readonly DescriptorSetLayoutHandle descriptorSetLayout;

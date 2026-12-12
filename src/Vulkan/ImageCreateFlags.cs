@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateFlagBits.html">VkImageCreateFlagBits</see>
+///  - Bitmask specifying additional parameters of an image.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum ImageCreateFlags : uint
 {

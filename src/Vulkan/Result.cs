@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkResult.html">VkResult</see>
+///  - Vulkan command return codes.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum Result : int
 {
 	Success = 0,

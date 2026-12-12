@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageLayout.html">VkImageLayout</see>
+///  - Layout of image and image subresources.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public enum ImageLayout : uint
 {
 	Undefined = 0,

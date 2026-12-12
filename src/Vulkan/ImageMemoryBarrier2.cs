@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageMemoryBarrier2.html">VkImageMemoryBarrier2</see>
+///  - Structure specifying an image memory barrier.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 public readonly struct ImageMemoryBarrier2
 {
 	public readonly StructureType Type = StructureType.ImageMemoryBarrier2;

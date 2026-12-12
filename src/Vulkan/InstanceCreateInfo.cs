@@ -7,6 +7,11 @@ using static Vulkan.Constants;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkInstanceCreateInfo.html">VkInstanceCreateInfo</see>
+///  - Structure specifying parameters of a newly created instance.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct InstanceCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.InstanceCreateInfo;

@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCreateFlagBits.html">VkPipelineCreateFlagBits</see>
+///  - Bitmask controlling how a pipeline is created.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum PipelineCreateFlags : uint
 {

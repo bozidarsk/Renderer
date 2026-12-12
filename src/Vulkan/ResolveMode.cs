@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkResolveModeFlagBits.html">VkResolveModeFlagBits</see>
+///  - Bitmask indicating supported depth and stencil resolve modes.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 public enum ResolveMode : uint
 {
 	None = 0,

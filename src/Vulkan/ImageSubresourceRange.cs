@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageSubresourceRange.html">VkImageSubresourceRange</see>
+///  - Structure specifying an image subresource range.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct ImageSubresourceRange
 {
 	public readonly ImageAspect Aspect;

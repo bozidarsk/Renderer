@@ -1,5 +1,10 @@
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkAccessFlagBits.html">VkAccessFlagBits</see>
+///  - Bitmask specifying memory access types that will participate in a memory dependency.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 [System.Flags]
 public enum Access : uint
 {

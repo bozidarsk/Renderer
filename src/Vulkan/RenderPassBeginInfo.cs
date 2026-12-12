@@ -2,6 +2,11 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// <see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassBeginInfo.html">VkRenderPassBeginInfo</see>
+///  - Structure specifying render pass begin information.
+/// </summary>
+/// <remarks>Provided by: VK_VERSION_1_0</remarks>
 public readonly struct RenderPassBeginInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.RenderPassBeginInfo;
