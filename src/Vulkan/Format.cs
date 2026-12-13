@@ -11,7 +11,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public enum Format : int
+public enum Format : uint
 {
 	Undefined = 0,
 	R4G4UNormPack8 = 1,

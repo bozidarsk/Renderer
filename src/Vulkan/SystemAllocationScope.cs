@@ -11,7 +11,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public enum SystemAllocationScope : int
+public enum SystemAllocationScope : uint
 {
 	Command = 0,
 	Object = 1,

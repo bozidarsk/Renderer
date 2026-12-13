@@ -11,7 +11,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public enum InternalAllocationType : int
+public enum InternalAllocationType : uint
 {
 	Executable = 0,
 }

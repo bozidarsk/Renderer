@@ -11,7 +11,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public enum StructureType : int
+public enum StructureType : uint
 {
 	ApplicationInfo = 0,
 	InstanceCreateInfo = 1,

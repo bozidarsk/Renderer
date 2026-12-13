@@ -11,7 +11,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public enum ColorSpace : int
+public enum ColorSpace : uint
 {
 	SRGBNonlinear = 0,
 	DisplayP3NonlinearExt = 1000104001,

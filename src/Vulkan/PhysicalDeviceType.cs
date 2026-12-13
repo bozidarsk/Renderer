@@ -11,7 +11,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public enum PhysicalDeviceType : int
+public enum PhysicalDeviceType : uint
 {
 	Other = 0,
 	IntegratedGpu = 1,
