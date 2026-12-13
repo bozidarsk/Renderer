@@ -34,13 +34,13 @@ public enum FormatFeatures : uint
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	MidpointChromaSamples = 0x00020000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
-	SampledImageYcbcrConversionLinearFilter = 0x00040000,
+	SampledImageYCbCrConversionLinearFilter = 0x00040000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
-	SampledImageYcbcrConversionSeparateReconstructionFilter = 0x00080000,
+	SampledImageYCbCrConversionSeparateReconstructionFilter = 0x00080000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
-	SampledImageYcbcrConversionChromaReconstructionExplicit = 0x00100000,
+	SampledImageYCbCrConversionChromaReconstructionExplicit = 0x00100000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
-	SampledImageYcbcrConversionChromaReconstructionExplicitForceable = 0x00200000,
+	SampledImageYCbCrConversionChromaReconstructionExplicitForceable = 0x00200000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	Disjoint = 0x00400000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
@@ -74,13 +74,13 @@ public enum FormatFeatures : uint
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
 	MidpointChromaSamplesKHR = MidpointChromaSamples,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
-	SampledImageYcbcrConversionLinearFilterKHR = SampledImageYcbcrConversionLinearFilter,
+	SampledImageYCbCrConversionLinearFilterKHR = SampledImageYCbCrConversionLinearFilter,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
-	SampledImageYcbcrConversionSeparateReconstructionFilterKHR = SampledImageYcbcrConversionSeparateReconstructionFilter,
+	SampledImageYCbCrConversionSeparateReconstructionFilterKHR = SampledImageYCbCrConversionSeparateReconstructionFilter,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
-	SampledImageYcbcrConversionChromaReconstructionExplicitKHR = SampledImageYcbcrConversionChromaReconstructionExplicit,
+	SampledImageYCbCrConversionChromaReconstructionExplicitKHR = SampledImageYCbCrConversionChromaReconstructionExplicit,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
-	SampledImageYcbcrConversionChromaReconstructionExplicitForceableKHR = SampledImageYcbcrConversionChromaReconstructionExplicitForceable,
+	SampledImageYCbCrConversionChromaReconstructionExplicitForceableKHR = SampledImageYCbCrConversionChromaReconstructionExplicitForceable,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
 	DisjointKHR = Disjoint,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>

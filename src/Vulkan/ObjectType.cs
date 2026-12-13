@@ -42,7 +42,7 @@ public enum ObjectType : uint
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	DescriptorUpdateTemplate = 1000085000,
 	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
-	SamplerYcbcrConversion = 1000156000,
+	SamplerYCbCrConversion = 1000156000,
 	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	PrivateDataSlot = 1000295000,
 	/// <remarks>Provided by: VK_KHR_surface</remarks>
@@ -110,7 +110,7 @@ public enum ObjectType : uint
 	/// <remarks>Provided by: VK_KHR_descriptor_update_template</remarks>
 	DescriptorUpdateTemplateKHR = DescriptorUpdateTemplate,
 	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
-	SamplerYcbcrConversionKHR = SamplerYcbcrConversion,
+	SamplerYCbCrConversionKHR = SamplerYCbCrConversion,
 	/// <remarks>Provided by: VK_EXT_private_data</remarks>
 	PrivateDataSlotEXT = PrivateDataSlot,
 }

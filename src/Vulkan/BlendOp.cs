@@ -67,7 +67,7 @@ public enum BlendOp : uint
 	/// <remarks>Provided by: VK_EXT_blend_operation_advanced</remarks>
 	InvertEXT = 1000148023,
 	/// <remarks>Provided by: VK_EXT_blend_operation_advanced</remarks>
-	InvertRgbEXT = 1000148024,
+	InvertRGBEXT = 1000148024,
 	/// <remarks>Provided by: VK_EXT_blend_operation_advanced</remarks>
 	LineardodgeEXT = 1000148025,
 	/// <remarks>Provided by: VK_EXT_blend_operation_advanced</remarks>
