@@ -1,6 +1,3 @@
-#pragma warning disable CS0649
-#pragma warning disable CS8618
-
 using System.Runtime.InteropServices;
 
 namespace Vulkan;
