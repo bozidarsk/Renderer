@@ -1,8 +1,6 @@
 using System;
-using System.ComponentModel;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -43,8 +41,6 @@ public readonly struct ImageCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateImage(DeviceHandle device, in ImageCreateInfo createInfo, AllocationCallbacksHandle allocator, out ImageHandle image);
 	}
 
 	public void Dispose()

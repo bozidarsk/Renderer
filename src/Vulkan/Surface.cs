@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -31,8 +31,6 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return x;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfaceSupportKHR(PhysicalDeviceHandle physicalDevice, uint queueFamilyIndex, SurfaceHandle surface, out bool32 supported);
 	}
 
 	public unsafe PresentMode[] GetSurfacePresentModes(PhysicalDevice physicalDevice)
@@ -48,8 +46,6 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return modes;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfacePresentModesKHR(PhysicalDeviceHandle physicalDevice, SurfaceHandle surface, out uint count, ref PresentMode pModes);
 	}
 
 	public unsafe SurfaceFormat[] GetSurfaceFormats(PhysicalDevice physicalDevice)
@@ -65,8 +61,6 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return formats;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfaceFormatsKHR(PhysicalDeviceHandle physicalDevice, SurfaceHandle surface, out uint count, ref SurfaceFormat pFormats);
 	}
 
 	public SurfaceCapabilities GetSurfaceCapabilities(PhysicalDevice physicalDevice)
@@ -75,15 +69,11 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return capabilities;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfaceCapabilitiesKHR(PhysicalDeviceHandle physicalDevice, SurfaceHandle surface, out SurfaceCapabilities capabilities);
 	}
 
 	public void Dispose()
 	{
 		vkDestroySurfaceKHR(instance.Handle, surface, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroySurfaceKHR(InstanceHandle instance, SurfaceHandle surface, AllocationCallbacksHandle allocator);
 	}
 
 	public override string ToString() => surface.ToString();

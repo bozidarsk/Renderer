@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -42,8 +41,6 @@ public readonly struct DeviceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateDevice(PhysicalDeviceHandle physicalDevice, in DeviceCreateInfo createInfo, AllocationCallbacksHandle allocator, out DeviceHandle device);
 	}
 
 	public void Dispose()

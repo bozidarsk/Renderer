@@ -1,7 +1,6 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -33,8 +32,6 @@ public readonly struct DescriptorPoolCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateDescriptorPool(DeviceHandle device, in DescriptorPoolCreateInfo createInfo, AllocationCallbacksHandle allocator, out DescriptorPoolHandle descriptorPool);
 	}
 
 	public void Dispose()

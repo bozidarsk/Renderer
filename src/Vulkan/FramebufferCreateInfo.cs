@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -38,8 +37,6 @@ public readonly struct FramebufferCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateFramebuffer(DeviceHandle device, in FramebufferCreateInfo createInfo, AllocationCallbacksHandle allocator, out FramebufferHandle framebuffer);
 	}
 
 	public void Dispose()

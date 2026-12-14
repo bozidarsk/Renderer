@@ -3,7 +3,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -47,8 +47,6 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return properties;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateInstanceLayerProperties(out uint count, ref LayerProperties pProperties);
 	}
 
 	public static unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
@@ -64,8 +62,6 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return extensions;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateInstanceExtensionProperties(string? layerName, out uint count, ref ExtensionProperties pExtensions);
 	}
 
 	public Instance CreateInstance(AllocationCallbacks? allocator)
@@ -74,8 +70,6 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateInstance(in InstanceCreateInfo info, AllocationCallbacksHandle allocator, out InstanceHandle instance);
 	}
 
 	public void Dispose()

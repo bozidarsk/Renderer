@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Linq;
 
 using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -42,8 +43,6 @@ public sealed class Instance : IDisposable
 			if (result != Result.Success) throw new VulkanException(result);
 
 			return devices.Select(x => new PhysicalDevice(x)).ToArray();
-
-			[DllImport(VK_LIB)] static extern Result vkEnumeratePhysicalDevices(InstanceHandle instance, out uint count, ref PhysicalDeviceHandle pDevices);
 		}
 	}
 
@@ -62,8 +61,6 @@ public sealed class Instance : IDisposable
 		this.Surface?.Dispose();
 
 		vkDestroyInstance(instance, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroyInstance(InstanceHandle instance, AllocationCallbacksHandle allocator);
 	}
 
 	public override string ToString() => instance.ToString();

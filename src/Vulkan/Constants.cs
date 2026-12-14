@@ -6,7 +6,7 @@ internal static class Constants
 #if WINDOWS
 #error Not implemented. (WINDOWS)
 #elif LINUX
-"vulkan"
+		"libvulkan.so"
 #elif MAC
 #error Not implemented. (MAC)
 #else
@@ -16,9 +16,9 @@ internal static class Constants
 
 	public const string GLFW_LIB =
 #if WINDOWS
-	"glfw3"
+		"glfw3"
 #elif LINUX
-	"glfw"
+		"libglfw.so"
 #elif MAC
 #error Not implemented. (MAC)
 #else
@@ -30,7 +30,7 @@ internal static class Constants
 #if WINDOWS
 #error Not implemented. (WINDOWS)
 #elif LINUX
-	"shaderc_shared"
+		"libshaderc_shared.so"
 #elif MAC
 #error Not implemented. (MAC)
 #else

@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -35,8 +35,6 @@ public readonly struct CommandBufferAllocateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return commandBuffers.Select(x => new CommandBuffer(x, device, commandPool)).ToArray();
-
-		[DllImport(VK_LIB)] static extern Result vkAllocateCommandBuffers(DeviceHandle device, in CommandBufferAllocateInfo createInfo, ref CommandBufferHandle pCommandBuffers);
 	}
 
 	public CommandBufferAllocateInfo(

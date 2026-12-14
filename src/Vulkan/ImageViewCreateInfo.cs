@@ -1,7 +1,6 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -35,8 +34,6 @@ public readonly struct ImageViewCreateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateImageView(DeviceHandle device, in ImageViewCreateInfo createInfo, AllocationCallbacksHandle allocator, out ImageViewHandle imageView);
 	}
 
 	public ImageViewCreateInfo(

@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -36,8 +36,6 @@ public readonly struct DescriptorSetAllocateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return descriptorSetHandles.Select(x => new DescriptorSet(x, device, descriptorPool)).ToArray();
-
-		[DllImport(VK_LIB)] static extern Result vkAllocateDescriptorSets(DeviceHandle device, in DescriptorSetAllocateInfo createInfo, ref DescriptorSetHandle pDescriptorSets);
 	}
 
 	public void Dispose()

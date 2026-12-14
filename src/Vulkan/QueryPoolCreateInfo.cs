@@ -1,8 +1,4 @@
-using System;
-using System.Linq;
-using System.Runtime.InteropServices;
-
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -32,8 +28,6 @@ public readonly struct QueryPoolCreateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateQueryPool(DeviceHandle device, in QueryPoolCreateInfo createInfo, AllocationCallbacksHandle allocator, out QueryPoolHandle framebuffer);
 	}
 
 	public QueryPoolCreateInfo(

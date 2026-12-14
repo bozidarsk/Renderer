@@ -1,6 +1,4 @@
-using System.Runtime.InteropServices;
-
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -28,8 +26,6 @@ public readonly struct CommandPoolCreateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateCommandPool(DeviceHandle device, in CommandPoolCreateInfo createInfo, AllocationCallbacksHandle allocator, out CommandPoolHandle commandPool);
 	}
 
 	public CommandPoolCreateInfo(

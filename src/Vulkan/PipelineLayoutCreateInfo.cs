@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -36,8 +35,6 @@ public readonly struct PipelineLayoutCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreatePipelineLayout(DeviceHandle device, in PipelineLayoutCreateInfo createInfo, AllocationCallbacksHandle allocator, out PipelineLayoutHandle pipelineLayout);
 	}
 
 	public void Dispose()

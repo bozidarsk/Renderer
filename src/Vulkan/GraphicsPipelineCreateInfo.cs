@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
@@ -54,12 +54,10 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 
 	public Pipeline CreateGraphicsPipeline(Device device, AllocationCallbacks? allocator)
 	{
-		Result result = vkCreateGraphicsPipelines(device.Handle, default, 1, in this, allocator?.Handle ?? default, out PipelineHandle handle);
+		Result result = vkCreateGraphicsPipelines(device.Handle, default, 1, ref MemoryMarshal.GetArrayDataReference([this]), allocator?.Handle ?? default, out PipelineHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateGraphicsPipelines(DeviceHandle device, PipelineCacheHandle cache, uint count, in GraphicsPipelineCreateInfo createInfos, AllocationCallbacksHandle allocator, out PipelineHandle graphicsPipeline);
 	}
 
 	public void Dispose()
