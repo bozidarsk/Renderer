@@ -18,7 +18,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct SwapchainCreateInfo : IDisposable
 {
-	public readonly StructureType Type = StructureType.SwapchainCreateInfo;
+	public readonly StructureType Type = StructureType.SwapchainCreateInfoKHR;
 	public readonly nint Next;
 	public readonly SwapchainCreateFlags Flags;
 	private readonly SurfaceHandle surface;

@@ -24,14 +24,24 @@ public enum DescriptorType : uint
 	UniformBufferDynamic = 8,
 	StorageBufferDynamic = 9,
 	InputAttachment = 10,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	InlineUniformBlock = 1000138000,
-	AccelerationStructureKhr = 1000150000,
-	AccelerationStructureNv = 1000165000,
-	SampleWeightImageQcom = 1000440000,
-	BlockMatchImageQcom = 1000440001,
-	TensorArm = 1000460000,
-	MutableExt = 1000351000,
-	PartitionedAccelerationStructureNv = 1000570000,
-	InlineUniformBlockExt = InlineUniformBlock,
-	MutableValve = MutableExt,
+	/// <remarks>Provided by: VK_KHR_acceleration_structure</remarks>
+	AccelerationStructureKHR = 1000150000,
+	/// <remarks>Provided by: VK_NV_ray_tracing</remarks>
+	AccelerationStructureNV = 1000165000,
+	/// <remarks>Provided by: VK_QCOM_image_processing</remarks>
+	SampleWeightImageQCOM = 1000440000,
+	/// <remarks>Provided by: VK_QCOM_image_processing</remarks>
+	BlockMatchImageQCOM = 1000440001,
+	/// <remarks>Provided by: VK_ARM_tensors</remarks>
+	TensorARM = 1000460000,
+	/// <remarks>Provided by: VK_EXT_mutable_descriptor_type</remarks>
+	MutableEXT = 1000351000,
+	/// <remarks>Provided by: VK_NV_partitioned_acceleration_structure</remarks>
+	PartitionedAccelerationStructureNV = 1000570000,
+	/// <remarks>Provided by: VK_EXT_inline_uniform_block</remarks>
+	InlineUniformBlockEXT = InlineUniformBlock,
+	/// <remarks>Provided by: VK_VALVE_mutable_descriptor_type</remarks>
+	MutableVALVE = MutableEXT,
 }

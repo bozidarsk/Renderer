@@ -14,4 +14,6 @@ namespace Vulkan;
 [System.Flags]
 public enum MemoryMapFlags : uint
 {
+	/// <remarks>Provided by: VK_EXT_map_memory_placed</remarks>
+	PlacedEXT = 0x00000001,
 }

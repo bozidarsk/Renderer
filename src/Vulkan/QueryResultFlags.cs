@@ -13,9 +13,10 @@ namespace Vulkan;
 /// </remarks>
 public enum QueryResultFlags : uint
 {
-	Bits64 = 0x00000001,
+	As64Bits = 0x00000001,
 	Wait = 0x00000002,
 	WithAvailability = 0x00000004,
 	Partial = 0x00000008,
-	WithStatusKhr = 0x00000010,
+	/// <remarks>Provided by: VK_KHR_video_queue</remarks>
+	WithStatusKHR = 0x00000010,
 }

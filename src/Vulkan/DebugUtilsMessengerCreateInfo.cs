@@ -18,7 +18,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct DebugUtilsMessengerCreateInfo
 {
-	public readonly StructureType Type = StructureType.DebugUtilsMessengerCreateInfoExt;
+	public readonly StructureType Type = StructureType.DebugUtilsMessengerCreateInfoEXT;
 	public readonly nint Next;
 	public readonly DebugUtilsMessengerCreateFlags Flags;
 	public readonly DebugUtilsMessageSeverity MessageSeverity;

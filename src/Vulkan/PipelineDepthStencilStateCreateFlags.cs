@@ -14,8 +14,12 @@ namespace Vulkan;
 [System.Flags]
 public enum PipelineDepthStencilStateCreateFlags : uint
 {
-	RasterizationOrderAttachmentDepthAccessExt = 0x00000001,
-	RasterizationOrderAttachmentStencilAccessExt = 0x00000002,
-	RasterizationOrderAttachmentDepthAccessArm = RasterizationOrderAttachmentDepthAccessExt,
-	RasterizationOrderAttachmentStencilAccessArm = RasterizationOrderAttachmentStencilAccessExt,
+	/// <remarks>Provided by: VK_EXT_rasterization_order_attachment_access</remarks>
+	RasterizationOrderAttachmentDepthAccessEXT = 0x00000001,
+	/// <remarks>Provided by: VK_EXT_rasterization_order_attachment_access</remarks>
+	RasterizationOrderAttachmentStencilAccessEXT = 0x00000002,
+	/// <remarks>Provided by: VK_ARM_rasterization_order_attachment_access</remarks>
+	RasterizationOrderAttachmentDepthAccessARM = RasterizationOrderAttachmentDepthAccessEXT,
+	/// <remarks>Provided by: VK_ARM_rasterization_order_attachment_access</remarks>
+	RasterizationOrderAttachmentStencilAccessARM = RasterizationOrderAttachmentStencilAccessEXT,
 }

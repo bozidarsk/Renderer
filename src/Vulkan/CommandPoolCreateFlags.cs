@@ -15,5 +15,6 @@ public enum CommandPoolCreateFlags : uint
 {
 	Transient = 0x00000001,
 	ResetCommandBuffer = 0x00000002,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	Protected = 0x00000004,
 }

@@ -19,6 +19,8 @@ public enum BorderColor : uint
 	IntOpaqueBlack = 3,
 	FloatOpaqueWhite = 4,
 	IntOpaqueWhite = 5,
-	FloatCustomExt = 1000287003,
-	IntCustomExt = 1000287004,
+	/// <remarks>Provided by: VK_EXT_custom_border_color</remarks>
+	FloatCustomEXT = 1000287003,
+	/// <remarks>Provided by: VK_EXT_custom_border_color</remarks>
+	IntCustomEXT = 1000287004,
 }

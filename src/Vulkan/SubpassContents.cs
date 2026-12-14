@@ -15,6 +15,8 @@ public enum SubpassContents : uint
 {
 	Inline = 0,
 	SecondaryCommandBuffers = 1,
-	InlineAndSecondaryCommandBuffersKhr = 1000451000,
-	InlineAndSecondaryCommandBuffersExt = InlineAndSecondaryCommandBuffersKhr,
+	/// <remarks>Provided by: VK_KHR_maintenance7</remarks>
+	InlineAndSecondaryCommandBuffersKHR = 1000451000,
+	/// <remarks>Provided by: VK_EXT_nested_command_buffer</remarks>
+	InlineAndSecondaryCommandBuffersEXT = InlineAndSecondaryCommandBuffersKHR,
 }

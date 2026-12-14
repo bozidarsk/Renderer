@@ -15,10 +15,16 @@ namespace Vulkan;
 public enum DescriptorPoolCreateFlags : uint
 {
 	FreeDescriptorSet = 0x00000001,
+	/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 	UpdateAfterBind = 0x00000002,
-	HostOnlyExt = 0x00000004,
-	AllowOverallocationSetsNv = 0x00000008,
-	AllowOverallocationPoolsNv = 0x00000010,
-	UpdateAfterBindExt = UpdateAfterBind,
-	HostOnlyValve = HostOnlyExt,
+	/// <remarks>Provided by: VK_EXT_mutable_descriptor_type</remarks>
+	HostOnlyEXT = 0x00000004,
+	/// <remarks>Provided by: VK_NV_descriptor_pool_overallocation</remarks>
+	AllowOverallocationSetsNV = 0x00000008,
+	/// <remarks>Provided by: VK_NV_descriptor_pool_overallocation</remarks>
+	AllowOverallocationPoolsNV = 0x00000010,
+	/// <remarks>Provided by: VK_EXT_descriptor_indexing</remarks>
+	UpdateAfterBindEXT = UpdateAfterBind,
+	/// <remarks>Provided by: VK_VALVE_mutable_descriptor_type</remarks>
+	HostOnlyVALVE = HostOnlyEXT,
 }

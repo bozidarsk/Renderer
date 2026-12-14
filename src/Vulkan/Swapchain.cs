@@ -57,7 +57,7 @@ public sealed class Swapchain : IDisposable
 
 			using var nameInfo = new DebugUtilsObjectNameInfo(
 				next: default,
-				objectType: ObjectType.SwapchainKhr,
+				objectType: ObjectType.SwapchainKHR,
 				objectHandle: (ulong)(nint)swapchain,
 				objectName: value ?? throw new ArgumentNullException()
 			);

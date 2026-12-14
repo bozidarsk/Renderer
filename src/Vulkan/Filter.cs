@@ -15,6 +15,8 @@ public enum Filter : uint
 {
 	Nearest = 0,
 	Linear = 1,
-	Cubic = 1000015000,
-	CubicImg = Cubic,
+	/// <remarks>Provided by: VK_EXT_filter_cubic</remarks>
+	CubicEXT = 1000015000,
+	/// <remarks>Provided by: VK_IMG_filter_cubic</remarks>
+	CubicIMG = CubicEXT,
 }

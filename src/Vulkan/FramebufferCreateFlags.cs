@@ -14,6 +14,8 @@ namespace Vulkan;
 [System.Flags]
 public enum FramebufferCreateFlags : uint
 {
+	/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 	Imageless = 0x00000001,
-	ImagelessKhr = Imageless,
+	/// <remarks>Provided by: VK_KHR_imageless_framebuffer</remarks>
+	ImagelessKHR = Imageless,
 }

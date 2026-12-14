@@ -22,11 +22,18 @@ public enum ResolveMode : uint
 	Average = 0x00000002,
 	Min = 0x00000004,
 	Max = 0x00000008,
-	ExternalFormatDownsampleAndroid = 0x00000010,
-	CustomExt = 0x00000020,
+	/// <remarks>Provided by: VK_ANDROID_external_format_resolve with VK_KHR_dynamic_rendering or VK_VERSION_1_3</remarks>
+	ExternalFormatDownsampleANDROID = 0x00000010,
+	/// <remarks>Provided by: VK_EXT_custom_resolve with VK_KHR_dynamic_rendering or VK_VERSION_1_3</remarks>
+	CustomEXT = 0x00000020,
+	/// <remarks>Provided by: VK_KHR_depth_stencil_resolve</remarks>
 	NoneKhr = None,
-	SampleZeroKhr = SampleZero,
-	AverageKhr = Average,
-	MinKhr = Min,
-	MaxKhr = Max,
+	/// <remarks>Provided by: VK_KHR_depth_stencil_resolve</remarks>
+	SampleZeroKHR = SampleZero,
+	/// <remarks>Provided by: VK_KHR_depth_stencil_resolve</remarks>
+	AverageKHR = Average,
+	/// <remarks>Provided by: VK_KHR_depth_stencil_resolve</remarks>
+	MinKHR = Min,
+	/// <remarks>Provided by: VK_KHR_depth_stencil_resolve</remarks>
+	MaxKHR = Max,
 }

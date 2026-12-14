@@ -13,7 +13,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct VertexInputAttributeDescription2
 {
-	public readonly StructureType Type = StructureType.VertexInputAttributeDescription2Ext;
+	public readonly StructureType Type = StructureType.VertexInputAttributeDescription2EXT;
 	public readonly nint Next;
 	public readonly VertexInputAttributeDescription Description;
 

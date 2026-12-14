@@ -18,7 +18,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct DebugUtilsMessengerCallbackData : IDisposable
 {
-	public readonly StructureType Type = StructureType.DebugUtilsMessengerCallbackDataExt;
+	public readonly StructureType Type = StructureType.DebugUtilsMessengerCallbackDataEXT;
 	public readonly nint Next;
 	public readonly DebugUtilsMessengerCallbackDataFlags Flags;
 	private readonly cstring messageIdName;

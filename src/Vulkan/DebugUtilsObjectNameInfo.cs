@@ -17,7 +17,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct DebugUtilsObjectNameInfo : IDisposable
 {
-	public readonly StructureType Type = StructureType.DebugUtilsObjectNameInfoExt;
+	public readonly StructureType Type = StructureType.DebugUtilsObjectNameInfoEXT;
 	public readonly nint Next;
 	public readonly ObjectType ObjectType;
 	public readonly ulong ObjectHandle;

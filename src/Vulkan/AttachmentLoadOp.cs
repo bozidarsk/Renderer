@@ -16,7 +16,10 @@ public enum AttachmentLoadOp : uint
 	Load = 0,
 	Clear = 1,
 	DontCare = 2,
+	/// <remarks>Provided by: VK_VERSION_1_4</remarks>
 	None = 1000400000,
-	NoneExt = None,
-	NoneKhr = None,
+	/// <remarks>Provided by: VK_EXT_load_store_op_none</remarks>
+	NoneEXT = None,
+	/// <remarks>Provided by: VK_KHR_load_store_op_none</remarks>
+	NoneKHR = None,
 }

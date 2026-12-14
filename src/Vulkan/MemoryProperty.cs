@@ -19,8 +19,12 @@ public enum MemoryProperty : uint
 	HostCoherent = 0x00000004,
 	HostCached = 0x00000008,
 	LazilyAllocated = 0x00000010,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	Protected = 0x00000020,
-	DeviceCoherentAmd = 0x00000040,
-	DeviceUncachedAmd = 0x00000080,
-	RdmaCapableNv = 0x00000100,
+	/// <remarks>Provided by: VK_AMD_device_coherent_memory</remarks>
+	DeviceCoherentAMD = 0x00000040,
+	/// <remarks>Provided by: VK_AMD_device_coherent_memory</remarks>
+	DeviceUncachedAMD = 0x00000080,
+	/// <remarks>Provided by: VK_NV_external_memory_rdma</remarks>
+	RdmaCapableNV = 0x00000100,
 }

@@ -15,9 +15,14 @@ public enum PipelineBindPoint : uint
 {
 	Graphics = 0,
 	Compute = 1,
-	ExecutionGraphAmdx = 1000134000,
-	RayTracing = 1000165000,
-	SubpassShadingHuawei = 1000369003,
-	DataGraphArm = 1000507000,
-	RayTracingNv = RayTracing,
+	/// <remarks>Provided by: VK_AMDX_shader_enqueue</remarks>
+	ExecutionGraphAMDX = 1000134000,
+	/// <remarks>Provided by: VK_KHR_ray_tracing_pipeline</remarks>
+	RayTracingKHR = 1000165000,
+	/// <remarks>Provided by: VK_HUAWEI_subpass_shading</remarks>
+	SubpassShadingHUAWEI = 1000369003,
+	/// <remarks>Provided by: VK_ARM_data_graph</remarks>
+	DataGraphARM = 1000507000,
+	/// <remarks>Provided by: VK_NV_ray_tracing</remarks>
+	RayTracingNV = RayTracingKHR,
 }

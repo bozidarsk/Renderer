@@ -14,9 +14,14 @@ namespace Vulkan;
 [System.Flags]
 public enum SamplerCreateFlags : uint
 {
-	Subsampled = 0x00000001,
-	SubsampledCoarseReconstruction = 0x00000002,
-	DescriptorBufferCaptureReplay = 0x00000008,
-	NonSeamlessCubeMap = 0x00000004,
-	ImageProcessingQcom = 0x00000010,
+	/// <remarks>Provided by: VK_EXT_fragment_density_map</remarks>
+	SubsampledEXT = 0x00000001,
+	/// <remarks>Provided by: VK_EXT_fragment_density_map</remarks>
+	SubsampledCoarseReconstructionEXT = 0x00000002,
+	/// <remarks>Provided by: VK_EXT_descriptor_buffer</remarks>
+	DescriptorBufferCaptureReplayEXT = 0x00000008,
+	/// <remarks>Provided by: VK_EXT_non_seamless_cube_map</remarks>
+	NonSeamlessCubeMapEXT = 0x00000004,
+	/// <remarks>Provided by: VK_QCOM_image_processing</remarks>
+	ImageProcessingQCOM = 0x00000010,
 }

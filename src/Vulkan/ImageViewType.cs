@@ -13,11 +13,11 @@ namespace Vulkan;
 /// </remarks>
 public enum ImageViewType : uint
 {
-	Generic1D = 0,
-	Generic2D = 1,
-	Generic3D = 2,
+	OneDimensional = 0,
+	TwoDimensional = 1,
+	ThreeDimensional = 2,
 	Cube = 3,
-	Array1D = 4,
-	Array2D = 5,
+	OneDimensionalArray = 4,
+	TwoDimensionalArray = 5,
 	CubeArray = 6,
 }

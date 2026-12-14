@@ -17,7 +17,7 @@ namespace Vulkan;
 /// </remarks>
 public unsafe struct DebugUtilsLabel : IDisposable
 {
-	public readonly StructureType Type = StructureType.DebugUtilsLabelExt;
+	public readonly StructureType Type = StructureType.DebugUtilsLabelEXT;
 	public readonly nint Next;
 	private readonly cstring labelName;
 	private fixed float color[4];

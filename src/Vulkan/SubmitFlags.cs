@@ -19,4 +19,6 @@ namespace Vulkan;
 public enum SubmitFlags : uint
 {
 	Protected = 0x00000001,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	ProtectedKHR = Protected,
 }

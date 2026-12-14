@@ -16,19 +16,34 @@ public enum QueryType : uint
 	Occlusion = 0,
 	PipelineStatistics = 1,
 	Timestamp = 2,
-	ResultStatusOnlyKhr = 1000023000,
-	TransformFeedbackStreamExt = 1000028004,
-	PerformanceQueryKhr = 1000116000,
-	AccelerationStructureCompactedSizeKhr = 1000150000,
-	AccelerationStructureSerializationSizeKhr = 1000150001,
-	AccelerationStructureCompactedSizeNv = 1000165000,
-	TimeElapsedQcom = 1000173000,
-	PerformanceQueryIntel = 1000210000,
-	VideoEncodeFeedbackKhr = 1000299000,
-	MeshPrimitivesGeneratedExt = 1000328000,
-	PrimitivesGeneratedExt = 1000382000,
-	AccelerationStructureSerializationBottomLevelPointersKhr = 1000386000,
-	AccelerationStructureSizeKhr = 1000386001,
-	MicromapSerializationSizeExt = 1000396000,
-	MicromapCompactedSizeExt = 1000396001,
+	/// <remarks>Provided by: VK_KHR_video_queue</remarks>
+	ResultStatusOnlyKHR = 1000023000,
+	/// <remarks>Provided by: VK_EXT_transform_feedback</remarks>
+	TransformFeedbackStreamEXT = 1000028004,
+	/// <remarks>Provided by: VK_KHR_performance_query</remarks>
+	PerformanceQueryKHR = 1000116000,
+	/// <remarks>Provided by: VK_KHR_acceleration_structure</remarks>
+	AccelerationStructureCompactedSizeKHR = 1000150000,
+	/// <remarks>Provided by: VK_KHR_acceleration_structure</remarks>
+	AccelerationStructureSerializationSizeKHR = 1000150001,
+	/// <remarks>Provided by: VK_NV_ray_tracing</remarks>
+	AccelerationStructureCompactedSizeNV = 1000165000,
+	/// <remarks>Provided by: VK_QCOM_elapsed_timer_query</remarks>
+	TimeElapsedQCOM = 1000173000,
+	/// <remarks>Provided by: VK_INTEL_performance_query</remarks>
+	PerformanceQueryINTEL = 1000210000,
+	/// <remarks>Provided by: VK_KHR_video_encode_queue</remarks>
+	VideoEncodeFeedbackKHR = 1000299000,
+	/// <remarks>Provided by: VK_EXT_mesh_shader</remarks>
+	MeshPrimitivesGeneratedEXT = 1000328000,
+	/// <remarks>Provided by: VK_EXT_primitives_generated_query</remarks>
+	PrimitivesGeneratedEXT = 1000382000,
+	/// <remarks>Provided by: VK_KHR_ray_tracing_maintenance1</remarks>
+	AccelerationStructureSerializationBottomLevelPointersKHR = 1000386000,
+	/// <remarks>Provided by: VK_KHR_ray_tracing_maintenance1</remarks>
+	AccelerationStructureSizeKHR = 1000386001,
+	/// <remarks>Provided by: VK_EXT_opacity_micromap</remarks>
+	MicromapSerializationSizeEXT = 1000396000,
+	/// <remarks>Provided by: VK_EXT_opacity_micromap</remarks>
+	MicromapCompactedSizeEXT = 1000396001,
 }

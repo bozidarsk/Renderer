@@ -25,7 +25,10 @@ public enum QueryPipelineStatisticFlags : uint
 	TessellationControlShaderPatches = 0x00000100,
 	TessellationEvaluationShaderInvocations = 0x00000200,
 	ComputeShaderInvocations = 0x00000400,
-	TaskShaderInvocationsExt = 0x00000800,
-	MeshShaderInvocationsExt = 0x00001000,
-	ClusterCullingShaderInvocationsHuawei = 0x00002000,
+	/// <remarks>Provided by: VK_EXT_mesh_shader</remarks>
+	TaskShaderInvocationsEXT = 0x00000800,
+	/// <remarks>Provided by: VK_EXT_mesh_shader</remarks>
+	MeshShaderInvocationsEXT = 0x00001000,
+	/// <remarks>Provided by: VK_HUAWEI_cluster_culling_shader</remarks>
+	ClusterCullingShaderInvocationsHUAWEI = 0x00002000,
 }

@@ -13,7 +13,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct PhysicalDeviceExtendedDynamicState3Features
 {
-	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicState3FeaturesExt;
+	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicState3FeaturesEXT;
 	public readonly nint Next;
 	public readonly bool32 TessellationDomainOrigin;
 	public readonly bool32 DepthClampEnable;

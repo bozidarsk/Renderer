@@ -15,5 +15,6 @@ public enum ImageTiling : uint
 {
 	Optimal = 0,
 	Linear = 1,
-	DrmFormatModifierExt = 1000158000,
+	/// <remarks>Provided by: VK_EXT_image_drm_format_modifier</remarks>
+	DrmFormatModifierEXT = 1000158000,
 }

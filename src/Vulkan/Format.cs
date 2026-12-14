@@ -144,195 +144,396 @@ public enum Format : uint
 	D16UNormS8UInt = 128,
 	D24UNormS8UInt = 129,
 	D32SFloatS8UInt = 130,
-	Bc1RGBUNormBlock = 131,
-	Bc1RGBSRGBBlock = 132,
-	Bc1RGBaUNormBlock = 133,
-	Bc1RGBaSRGBBlock = 134,
-	Bc2UNormBlock = 135,
-	Bc2SRGBBlock = 136,
-	Bc3UNormBlock = 137,
-	Bc3SRGBBlock = 138,
-	Bc4UNormBlock = 139,
-	Bc4SNormBlock = 140,
-	Bc5UNormBlock = 141,
-	Bc5SNormBlock = 142,
-	Bc6hUFloatBlock = 143,
-	Bc6hSFloatBlock = 144,
-	Bc7UNormBlock = 145,
-	Bc7SRGBBlock = 146,
-	Etc2R8G8B8UNormBlock = 147,
-	Etc2R8G8B8SRGBBlock = 148,
-	Etc2R8G8B8A1UNormBlock = 149,
-	Etc2R8G8B8A1SRGBBlock = 150,
-	Etc2R8G8B8A8UNormBlock = 151,
-	Etc2R8G8B8A8SRGBBlock = 152,
-	EacR11UNormBlock = 153,
-	EacR11SNormBlock = 154,
-	EacR11G11UNormBlock = 155,
-	EacR11G11SNormBlock = 156,
-	Astc4x4UNormBlock = 157,
-	Astc4x4SRGBBlock = 158,
-	Astc5x4UNormBlock = 159,
-	Astc5x4SRGBBlock = 160,
-	Astc5x5UNormBlock = 161,
-	Astc5x5SRGBBlock = 162,
-	Astc6x5UNormBlock = 163,
-	Astc6x5SRGBBlock = 164,
-	Astc6x6UNormBlock = 165,
-	Astc6x6SRGBBlock = 166,
-	Astc8x5UNormBlock = 167,
-	Astc8x5SRGBBlock = 168,
-	Astc8x6UNormBlock = 169,
-	Astc8x6SRGBBlock = 170,
-	Astc8x8UNormBlock = 171,
-	Astc8x8SRGBBlock = 172,
-	Astc10x5UNormBlock = 173,
-	Astc10x5SRGBBlock = 174,
-	Astc10x6UNormBlock = 175,
-	Astc10x6SRGBBlock = 176,
-	Astc10x8UNormBlock = 177,
-	Astc10x8SRGBBlock = 178,
-	Astc10x10UNormBlock = 179,
-	Astc10x10SRGBBlock = 180,
-	Astc12x10UNormBlock = 181,
-	Astc12x10SRGBBlock = 182,
-	Astc12x12UNormBlock = 183,
-	Astc12x12SRGBBlock = 184,
+	BC1RGBUNormBlock = 131,
+	BC1RGBSRGBBlock = 132,
+	BC1RGBAUNormBlock = 133,
+	BC1RGBASRGBBlock = 134,
+	BC2UNormBlock = 135,
+	BC2SRGBBlock = 136,
+	BC3UNormBlock = 137,
+	BC3SRGBBlock = 138,
+	BC4UNormBlock = 139,
+	BC4SNormBlock = 140,
+	BC5UNormBlock = 141,
+	BC5SNormBlock = 142,
+	BC6HUFloatBlock = 143,
+	BC6HSFloatBlock = 144,
+	BC7UNormBlock = 145,
+	BC7SRGBBlock = 146,
+	ETC2R8G8B8UNormBlock = 147,
+	ETC2R8G8B8SRGBBlock = 148,
+	ETC2R8G8B8A1UNormBlock = 149,
+	ETC2R8G8B8A1SRGBBlock = 150,
+	ETC2R8G8B8A8UNormBlock = 151,
+	ETC2R8G8B8A8SRGBBlock = 152,
+	EACR11UNormBlock = 153,
+	EACR11SNormBlock = 154,
+	EACR11G11UNormBlock = 155,
+	EACR11G11SNormBlock = 156,
+	ASTC4x4UNormBlock = 157,
+	ASTC4x4SRGBBlock = 158,
+	ASTC5x4UNormBlock = 159,
+	ASTC5x4SRGBBlock = 160,
+	ASTC5x5UNormBlock = 161,
+	ASTC5x5SRGBBlock = 162,
+	ASTC6x5UNormBlock = 163,
+	ASTC6x5SRGBBlock = 164,
+	ASTC6x6UNormBlock = 165,
+	ASTC6x6SRGBBlock = 166,
+	ASTC8x5UNormBlock = 167,
+	ASTC8x5SRGBBlock = 168,
+	ASTC8x6UNormBlock = 169,
+	ASTC8x6SRGBBlock = 170,
+	ASTC8x8UNormBlock = 171,
+	ASTC8x8SRGBBlock = 172,
+	ASTC10x5UNormBlock = 173,
+	ASTC10x5SRGBBlock = 174,
+	ASTC10x6UNormBlock = 175,
+	ASTC10x6SRGBBlock = 176,
+	ASTC10x8UNormBlock = 177,
+	ASTC10x8SRGBBlock = 178,
+	ASTC10x10UNormBlock = 179,
+	ASTC10x10SRGBBlock = 180,
+	ASTC12x10UNormBlock = 181,
+	ASTC12x10SRGBBlock = 182,
+	ASTC12x12UNormBlock = 183,
+	ASTC12x12SRGBBlock = 184,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G8B8G8R8422UNorm = 1000156000,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	B8G8R8G8422UNorm = 1000156001,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G8B8R83Plane420UNorm = 1000156002,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G8B8R82Plane420UNorm = 1000156003,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G8B8R83Plane422UNorm = 1000156004,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G8B8R82Plane422UNorm = 1000156005,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G8B8R83Plane444UNorm = 1000156006,
-	R10x6UNormPack16 = 1000156007,
-	R10x6G10x6UNorm2pack16 = 1000156008,
-	R10x6G10x6B10x6A10x6UNorm4pack16 = 1000156009,
-	G10x6B10x6G10x6R10x6422UNorm4pack16 = 1000156010,
-	B10x6G10x6R10x6G10x6422UNorm4pack16 = 1000156011,
-	G10x6B10x6R10x63Plane420UNorm3pack16 = 1000156012,
-	G10x6B10x6R10x62Plane420UNorm3pack16 = 1000156013,
-	G10x6B10x6R10x63Plane422UNorm3pack16 = 1000156014,
-	G10x6B10x6R10x62Plane422UNorm3pack16 = 1000156015,
-	G10x6B10x6R10x63Plane444UNorm3pack16 = 1000156016,
-	R12x4UNormPack16 = 1000156017,
-	R12x4G12x4UNorm2pack16 = 1000156018,
-	R12x4G12x4B12x4A12x4UNorm4pack16 = 1000156019,
-	G12x4B12x4G12x4R12x4422UNorm4pack16 = 1000156020,
-	B12x4G12x4R12x4G12x4422UNorm4pack16 = 1000156021,
-	G12x4B12x4R12x43Plane420UNorm3pack16 = 1000156022,
-	G12x4B12x4R12x42Plane420UNorm3pack16 = 1000156023,
-	G12x4B12x4R12x43Plane422UNorm3pack16 = 1000156024,
-	G12x4B12x4R12x42Plane422UNorm3pack16 = 1000156025,
-	G12x4B12x4R12x43Plane444UNorm3pack16 = 1000156026,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	R10X6UNormPack16 = 1000156007,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	R10X6G10X6UNorm2Pack16 = 1000156008,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	R10X6G10X6B10X6A10X6UNorm4Pack16 = 1000156009,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G10X6B10X6G10X6R10X6422UNorm4Pack16 = 1000156010,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	B10X6G10X6R10X6G10X6422UNorm4Pack16 = 1000156011,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G10X6B10X6R10X63Plane420UNorm3Pack16 = 1000156012,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G10X6B10X6R10X62Plane420UNorm3Pack16 = 1000156013,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G10X6B10X6R10X63Plane422UNorm3Pack16 = 1000156014,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G10X6B10X6R10X62Plane422UNorm3Pack16 = 1000156015,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G10X6B10X6R10X63Plane444UNorm3Pack16 = 1000156016,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	R12X4UNormPack16 = 1000156017,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	R12X4G12X4UNorm2Pack16 = 1000156018,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	R12X4G12X4B12X4A12X4UNorm4Pack16 = 1000156019,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G12X4B12X4G12X4R12X4422UNorm4Pack16 = 1000156020,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	B12X4G12X4R12X4G12X4422UNorm4Pack16 = 1000156021,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G12X4B12X4R12X43Plane420UNorm3Pack16 = 1000156022,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G12X4B12X4R12X42Plane420UNorm3Pack16 = 1000156023,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G12X4B12X4R12X43Plane422UNorm3Pack16 = 1000156024,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G12X4B12X4R12X42Plane422UNorm3Pack16 = 1000156025,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	G12X4B12X4R12X43Plane444UNorm3Pack16 = 1000156026,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G16B16G16R16422UNorm = 1000156027,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	B16G16R16G16422UNorm = 1000156028,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G16B16R163Plane420UNorm = 1000156029,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G16B16R162Plane420UNorm = 1000156030,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G16B16R163Plane422UNorm = 1000156031,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G16B16R162Plane422UNorm = 1000156032,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	G16B16R163Plane444UNorm = 1000156033,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	G8B8R82Plane444UNorm = 1000330000,
-	G10x6B10x6R10x62Plane444UNorm3pack16 = 1000330001,
-	G12x4B12x4R12x42Plane444UNorm3pack16 = 1000330002,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	G10X6B10X6R10X62Plane444UNorm3Pack16 = 1000330001,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	G12X4B12X4R12X42Plane444UNorm3Pack16 = 1000330002,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	G16B16R162Plane444UNorm = 1000330003,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	A4R4G4B4UNormPack16 = 1000340000,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	A4B4G4R4UNormPack16 = 1000340001,
-	Astc4x4SFloatBlock = 1000066000,
-	Astc5x4SFloatBlock = 1000066001,
-	Astc5x5SFloatBlock = 1000066002,
-	Astc6x5SFloatBlock = 1000066003,
-	Astc6x6SFloatBlock = 1000066004,
-	Astc8x5SFloatBlock = 1000066005,
-	Astc8x6SFloatBlock = 1000066006,
-	Astc8x8SFloatBlock = 1000066007,
-	Astc10x5SFloatBlock = 1000066008,
-	Astc10x6SFloatBlock = 1000066009,
-	Astc10x8SFloatBlock = 1000066010,
-	Astc10x10SFloatBlock = 1000066011,
-	Astc12x10SFloatBlock = 1000066012,
-	Astc12x12SFloatBlock = 1000066013,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC4x4SFloatBlock = 1000066000,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC5x4SFloatBlock = 1000066001,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC5x5SFloatBlock = 1000066002,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC6x5SFloatBlock = 1000066003,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC6x6SFloatBlock = 1000066004,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC8x5SFloatBlock = 1000066005,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC8x6SFloatBlock = 1000066006,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC8x8SFloatBlock = 1000066007,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC10x5SFloatBlock = 1000066008,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC10x6SFloatBlock = 1000066009,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC10x8SFloatBlock = 1000066010,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC10x10SFloatBlock = 1000066011,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC12x10SFloatBlock = 1000066012,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
+	ASTC12x12SFloatBlock = 1000066013,
+	/// <remarks>Provided by: VK_VERSION_1_4</remarks>
 	A1B5G5R5UNormPack16 = 1000470000,
+	/// <remarks>Provided by: VK_VERSION_1_4</remarks>
 	A8UNorm = 1000470001,
-	Pvrtc12bppUNormBlockImg = 1000054000,
-	Pvrtc14bppUNormBlockImg = 1000054001,
-	Pvrtc22bppUNormBlockImg = 1000054002,
-	Pvrtc24bppUNormBlockImg = 1000054003,
-	Pvrtc12bppSRGBBlockImg = 1000054004,
-	Pvrtc14bppSRGBBlockImg = 1000054005,
-	Pvrtc22bppSRGBBlockImg = 1000054006,
-	Pvrtc24bppSRGBBlockImg = 1000054007,
-	R8BoolArm = 1000460000,
-	R16G16Sfixed5Nv = 1000464000,
-	R10x6UIntPack16Arm = 1000609000,
-	R10x6G10x6UInt2pack16Arm = 1000609001,
-	R10x6G10x6B10x6A10x6UInt4pack16Arm = 1000609002,
-	R12x4UIntPack16Arm = 1000609003,
-	R12x4G12x4UInt2pack16Arm = 1000609004,
-	R12x4G12x4B12x4A12x4UInt4pack16Arm = 1000609005,
-	R14x2UIntPack16Arm = 1000609006,
-	R14x2G14x2UInt2pack16Arm = 1000609007,
-	R14x2G14x2B14x2A14x2UInt4pack16Arm = 1000609008,
-	R14x2UNormPack16Arm = 1000609009,
-	R14x2G14x2UNorm2pack16Arm = 1000609010,
-	R14x2G14x2B14x2A14x2UNorm4pack16Arm = 1000609011,
-	G14x2B14x2R14x22Plane420UNorm3pack16Arm = 1000609012,
-	G14x2B14x2R14x22Plane422UNorm3pack16Arm = 1000609013,
-	Astc4x4SFloatBlockExt = Astc4x4SFloatBlock,
-	Astc5x4SFloatBlockExt = Astc5x4SFloatBlock,
-	Astc5x5SFloatBlockExt = Astc5x5SFloatBlock,
-	Astc6x5SFloatBlockExt = Astc6x5SFloatBlock,
-	Astc6x6SFloatBlockExt = Astc6x6SFloatBlock,
-	Astc8x5SFloatBlockExt = Astc8x5SFloatBlock,
-	Astc8x6SFloatBlockExt = Astc8x6SFloatBlock,
-	Astc8x8SFloatBlockExt = Astc8x8SFloatBlock,
-	Astc10x5SFloatBlockExt = Astc10x5SFloatBlock,
-	Astc10x6SFloatBlockExt = Astc10x6SFloatBlock,
-	Astc10x8SFloatBlockExt = Astc10x8SFloatBlock,
-	Astc10x10SFloatBlockExt = Astc10x10SFloatBlock,
-	Astc12x10SFloatBlockExt = Astc12x10SFloatBlock,
-	Astc12x12SFloatBlockExt = Astc12x12SFloatBlock,
-	G8B8G8R8422UNormKhr = G8B8G8R8422UNorm,
-	B8G8R8G8422UNormKhr = B8G8R8G8422UNorm,
-	G8B8R83Plane420UNormKhr = G8B8R83Plane420UNorm,
-	G8B8R82Plane420UNormKhr = G8B8R82Plane420UNorm,
-	G8B8R83Plane422UNormKhr = G8B8R83Plane422UNorm,
-	G8B8R82Plane422UNormKhr = G8B8R82Plane422UNorm,
-	G8B8R83Plane444UNormKhr = G8B8R83Plane444UNorm,
-	R10x6UNormPack16Khr = R10x6UNormPack16,
-	R10x6G10x6UNorm2pack16Khr = R10x6G10x6UNorm2pack16,
-	R10x6G10x6B10x6A10x6UNorm4pack16Khr = R10x6G10x6B10x6A10x6UNorm4pack16,
-	G10x6B10x6G10x6R10x6422UNorm4pack16Khr = G10x6B10x6G10x6R10x6422UNorm4pack16,
-	B10x6G10x6R10x6G10x6422UNorm4pack16Khr = B10x6G10x6R10x6G10x6422UNorm4pack16,
-	G10x6B10x6R10x63Plane420UNorm3pack16Khr = G10x6B10x6R10x63Plane420UNorm3pack16,
-	G10x6B10x6R10x62Plane420UNorm3pack16Khr = G10x6B10x6R10x62Plane420UNorm3pack16,
-	G10x6B10x6R10x63Plane422UNorm3pack16Khr = G10x6B10x6R10x63Plane422UNorm3pack16,
-	G10x6B10x6R10x62Plane422UNorm3pack16Khr = G10x6B10x6R10x62Plane422UNorm3pack16,
-	G10x6B10x6R10x63Plane444UNorm3pack16Khr = G10x6B10x6R10x63Plane444UNorm3pack16,
-	R12x4UNormPack16Khr = R12x4UNormPack16,
-	R12x4G12x4UNorm2pack16Khr = R12x4G12x4UNorm2pack16,
-	R12x4G12x4B12x4A12x4UNorm4pack16Khr = R12x4G12x4B12x4A12x4UNorm4pack16,
-	G12x4B12x4G12x4R12x4422UNorm4pack16Khr = G12x4B12x4G12x4R12x4422UNorm4pack16,
-	B12x4G12x4R12x4G12x4422UNorm4pack16Khr = B12x4G12x4R12x4G12x4422UNorm4pack16,
-	G12x4B12x4R12x43Plane420UNorm3pack16Khr = G12x4B12x4R12x43Plane420UNorm3pack16,
-	G12x4B12x4R12x42Plane420UNorm3pack16Khr = G12x4B12x4R12x42Plane420UNorm3pack16,
-	G12x4B12x4R12x43Plane422UNorm3pack16Khr = G12x4B12x4R12x43Plane422UNorm3pack16,
-	G12x4B12x4R12x42Plane422UNorm3pack16Khr = G12x4B12x4R12x42Plane422UNorm3pack16,
-	G12x4B12x4R12x43Plane444UNorm3pack16Khr = G12x4B12x4R12x43Plane444UNorm3pack16,
-	G16B16G16R16422UNormKhr = G16B16G16R16422UNorm,
-	B16G16R16G16422UNormKhr = B16G16R16G16422UNorm,
-	G16B16R163Plane420UNormKhr = G16B16R163Plane420UNorm,
-	G16B16R162Plane420UNormKhr = G16B16R162Plane420UNorm,
-	G16B16R163Plane422UNormKhr = G16B16R163Plane422UNorm,
-	G16B16R162Plane422UNormKhr = G16B16R162Plane422UNorm,
-	G16B16R163Plane444UNormKhr = G16B16R163Plane444UNorm,
-	G8B8R82Plane444UNormExt = G8B8R82Plane444UNorm,
-	G10x6B10x6R10x62Plane444UNorm3pack16Ext = G10x6B10x6R10x62Plane444UNorm3pack16,
-	G12x4B12x4R12x42Plane444UNorm3pack16Ext = G12x4B12x4R12x42Plane444UNorm3pack16,
-	G16B16R162Plane444UNormExt = G16B16R162Plane444UNorm,
-	A4R4G4B4UNormPack16Ext = A4R4G4B4UNormPack16,
-	A4B4G4R4UNormPack16Ext = A4B4G4R4UNormPack16,
-	R16G16S105Nv = R16G16Sfixed5Nv,
-	A1B5G5R5UNormPack16Khr = A1B5G5R5UNormPack16,
-	A8UNormKhr = A8UNorm,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC12BPPUNormBlockIMG = 1000054000,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC14BPPUNormBlockIMG = 1000054001,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC22BPPUNormBlockIMG = 1000054002,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC24BPPUNormBlockIMG = 1000054003,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC12BPPSRGBBlockIMG = 1000054004,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC14BPPSRGBBlockIMG = 1000054005,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC22BPPSRGBBlockIMG = 1000054006,
+	/// <remarks>Provided by: VK_IMG_format_pvrtc</remarks>
+	PVRTC24BPPSRGBBlockIMG = 1000054007,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC3x3x3UNormBlockEXT = 1000288000,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC3x3x3SRGBBlockEXT = 1000288001,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC3x3x3SFloatBlockEXT = 1000288002,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x3x3UNormBlockEXT = 1000288003,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x3x3SRGBBlockEXT = 1000288004,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x3x3SFloatBlockEXT = 1000288005,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x4x3UNormBlockEXT = 1000288006,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x4x3SRGBBlockEXT = 1000288007,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x4x3SFloatBlockEXT = 1000288008,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x4x4UNormBlockEXT = 1000288009,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x4x4SRGBBlockEXT = 1000288010,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC4x4x4SFloatBlockEXT = 1000288011,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x4x4UNormBlockEXT = 1000288012,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x4x4SRGBBlockEXT = 1000288013,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x4x4SFloatBlockEXT = 1000288014,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x5x4UNormBlockEXT = 1000288015,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x5x4SRGBBlockEXT = 1000288016,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x5x4SFloatBlockEXT = 1000288017,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x5x5UNormBlockEXT = 1000288018,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x5x5SRGBBlockEXT = 1000288019,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC5x5x5SFloatBlockEXT = 1000288020,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x5x5UNormBlockEXT = 1000288021,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x5x5SRGBBlockEXT = 1000288022,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x5x5SFloatBlockEXT = 1000288023,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x6x5UNormBlockEXT = 1000288024,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x6x5SRGBBlockEXT = 1000288025,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x6x5SFloatBlockEXT = 1000288026,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x6x6UNormBlockEXT = 1000288027,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x6x6SRGBBlockEXT = 1000288028,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_3d</remarks>
+	ASTC6x6x6SFloatBlockEXT = 1000288029,
+	/// <remarks>Provided by: VK_ARM_tensors</remarks>
+	R8BoolARM = 1000460000,
+	/// <remarks>Provided by: VK_KHR_shader_bfloat16 with VK_ARM_tensors</remarks>
+	R16SFloatFPENCODINGBFloat16ARM = 1000460001,
+	/// <remarks>Provided by: VK_EXT_shader_float8 with VK_ARM_tensors</remarks>
+	R8SFloatFPENCODINGFloat8E4M3ARM = 1000460002,
+	/// <remarks>Provided by: VK_EXT_shader_float8 with VK_ARM_tensors</remarks>
+	R8SFloatFPENCODINGFloat8E5M2ARM = 1000460003,
+	/// <remarks>Provided by: VK_NV_optical_flow</remarks>
+	R16G16SFixed5NV = 1000464000,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R10X6UIntPack16ARM = 1000609000,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R10X6G10X6UInt2Pack16ARM = 1000609001,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R10X6G10X6B10X6A10X6UInt4Pack16ARM = 1000609002,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R12X4UIntPack16ARM = 1000609003,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R12X4G12X4UInt2Pack16ARM = 1000609004,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R12X4G12X4B12X4A12X4UInt4Pack16ARM = 1000609005,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R14X2UIntPack16ARM = 1000609006,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R14X2G14X2UInt2Pack16ARM = 1000609007,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R14X2G14X2B14X2A14X2UInt4Pack16ARM = 1000609008,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R14X2UNormPack16ARM = 1000609009,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R14X2G14X2UNorm2Pack16ARM = 1000609010,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	R14X2G14X2B14X2A14X2UNorm4Pack16ARM = 1000609011,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	G14X2B14X2R14X22Plane420UNorm3Pack16ARM = 1000609012,
+	/// <remarks>Provided by: VK_ARM_format_pack</remarks>
+	G14X2B14X2R14X22Plane422UNorm3Pack16ARM = 1000609013,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC4x4SFloatBlockEXT = ASTC4x4SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC5x4SFloatBlockEXT = ASTC5x4SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC5x5SFloatBlockEXT = ASTC5x5SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC6x5SFloatBlockEXT = ASTC6x5SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC6x6SFloatBlockEXT = ASTC6x6SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC8x5SFloatBlockEXT = ASTC8x5SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC8x6SFloatBlockEXT = ASTC8x6SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC8x8SFloatBlockEXT = ASTC8x8SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC10x5SFloatBlockEXT = ASTC10x5SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC10x6SFloatBlockEXT = ASTC10x6SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC10x8SFloatBlockEXT = ASTC10x8SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC10x10SFloatBlockEXT = ASTC10x10SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC12x10SFloatBlockEXT = ASTC12x10SFloatBlock,
+	/// <remarks>Provided by: VK_EXT_texture_compression_astc_hdr</remarks>
+	ASTC12x12SFloatBlockEXT = ASTC12x12SFloatBlock,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G8B8G8R8422UNormKHR = G8B8G8R8422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	B8G8R8G8422UNormKHR = B8G8R8G8422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G8B8R83Plane420UNormKHR = G8B8R83Plane420UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G8B8R82Plane420UNormKHR = G8B8R82Plane420UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G8B8R83Plane422UNormKHR = G8B8R83Plane422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G8B8R82Plane422UNormKHR = G8B8R82Plane422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G8B8R83Plane444UNormKHR = G8B8R83Plane444UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	R10X6UNormPack16KHR = R10X6UNormPack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	R10X6G10X6UNorm2Pack16KHR = R10X6G10X6UNorm2Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	R10X6G10X6B10X6A10X6UNorm4Pack16KHR = R10X6G10X6B10X6A10X6UNorm4Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G10X6B10X6G10X6R10X6422UNorm4Pack16KHR = G10X6B10X6G10X6R10X6422UNorm4Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	B10X6G10X6R10X6G10X6422UNorm4Pack16KHR = B10X6G10X6R10X6G10X6422UNorm4Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G10X6B10X6R10X63Plane420UNorm3Pack16KHR = G10X6B10X6R10X63Plane420UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G10X6B10X6R10X62Plane420UNorm3Pack16KHR = G10X6B10X6R10X62Plane420UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G10X6B10X6R10X63Plane422UNorm3Pack16KHR = G10X6B10X6R10X63Plane422UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G10X6B10X6R10X62Plane422UNorm3Pack16KHR = G10X6B10X6R10X62Plane422UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G10X6B10X6R10X63Plane444UNorm3Pack16KHR = G10X6B10X6R10X63Plane444UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	R12X4UNormPack16KHR = R12X4UNormPack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	R12X4G12X4UNorm2Pack16KHR = R12X4G12X4UNorm2Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	R12X4G12X4B12X4A12X4UNorm4Pack16KHR = R12X4G12X4B12X4A12X4UNorm4Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G12X4B12X4G12X4R12X4422UNorm4Pack16KHR = G12X4B12X4G12X4R12X4422UNorm4Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	B12X4G12X4R12X4G12X4422UNorm4Pack16KHR = B12X4G12X4R12X4G12X4422UNorm4Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G12X4B12X4R12X43Plane420UNorm3Pack16KHR = G12X4B12X4R12X43Plane420UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G12X4B12X4R12X42Plane420UNorm3Pack16KHR = G12X4B12X4R12X42Plane420UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G12X4B12X4R12X43Plane422UNorm3Pack16KHR = G12X4B12X4R12X43Plane422UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G12X4B12X4R12X42Plane422UNorm3Pack16KHR = G12X4B12X4R12X42Plane422UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G12X4B12X4R12X43Plane444UNorm3Pack16KHR = G12X4B12X4R12X43Plane444UNorm3Pack16,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G16B16G16R16422UNormKHR = G16B16G16R16422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	B16G16R16G16422UNormKHR = B16G16R16G16422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G16B16R163Plane420UNormKHR = G16B16R163Plane420UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G16B16R162Plane420UNormKHR = G16B16R162Plane420UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G16B16R163Plane422UNormKHR = G16B16R163Plane422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G16B16R162Plane422UNormKHR = G16B16R162Plane422UNorm,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	G16B16R163Plane444UNormKHR = G16B16R163Plane444UNorm,
+	/// <remarks>Provided by: VK_EXT_ycbcr_2plane_444_formats</remarks>
+	G8B8R82Plane444UNormEXT = G8B8R82Plane444UNorm,
+	/// <remarks>Provided by: VK_EXT_ycbcr_2plane_444_formats</remarks>
+	G10X6B10X6R10X62Plane444UNorm3Pack16EXT = G10X6B10X6R10X62Plane444UNorm3Pack16,
+	/// <remarks>Provided by: VK_EXT_ycbcr_2plane_444_formats</remarks>
+	G12X4B12X4R12X42Plane444UNorm3Pack16EXT = G12X4B12X4R12X42Plane444UNorm3Pack16,
+	/// <remarks>Provided by: VK_EXT_ycbcr_2plane_444_formats</remarks>
+	G16B16R162Plane444UNormEXT = G16B16R162Plane444UNorm,
+	/// <remarks>Provided by: VK_EXT_4444_formats</remarks>
+	A4R4G4B4UNormPack16EXT = A4R4G4B4UNormPack16,
+	/// <remarks>Provided by: VK_EXT_4444_formats</remarks>
+	A4B4G4R4UNormPack16EXT = A4B4G4R4UNormPack16,
+	/// <remarks>Provided by: VK_KHR_maintenance5</remarks>
+	A1B5G5R5UNormPack16KHR = A1B5G5R5UNormPack16,
+	/// <remarks>Provided by: VK_KHR_maintenance5</remarks>
+	A8UNormKHR = A8UNorm,
 }

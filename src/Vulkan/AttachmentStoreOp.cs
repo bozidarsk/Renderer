@@ -15,8 +15,12 @@ public enum AttachmentStoreOp : uint
 {
 	Store = 0,
 	DontCare = 1,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	None = 1000301000,
-	NoneKhr = None,
-	NoneQcom = None,
-	NoneExt = None,
+	/// <remarks>Provided by: VK_KHR_dynamic_rendering, VK_KHR_load_store_op_none</remarks>
+	NoneKHR = None,
+	/// <remarks>Provided by: VK_QCOM_render_pass_store_ops</remarks>
+	NoneQCOM = None,
+	/// <remarks>Provided by: VK_EXT_load_store_op_none</remarks>
+	NoneEXT = None,
 }

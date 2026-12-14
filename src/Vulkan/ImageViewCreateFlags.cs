@@ -14,7 +14,10 @@ namespace Vulkan;
 [System.Flags]
 public enum ImageViewCreateFlags : uint
 {
-	FragmentDensityMapDynamic = 0x00000001,
-	DescriptorBufferCaptureReplay = 0x00000004,
-	FragmentDensityMapDeferred = 0x00000002,
+	/// <remarks>Provided by: VK_EXT_fragment_density_map</remarks>
+	FragmentDensityMapDynamicEXT = 0x00000001,
+	/// <remarks>Provided by: VK_EXT_descriptor_buffer</remarks>
+	DescriptorBufferCaptureReplayEXT = 0x00000004,
+	/// <remarks>Provided by: VK_EXT_fragment_density_map2</remarks>
+	FragmentDensityMapDeferredEXT = 0x00000002,
 }

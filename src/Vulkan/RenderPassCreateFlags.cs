@@ -14,6 +14,8 @@ namespace Vulkan;
 [System.Flags]
 public enum RenderPassCreateFlags : uint
 {
-	TransformQcom = 0x00000002,
-	PerLayerFragmentDensityValve = 0x00000004,
+	/// <remarks>Provided by: VK_QCOM_render_pass_transform</remarks>
+	TransformQCOM = 0x00000002,
+	/// <remarks>Provided by: VK_VALVE_fragment_density_map_layered</remarks>
+	PerLayerFragmentDensityVALVE = 0x00000004,
 }

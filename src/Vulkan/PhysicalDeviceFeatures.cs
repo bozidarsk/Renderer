@@ -18,7 +18,7 @@ namespace Vulkan;
 internal readonly struct PhysicalDeviceFeaturesStruct
 {
 	private readonly uint RobustBufferAccess;
-	private readonly uint FullDrawIndexUint32;
+	private readonly uint FullDrawIndexUInt32;
 	private readonly uint ImageCubeArray;
 	private readonly uint IndependentBlend;
 	private readonly uint GeometryShader;
@@ -109,7 +109,7 @@ internal readonly struct PhysicalDeviceFeaturesStruct
 public enum PhysicalDeviceFeatures : ulong
 {
 	RobustBufferAccess = 1ul << 0,
-	FullDrawIndexUint32 = 1ul << 1,
+	FullDrawIndexUInt32 = 1ul << 1,
 	ImageCubeArray = 1ul << 2,
 	IndependentBlend = 1ul << 3,
 	GeometryShader = 1ul << 4,

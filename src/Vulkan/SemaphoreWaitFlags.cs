@@ -19,4 +19,6 @@ namespace Vulkan;
 public enum SemaphoreWaitFlags : uint
 {
 	Any = 0x00000001,
+	/// <remarks>Provided by: VK_KHR_timeline_semaphore</remarks>
+	AnyKHR = Any,
 }

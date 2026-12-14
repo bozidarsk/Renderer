@@ -16,7 +16,7 @@ namespace Vulkan;
 /// </remarks>
 public readonly struct PresentInfo : IDisposable
 {
-	public readonly StructureType Type = StructureType.PresentInfo;
+	public readonly StructureType Type = StructureType.PresentInfoKHR;
 	public readonly nint Next;
 	private readonly uint waitSemaphoreCount;
 	private readonly Box<SemaphoreHandle> waitSemaphores;

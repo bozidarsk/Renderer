@@ -13,5 +13,6 @@ namespace Vulkan;
 /// </remarks>
 public enum QueryPoolCreateFlags : uint
 {
-	Reset = 0x00000001,
+	/// <remarks>Provided by: VK_KHR_maintenance9</remarks>
+	ResetKHR = 0x00000001,
 }

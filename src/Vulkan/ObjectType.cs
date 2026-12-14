@@ -39,39 +39,78 @@ public enum ObjectType : uint
 	DescriptorSet = 23,
 	Framebuffer = 24,
 	CommandPool = 25,
-	SamplerYcbcrConversion = 1000156000,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
 	DescriptorUpdateTemplate = 1000085000,
+	/// <remarks>Provided by: VK_VERSION_1_1</remarks>
+	SamplerYcbcrConversion = 1000156000,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	PrivateDataSlot = 1000295000,
-	SurfaceKhr = 1000000000,
-	SwapchainKhr = 1000001000,
-	DisplayKhr = 1000002000,
-	DisplayModeKhr = 1000002001,
-	DebugReportCallbackExt = 1000011000,
-	VideoSessionKhr = 1000023000,
-	VideoSessionParametersKhr = 1000023001,
-	CuModuleNvx = 1000029000,
-	CuFunctionNvx = 1000029001,
-	DebugUtilsMessengerExt = 1000128000,
-	AccelerationStructureKhr = 1000150000,
-	ValidationCacheExt = 1000160000,
-	AccelerationStructureNv = 1000165000,
-	PerformanceConfigurationIntel = 1000210000,
-	DeferredOperationKhr = 1000268000,
-	IndirectCommandsLayoutNv = 1000277000,
-	CudaModuleNv = 1000307000,
-	CudaFunctionNv = 1000307001,
+	/// <remarks>Provided by: VK_KHR_surface</remarks>
+	SurfaceKHR = 1000000000,
+	/// <remarks>Provided by: VK_KHR_swapchain</remarks>
+	SwapchainKHR = 1000001000,
+	/// <remarks>Provided by: VK_KHR_display</remarks>
+	DisplayKHR = 1000002000,
+	/// <remarks>Provided by: VK_KHR_display</remarks>
+	DisplayModeKHR = 1000002001,
+	/// <remarks>Provided by: VK_EXT_debug_report</remarks>
+	DebugReportCallbackEXT = 1000011000,
+	/// <remarks>Provided by: VK_KHR_video_queue</remarks>
+	VideoSessionKHR = 1000023000,
+	/// <remarks>Provided by: VK_KHR_video_queue</remarks>
+	VideoSessionParametersKHR = 1000023001,
+	/// <remarks>Provided by: VK_NVX_binary_import</remarks>
+	CuModuleNVX = 1000029000,
+	/// <remarks>Provided by: VK_NVX_binary_import</remarks>
+	CuFunctionNVX = 1000029001,
+	/// <remarks>Provided by: VK_EXT_debug_utils</remarks>
+	DebugUtilsMessengerEXT = 1000128000,
+	/// <remarks>Provided by: VK_AMD_gpa_interface</remarks>
+	GpaSessionAMD = 1000133000,
+	/// <remarks>Provided by: VK_KHR_acceleration_structure</remarks>
+	AccelerationStructureKHR = 1000150000,
+	/// <remarks>Provided by: VK_EXT_validation_cache</remarks>
+	ValidationCacheEXT = 1000160000,
+	/// <remarks>Provided by: VK_NV_ray_tracing</remarks>
+	AccelerationStructureNV = 1000165000,
+	/// <remarks>Provided by: VK_INTEL_performance_query</remarks>
+	PerformanceConfigurationINTEL = 1000210000,
+	/// <remarks>Provided by: VK_KHR_deferred_host_operations</remarks>
+	DeferredOperationKHR = 1000268000,
+	/// <remarks>Provided by: VK_NV_device_generated_commands</remarks>
+	IndirectCommandsLayoutNV = 1000277000,
+	/// <remarks>Provided by: VK_NV_cuda_kernel_launch</remarks>
+	CudaModuleNV = 1000307000,
+	/// <remarks>Provided by: VK_NV_cuda_kernel_launch</remarks>
+	CudaFunctionNV = 1000307001,
+	/// <remarks>Provided by: VK_FUCHSIA_buffer_collection</remarks>
 	BufferCollectionFuchsia = 1000366000,
-	MicromapExt = 1000396000,
-	TensorArm = 1000460000,
-	TensorViewArm = 1000460001,
-	OpticalFlowSessionNv = 1000464000,
-	ShaderExt = 1000482000,
-	PipelineBinaryKhr = 1000483000,
-	DataGraphPipelineSessionArm = 1000507000,
-	ExternalComputeQueueNv = 1000556000,
-	IndirectCommandsLayoutExt = 1000572000,
-	IndirectExecutionSetExt = 1000572001,
-	DescriptorUpdateTemplateKhr = DescriptorUpdateTemplate,
-	SamplerYcbcrConversionKhr = SamplerYcbcrConversion,
-	PrivateDataSlotExt = PrivateDataSlot,
+	/// <remarks>Provided by: VK_EXT_opacity_micromap</remarks>
+	MicromapEXT = 1000396000,
+	/// <remarks>Provided by: VK_ARM_tensors</remarks>
+	TensorARM = 1000460000,
+	/// <remarks>Provided by: VK_ARM_tensors</remarks>
+	TensorViewARM = 1000460001,
+	/// <remarks>Provided by: VK_NV_optical_flow</remarks>
+	OpticalFlowSessionNV = 1000464000,
+	/// <remarks>Provided by: VK_EXT_shader_object</remarks>
+	ShaderEXT = 1000482000,
+	/// <remarks>Provided by: VK_KHR_pipeline_binary</remarks>
+	PipelineBinaryKHR = 1000483000,
+	/// <remarks>Provided by: VK_ARM_data_graph</remarks>
+	DataGraphPipelineSessionARM = 1000507000,
+	/// <remarks>Provided by: VK_NV_external_compute_queue</remarks>
+	ExternalComputeQueueNV = 1000556000,
+	/// <remarks>Provided by: VK_EXT_device_generated_commands</remarks>
+	IndirectCommandsLayoutEXT = 1000572000,
+	/// <remarks>Provided by: VK_EXT_device_generated_commands</remarks>
+	IndirectExecutionSetEXT = 1000572001,
+	/// <remarks>Provided by: VK_ARM_shader_instrumentation</remarks>
+	ShaderInstrumentationARM = 1000607000,
+	/// <remarks>Provided by: VK_KHR_descriptor_update_template</remarks>
+	DescriptorUpdateTemplateKHR = DescriptorUpdateTemplate,
+	/// <remarks>Provided by: VK_KHR_sampler_ycbcr_conversion</remarks>
+	SamplerYcbcrConversionKHR = SamplerYcbcrConversion,
+	/// <remarks>Provided by: VK_EXT_private_data</remarks>
+	PrivateDataSlotEXT = PrivateDataSlot,
 }

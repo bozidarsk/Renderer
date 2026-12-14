@@ -15,9 +15,14 @@ public enum IndexType : uint
 {
 	UInt16 = 0,
 	UInt32 = 1,
+	/// <remarks>Provided by: VK_VERSION_1_4</remarks>
 	UInt8 = 1000265000,
-	NoneKhr = 1000165000,
-	NoneNv = NoneKhr,
-	UInt8Ext = UInt8,
-	UInt8Khr = UInt8,
+	/// <remarks>Provided by: VK_KHR_acceleration_structure</remarks>
+	NoneKHR = 1000165000,
+	/// <remarks>Provided by: VK_NV_ray_tracing</remarks>
+	NoneNV = NoneKHR,
+	/// <remarks>Provided by: VK_EXT_index_type_uint8</remarks>
+	UInt8EXT = UInt8,
+	/// <remarks>Provided by: VK_KHR_index_type_uint8</remarks>
+	UInt8KHR = UInt8,
 }

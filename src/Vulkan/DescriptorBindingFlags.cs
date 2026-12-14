@@ -22,8 +22,12 @@ public enum DescriptorBindingFlags : uint
 	UpdateUnusedWhilePending = 0x00000002,
 	PartiallyBound = 0x00000004,
 	VariableDescriptorCount = 0x00000008,
-	UpdateAfterBindExt = UpdateAfterBind,
-	UpdateUnusedWhilePendingExt = UpdateUnusedWhilePending,
-	PartiallyBoundExt = PartiallyBound,
-	VariableDescriptorCountExt = VariableDescriptorCount,
+	/// <remarks>Provided by: VK_EXT_descriptor_indexing</remarks>
+	UpdateAfterBindEXT = UpdateAfterBind,
+	/// <remarks>Provided by: VK_EXT_descriptor_indexing</remarks>
+	UpdateUnusedWhilePendingEXT = UpdateUnusedWhilePending,
+	/// <remarks>Provided by: VK_EXT_descriptor_indexing</remarks>
+	PartiallyBoundEXT = PartiallyBound,
+	/// <remarks>Provided by: VK_EXT_descriptor_indexing</remarks>
+	VariableDescriptorCountEXT = VariableDescriptorCount,
 }

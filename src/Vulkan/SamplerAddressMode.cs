@@ -17,6 +17,8 @@ public enum SamplerAddressMode : uint
 	MirroredRepeat = 1,
 	ClampToEdge = 2,
 	ClampToBorder = 3,
+	/// <remarks>Provided by: VK_VERSION_1_2</remarks>
 	MirrorClampToEdge = 4,
-	MirrorClampToEdgeKhr = MirrorClampToEdge,
+	/// <remarks>Provided by: VK_KHR_sampler_mirror_clamp_to_edge</remarks>
+	MirrorClampToEdgeKHR = MirrorClampToEdge,
 }

@@ -14,5 +14,8 @@ namespace Vulkan;
 [System.Flags]
 public enum PipelineLayoutCreateFlags : uint
 {
-	IndependentSet = 0x00000002,
+	/// <remarks>Provided by: VK_KHR_maintenance11 with VK_EXT_shader_object, VK_EXT_graphics_pipeline_library</remarks>
+	IndependentSetsEXT = 0x00000002,
+	/// <remarks>Provided by: VK_KHR_maintenance11 with VK_EXT_shader_object and (VK_EXT_mesh_shader or VK_NV_mesh_shader)</remarks>
+	NoTaskShaderKHR = 0x00000004,
 }

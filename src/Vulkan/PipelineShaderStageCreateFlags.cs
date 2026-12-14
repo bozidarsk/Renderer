@@ -14,8 +14,12 @@ namespace Vulkan;
 [System.Flags]
 public enum PipelineShaderStageCreateFlags : uint
 {
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	AllowVaryingSubgroupSize = 0x00000001,
+	/// <remarks>Provided by: VK_VERSION_1_3</remarks>
 	RequireFullSubgroups = 0x00000002,
-	AllowVaryingSubgroupSizeExt = AllowVaryingSubgroupSize,
-	RequireFullSubgroupsExt = RequireFullSubgroups,
+	/// <remarks>Provided by: VK_EXT_subgroup_size_control</remarks>
+	AllowVaryingSubgroupSizeEXT = AllowVaryingSubgroupSize,
+	/// <remarks>Provided by: VK_EXT_subgroup_size_control</remarks>
+	RequireFullSubgroupsEXT = RequireFullSubgroups,
 }

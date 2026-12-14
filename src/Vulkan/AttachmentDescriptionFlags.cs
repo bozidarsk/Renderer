@@ -14,5 +14,9 @@ namespace Vulkan;
 [System.Flags]
 public enum AttachmentDescriptionFlags : uint
 {
-	Alias = 0x00000001,
+	MayAlias = 0x00000001,
+	/// <remarks>Provided by: VK_KHR_maintenance10</remarks>
+	ResolveSkipTransferFunctionKHR = 0x00000002,
+	/// <remarks>Provided by: VK_KHR_maintenance10</remarks>
+	ResolveEnableTransferFunctionKHR = 0x00000004,
 }

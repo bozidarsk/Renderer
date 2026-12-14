@@ -14,4 +14,8 @@ namespace Vulkan;
 [System.Flags]
 public enum PipelineColorBlendStateCreateFlags : uint
 {
+	/// <remarks>Provided by: VK_EXT_rasterization_order_attachment_access</remarks>
+	RasterizationOrderAttachmentAccessEXT = 0x00000001,
+	/// <remarks>Provided by: VK_ARM_rasterization_order_attachment_access</remarks>
+	RasterizationOrderAttachmentAccessARM = RasterizationOrderAttachmentAccessEXT,
 }

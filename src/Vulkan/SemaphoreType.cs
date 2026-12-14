@@ -19,4 +19,8 @@ public enum SemaphoreType : uint
 {
 	Binary = 0,
 	Timeline = 1,
+	/// <remarks>Provided by: VK_KHR_timeline_semaphore</remarks>
+	BinaryKHR = Binary,
+	/// <remarks>Provided by: VK_KHR_timeline_semaphore</remarks>
+	TimelineKHR = Timeline,
 }
