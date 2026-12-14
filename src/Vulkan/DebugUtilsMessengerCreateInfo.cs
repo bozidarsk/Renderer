@@ -23,7 +23,7 @@ public readonly struct DebugUtilsMessengerCreateInfo
 	public readonly DebugUtilsMessengerCreateFlags Flags;
 	public readonly DebugUtilsMessageSeverity MessageSeverity;
 	public readonly DebugUtilsMessageType MessageType;
-	public readonly DebugUtilsMessengerCallback UserCallback;
+	public readonly DebugUtilsMessengerCallbackEXT UserCallback;
 	public readonly nint UserData;
 
 	public DebugUtilsMessenger CreateDebugUtilsMessanger(Instance instance, AllocationCallbacks? allocator)
@@ -43,7 +43,7 @@ public readonly struct DebugUtilsMessengerCreateInfo
 		DebugUtilsMessengerCreateFlags flags,
 		DebugUtilsMessageSeverity messageSeverity,
 		DebugUtilsMessageType messageType,
-		DebugUtilsMessengerCallback userCallback,
+		DebugUtilsMessengerCallbackEXT userCallback,
 		nint userData
 	)
 	{
