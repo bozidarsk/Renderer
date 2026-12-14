@@ -15,20 +15,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Sampler : IDisposable
+public sealed class Sampler : VulkanObject<Sampler>, IDisposable
 {
 	private readonly SamplerHandle sampler;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SamplerHandle Handle => sampler;
+	internal override SamplerHandle Handle => sampler;
+	public override ObjectType Type => ObjectType.Sampler;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkDestroySampler(device.Handle, sampler, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => sampler.ToString();
 
 	internal Sampler(SamplerHandle sampler, Device device, AllocationCallbacks? allocator) =>
 		(this.sampler, this.device, this.allocator) = (sampler, device, allocator)

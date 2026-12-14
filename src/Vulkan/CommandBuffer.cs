@@ -18,13 +18,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class CommandBuffer : IDisposable
+public sealed class CommandBuffer : VulkanObject<CommandBuffer>, IDisposable
 {
 	private readonly CommandBufferHandle commandBuffer;
 	private readonly Device device;
 	private readonly CommandPool commandPool;
 
-	internal CommandBufferHandle Handle => commandBuffer;
+	internal override CommandBufferHandle Handle => commandBuffer;
+	public override ObjectType Type => ObjectType.CommandBuffer;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void PushDescriptorSet(PipelineBindPoint bindPoint, PipelineLayout layout, params WriteDescriptorSet[] writes)
 	{
@@ -266,8 +277,6 @@ public sealed class CommandBuffer : IDisposable
 	}
 
 	public void Dispose() => commandPool.FreeCommandBuffers(this);
-
-	public override string ToString() => commandBuffer.ToString();
 
 	internal CommandBuffer(CommandBufferHandle commandBuffer, Device device, CommandPool commandPool) =>
 		(this.commandBuffer, this.device, this.commandPool) = (commandBuffer, device, commandPool)

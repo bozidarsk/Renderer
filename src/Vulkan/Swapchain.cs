@@ -18,13 +18,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Swapchain : IDisposable
+public sealed class Swapchain : VulkanObject<Swapchain>, IDisposable
 {
 	private readonly SwapchainHandle swapchain;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SwapchainHandle Handle => swapchain;
+	internal override SwapchainHandle Handle => swapchain;
+	public override ObjectType Type => ObjectType.SwapchainKHR;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public uint GetNextImage(Semaphore? semaphore, Fence? fence)
 	{
@@ -49,8 +60,6 @@ public sealed class Swapchain : IDisposable
 	{
 		vkDestroySwapchainKHR(device.Handle, swapchain, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => swapchain.ToString();
 
 	internal Swapchain(SwapchainHandle swapchain, Device device, AllocationCallbacks? allocator) =>
 		(this.swapchain, this.device, this.allocator) = (swapchain, device, allocator)

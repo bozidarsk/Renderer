@@ -11,13 +11,22 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class PipelineCache
+public sealed class PipelineCache : VulkanObject<PipelineCache>
 {
 	private readonly PipelineCacheHandle pipelineCache;
 
-	internal PipelineCacheHandle Handle => pipelineCache;
+	internal override PipelineCacheHandle Handle => pipelineCache;
+	public override ObjectType Type => ObjectType.PipelineCache;
 
-	public override string ToString() => pipelineCache.ToString();
+	// public override string? Name
+	// {
+	// 	set
+	// 	{
+	// 		device.SetObjectName(this, value);
+	// 		field = value;
+	// 	}
+	// 	get;
+	// }
 
 	internal PipelineCache(PipelineCacheHandle pipelineCache) => this.pipelineCache = pipelineCache;
 }

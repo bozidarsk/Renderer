@@ -19,12 +19,13 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Instance : IDisposable
+public sealed class Instance : VulkanObject<Instance>, IDisposable
 {
 	private readonly InstanceHandle instance;
 	private readonly AllocationCallbacks? allocator;
 
-	internal InstanceHandle Handle => instance;
+	internal override InstanceHandle Handle => instance;
+	public override ObjectType Type => ObjectType.Instance;
 
 	public Surface? Surface { private set; get; }
 
@@ -62,8 +63,6 @@ public sealed class Instance : IDisposable
 
 		vkDestroyInstance(instance, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => instance.ToString();
 
 	internal Instance(InstanceHandle instance, AllocationCallbacks? allocator) =>
 		(this.instance, this.allocator) = (instance, allocator)

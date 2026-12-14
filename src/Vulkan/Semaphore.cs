@@ -15,13 +15,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Semaphore : IDisposable
+public sealed class Semaphore : VulkanObject<Semaphore>, IDisposable
 {
 	private readonly SemaphoreHandle semaphore;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SemaphoreHandle Handle => semaphore;
+	internal override SemaphoreHandle Handle => semaphore;
+	public override ObjectType Type => ObjectType.Semaphore;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Wait(ulong value)
 	{
@@ -48,8 +59,6 @@ public sealed class Semaphore : IDisposable
 	{
 		vkDestroySemaphore(device.Handle, semaphore, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => semaphore.ToString();
 
 	internal Semaphore(SemaphoreHandle semaphore, Device device, AllocationCallbacks? allocator) =>
 		(this.semaphore, this.device, this.allocator) = (semaphore, device, allocator)

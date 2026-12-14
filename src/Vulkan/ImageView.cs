@@ -15,20 +15,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class ImageView : IDisposable
+public sealed class ImageView : VulkanObject<ImageView>, IDisposable
 {
 	private readonly ImageViewHandle imageView;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal ImageViewHandle Handle => imageView;
+	internal override ImageViewHandle Handle => imageView;
+	public override ObjectType Type => ObjectType.ImageView;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkDestroyImageView(device.Handle, imageView, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => imageView.ToString();
 
 	internal ImageView(ImageViewHandle imageView, Device device, AllocationCallbacks? allocator) =>
 		(this.imageView, this.device, this.allocator) = (imageView, device, allocator)

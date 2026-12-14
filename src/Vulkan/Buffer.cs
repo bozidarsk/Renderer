@@ -15,13 +15,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Buffer : IDisposable
+public sealed class Buffer : VulkanObject<Buffer>, IDisposable
 {
 	private readonly BufferHandle buffer;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal BufferHandle Handle => buffer;
+	internal override BufferHandle Handle => buffer;
+	public override ObjectType Type => ObjectType.Buffer;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public MemoryRequirements MemoryRequirements
 	{
@@ -36,8 +47,6 @@ public sealed class Buffer : IDisposable
 	{
 		vkDestroyBuffer(device.Handle, buffer, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => buffer.ToString();
 
 	internal Buffer(BufferHandle buffer, Device device, AllocationCallbacks? allocator) =>
 		(this.buffer, this.device, this.allocator) = (buffer, device, allocator)

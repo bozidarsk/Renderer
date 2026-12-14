@@ -15,20 +15,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class BufferView : IDisposable
+public sealed class BufferView : VulkanObject<BufferView>, IDisposable
 {
 	private readonly BufferViewHandle bufferView;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal BufferViewHandle Handle => bufferView;
+	internal override BufferViewHandle Handle => bufferView;
+	public override ObjectType Type => ObjectType.BufferView;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkDestroyBufferView(device.Handle, bufferView, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => bufferView.ToString();
 
 	internal BufferView(BufferViewHandle bufferView, Device device, AllocationCallbacks? allocator) =>
 		(this.bufferView, this.device, this.allocator) = (bufferView, device, allocator)

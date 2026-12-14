@@ -15,13 +15,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class QueryPool : IDisposable
+public sealed class QueryPool : VulkanObject<QueryPool>, IDisposable
 {
 	private readonly QueryPoolHandle queryPool;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal QueryPoolHandle Handle => queryPool;
+	internal override QueryPoolHandle Handle => queryPool;
+	public override ObjectType Type => ObjectType.QueryPool;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void GetPoolResults(uint firstQuery, uint queryCount, int dataSize, ref byte data, int stride, QueryResultFlags flags)
 	{
@@ -32,8 +43,6 @@ public sealed class QueryPool : IDisposable
 	{
 		vkDestroyQueryPool(device.Handle, queryPool, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => queryPool.ToString();
 
 	internal QueryPool(QueryPoolHandle framebuffer, Device device, AllocationCallbacks? allocator) =>
 		(this.queryPool, this.device, this.allocator) = (framebuffer, device, allocator)

@@ -17,13 +17,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Fence : IDisposable
+public sealed class Fence : VulkanObject<Fence>, IDisposable
 {
 	private readonly FenceHandle fence;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal FenceHandle Handle => fence;
+	internal override FenceHandle Handle => fence;
+	public override ObjectType Type => ObjectType.Fence;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Wait()
 	{
@@ -39,8 +50,6 @@ public sealed class Fence : IDisposable
 	{
 		vkDestroyFence(device.Handle, fence, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => fence.ToString();
 
 	internal Fence(FenceHandle fence, Device device, AllocationCallbacks? allocator) =>
 		(this.fence, this.device, this.allocator) = (fence, device, allocator)

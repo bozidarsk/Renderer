@@ -15,20 +15,19 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DebugUtilsMessenger : IDisposable
+public sealed class DebugUtilsMessenger : VulkanObject<DebugUtilsMessenger>, IDisposable
 {
 	private readonly DebugUtilsMessengerHandle debugUtilsMessenger;
 	private readonly Instance instance;
 	private readonly AllocationCallbacks? allocator;
 
-	internal DebugUtilsMessengerHandle Handle => debugUtilsMessenger;
+	internal override DebugUtilsMessengerHandle Handle => debugUtilsMessenger;
+	public override ObjectType Type => ObjectType.DebugUtilsMessengerEXT;
 
 	public void Dispose()
 	{
 		vkDestroyDebugUtilsMessengerEXT(instance.Handle, debugUtilsMessenger, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => debugUtilsMessenger.ToString();
 
 	internal DebugUtilsMessenger(DebugUtilsMessengerHandle debugUtilsMessenger, Instance instance, AllocationCallbacks? allocator) =>
 		(this.debugUtilsMessenger, this.instance, this.allocator) = (debugUtilsMessenger, instance, allocator)

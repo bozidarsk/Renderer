@@ -17,13 +17,14 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Surface : IDisposable
+public sealed class Surface : VulkanObject<Surface>, IDisposable
 {
 	private readonly SurfaceHandle surface;
 	private readonly Instance instance;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SurfaceHandle Handle => surface;
+	internal override SurfaceHandle Handle => surface;
+	public override ObjectType Type => ObjectType.SurfaceKHR;
 
 	public bool IsSupported(PhysicalDevice physicalDevice, uint queueFamilyIndex)
 	{
@@ -75,8 +76,6 @@ public sealed class Surface : IDisposable
 	{
 		vkDestroySurfaceKHR(instance.Handle, surface, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => surface.ToString();
 
 	internal Surface(SurfaceHandle surface, Instance instance, AllocationCallbacks? allocator) =>
 		(this.surface, this.instance, this.allocator) = (surface, instance, allocator)

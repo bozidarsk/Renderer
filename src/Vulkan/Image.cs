@@ -15,13 +15,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Image : IDisposable
+public sealed class Image : VulkanObject<Image>, IDisposable
 {
 	private readonly ImageHandle image;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal ImageHandle Handle => image;
+	internal override ImageHandle Handle => image;
+	public override ObjectType Type => ObjectType.Image;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public MemoryRequirements MemoryRequirements
 	{
@@ -36,8 +47,6 @@ public sealed class Image : IDisposable
 	{
 		vkDestroyImage(device.Handle, image, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => image.ToString();
 
 	internal Image(ImageHandle image, Device device, AllocationCallbacks? allocator) =>
 		(this.image, this.device, this.allocator) = (image, device, allocator)

@@ -15,20 +15,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Pipeline : IDisposable
+public sealed class Pipeline : VulkanObject<Pipeline>, IDisposable
 {
 	private readonly PipelineHandle pipeline;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal PipelineHandle Handle => pipeline;
+	internal override PipelineHandle Handle => pipeline;
+	public override ObjectType Type => ObjectType.Pipeline;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkDestroyPipeline(device.Handle, pipeline, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => pipeline.ToString();
 
 	internal Pipeline(PipelineHandle pipeline, Device device, AllocationCallbacks? allocator) =>
 		(this.pipeline, this.device, this.allocator) = (pipeline, device, allocator)

@@ -15,13 +15,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DeviceMemory : IDisposable
+public sealed class DeviceMemory : VulkanObject<DeviceMemory>, IDisposable
 {
 	private readonly DeviceMemoryHandle deviceMemory;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal DeviceMemoryHandle Handle => deviceMemory;
+	internal override DeviceMemoryHandle Handle => deviceMemory;
+	public override ObjectType Type => ObjectType.DeviceMemory;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Bind(Buffer buffer, DeviceSize offset = default)
 	{
@@ -52,8 +63,6 @@ public sealed class DeviceMemory : IDisposable
 	{
 		vkFreeMemory(device.Handle, deviceMemory, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => deviceMemory.ToString();
 
 	internal DeviceMemory(DeviceMemoryHandle deviceMemory, Device device, AllocationCallbacks? allocator) =>
 		(this.deviceMemory, this.device, this.allocator) = (deviceMemory, device, allocator)

@@ -16,20 +16,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DescriptorSet : IDisposable
+public sealed class DescriptorSet : VulkanObject<DescriptorSet>, IDisposable
 {
 	private readonly DescriptorSetHandle descriptorSet;
 	private readonly Device device;
 	private readonly DescriptorPool descriptorPool;
 
-	internal DescriptorSetHandle Handle => descriptorSet;
+	internal override DescriptorSetHandle Handle => descriptorSet;
+	public override ObjectType Type => ObjectType.DescriptorSet;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkFreeDescriptorSets(device.Handle, descriptorPool.Handle, 1, ref MemoryMarshal.GetArrayDataReference([descriptorSet]));
 	}
-
-	public override string ToString() => descriptorSet.ToString();
 
 	internal DescriptorSet(DescriptorSetHandle descriptorSet, Device device, DescriptorPool descriptorPool) =>
 		(this.descriptorSet, this.device, this.descriptorPool) = (descriptorSet, device, descriptorPool)

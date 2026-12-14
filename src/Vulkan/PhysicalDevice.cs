@@ -16,11 +16,12 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class PhysicalDevice
+public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 {
 	private readonly PhysicalDeviceHandle physicalDevice;
 
-	internal PhysicalDeviceHandle Handle => physicalDevice;
+	internal override PhysicalDeviceHandle Handle => physicalDevice;
+	public override ObjectType Type => ObjectType.PhysicalDevice;
 
 	public PhysicalDeviceMemoryProperties MemoryProperties
 	{
@@ -82,8 +83,6 @@ public sealed class PhysicalDevice
 
 		return properties;
 	}
-
-	public override string ToString() => physicalDevice.ToString();
 
 	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice) => this.physicalDevice = physicalDevice;
 }

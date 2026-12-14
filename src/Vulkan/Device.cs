@@ -17,12 +17,42 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Device : IDisposable
+public sealed class Device : VulkanObject<Device>, IDisposable
 {
 	private readonly DeviceHandle device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal DeviceHandle Handle => device;
+	internal override DeviceHandle Handle => device;
+	public override ObjectType Type => ObjectType.Device;
+
+	public override string? Name
+	{
+		set
+		{
+			SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
+
+	public void SetObjectName<TSelf>(VulkanObject<TSelf> obj, string? name) where TSelf : VulkanObject<TSelf>
+	{
+		if (obj == null)
+			throw new ArgumentNullException();
+
+		if (obj.Handle == default)
+			throw new ObjectDisposedException(nameof(obj));
+
+		using var nameInfo = new DebugUtilsObjectNameInfo(
+			next: default,
+			objectType: obj.Type,
+			objectHandle: (ulong)(nint)obj.Handle,
+			objectName: name
+		);
+
+		Result result = vkSetDebugUtilsObjectNameEXT(device, in nameInfo);
+		if (result != Result.Success) throw new VulkanException(result);
+	}
 
 	public unsafe void UpdateDescriptorSets(WriteDescriptorSet[]? writes, WriteDescriptorSet[]? copies)
 	{
@@ -51,8 +81,6 @@ public sealed class Device : IDisposable
 	{
 		vkDestroyDevice(device, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => device.ToString();
 
 	internal Device(DeviceHandle device, AllocationCallbacks? allocator) =>
 		(this.device, this.allocator) = (device, allocator)

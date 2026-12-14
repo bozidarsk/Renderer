@@ -17,13 +17,24 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class CommandPool : IDisposable
+public sealed class CommandPool : VulkanObject<CommandPool>, IDisposable
 {
 	private readonly CommandPoolHandle commandPool;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal CommandPoolHandle Handle => commandPool;
+	internal override CommandPoolHandle Handle => commandPool;
+	public override ObjectType Type => ObjectType.CommandPool;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void FreeCommandBuffers(params CommandBuffer[] buffers)
 	{
@@ -37,8 +48,6 @@ public sealed class CommandPool : IDisposable
 	{
 		vkDestroyCommandPool(device.Handle, commandPool, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => commandPool.ToString();
 
 	internal CommandPool(CommandPoolHandle commandPool, Device device, AllocationCallbacks? allocator) =>
 		(this.commandPool, this.device, this.allocator) = (commandPool, device, allocator)

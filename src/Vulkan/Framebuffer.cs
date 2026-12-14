@@ -15,20 +15,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Framebuffer : IDisposable
+public sealed class Framebuffer : VulkanObject<Framebuffer>, IDisposable
 {
 	private readonly FramebufferHandle framebuffer;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal FramebufferHandle Handle => framebuffer;
+	internal override FramebufferHandle Handle => framebuffer;
+	public override ObjectType Type => ObjectType.Framebuffer;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkDestroyFramebuffer(device.Handle, framebuffer, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => framebuffer.ToString();
 
 	internal Framebuffer(FramebufferHandle framebuffer, Device device, AllocationCallbacks? allocator) =>
 		(this.framebuffer, this.device, this.allocator) = (framebuffer, device, allocator)

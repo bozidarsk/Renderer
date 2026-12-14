@@ -15,20 +15,29 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class RenderPass : IDisposable
+public sealed class RenderPass : VulkanObject<RenderPass>, IDisposable
 {
 	private readonly RenderPassHandle renderPass;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal RenderPassHandle Handle => renderPass;
+	internal override RenderPassHandle Handle => renderPass;
+	public override ObjectType Type => ObjectType.RenderPass;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Dispose()
 	{
 		vkDestroyRenderPass(device.Handle, renderPass, allocator?.Handle ?? default);
 	}
-
-	public override string ToString() => renderPass.ToString();
 
 	internal RenderPass(RenderPassHandle renderPass, Device device, AllocationCallbacks? allocator) =>
 		(this.renderPass, this.device, this.allocator) = (renderPass, device, allocator)
