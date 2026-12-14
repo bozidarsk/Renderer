@@ -11,14 +11,19 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-[System.Flags]
-public enum SampleCount : uint
+public readonly struct SampleCount
 {
-	Bit1 = 0x00000001,
-	Bit2 = 0x00000002,
-	Bit4 = 0x00000004,
-	Bit8 = 0x00000008,
-	Bit16 = 0x00000010,
-	Bit32 = 0x00000020,
-	Bit64 = 0x00000040,
+	private readonly uint value;
+
+	public static bool operator ==(SampleCount a, SampleCount b) => a.value == b.value;
+	public static bool operator !=(SampleCount a, SampleCount b) => a.value != b.value;
+	public override bool Equals(object? other) => (other is SampleCount x) ? x.value == value : false;
+
+	public static implicit operator uint(SampleCount x) => x.value;
+	public static implicit operator SampleCount(uint x) => new(x);
+
+	public override string ToString() => value.ToString();
+	public override int GetHashCode() => value.GetHashCode();
+
+	private SampleCount(uint value) => this.value = value;
 }
