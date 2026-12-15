@@ -27,8 +27,6 @@ public sealed class Instance : VulkanObject<Instance>
 	internal override InstanceHandle Handle => instance;
 	public override ObjectType Type => ObjectType.Instance;
 
-	public Surface? Surface { private set; get; }
-
 	public unsafe PhysicalDevice[] PhysicalDevices
 	{
 		get
@@ -47,12 +45,12 @@ public sealed class Instance : VulkanObject<Instance>
 		}
 	}
 
-	public void CreateSurface(GLFW.Window window)
+	public Surface CreateSurface(GLFW.Window window)
 	{
 		Result result = glfwCreateWindowSurface(instance, window.NativeHandle, allocator?.Handle ?? default, out SurfaceHandle surface);
 		if (result != Result.Success) throw new VulkanException(result);
 
-		this.Surface = new(surface, this, allocator);
+		return new(surface, this, allocator);
 
 		[DllImport(GLFW_LIB)] static extern Result glfwCreateWindowSurface(InstanceHandle instance, nint window, AllocationCallbacksHandle allocator, out SurfaceHandle surface);
 	}
