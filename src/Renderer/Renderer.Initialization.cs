@@ -79,7 +79,7 @@ internal sealed partial class Renderer : IDisposable
 	public static uint MakeVersion(int major, int minor, int patch) => ((((uint)major) << 22) | (((uint)minor) << 12) | ((uint)patch));
 	public static uint MakeApiVersion(int variant, int major, int minor, int patch) => ((((uint)variant) << 29) | (((uint)major) << 22) | (((uint)minor) << 12) | ((uint)patch));
 
-	private readonly DebugUtilsMessengerCallback debugUtilsMessengerCallback;
+	private readonly DebugUtilsMessengerCallbackEXT debugUtilsMessengerCallback;
 	public event EventHandler<DebugUtilsMessengerEventArgs>? DebugUtilsMessageReceived;
 
 	public readonly List<WeakReference> Assets = [];
@@ -149,7 +149,7 @@ internal sealed partial class Renderer : IDisposable
 
 		using var instanceCreateInfo = new InstanceCreateInfo(
 			next: default,
-			flags: InstanceCreateFlags.NumeratePortability,
+			flags: InstanceCreateFlags.EnumeratePortabilityKHR,
 			applicationInfo: appInfo,
 			enabledLayerNames: ["VK_LAYER_KHRONOS_validation"],
 			enabledExtensionNames: extensions.ToArray()
@@ -163,8 +163,8 @@ internal sealed partial class Renderer : IDisposable
 		var debugUtilsMessengerCreateInfo = new DebugUtilsMessengerCreateInfo(
 			next: default,
 			flags: default,
-			messageSeverity: DebugUtilsMessageSeverity.Info | DebugUtilsMessageSeverity.Verbose | DebugUtilsMessageSeverity.Warning | DebugUtilsMessageSeverity.Error,
-			messageType: DebugUtilsMessageType.General | DebugUtilsMessageType.Validation | DebugUtilsMessageType.Performance,
+			messageSeverity: DebugUtilsMessageSeverity.InfoEXT | DebugUtilsMessageSeverity.VerboseEXT | DebugUtilsMessageSeverity.WarningEXT | DebugUtilsMessageSeverity.ErrorEXT,
+			messageType: DebugUtilsMessageType.GeneralEXT | DebugUtilsMessageType.ValidationEXT | DebugUtilsMessageType.PerformanceEXT,
 			userCallback: debugUtilsMessengerCallback,
 			userData: default
 		);
@@ -406,8 +406,8 @@ internal sealed partial class Renderer : IDisposable
 		(int framebufferWidth, int framebufferHeight) = window.FramebufferSize;
 
 		SwapchainProperties swapchainProperties = new(physicalDevice, instance.Surface!);
-		SurfaceFormat surfaceFormat = swapchainProperties.GetSurfaceFormat(Format.R8G8B8A8SRGB, ColorSpace.SRGBNonlinear);
-		PresentMode presentMode = swapchainProperties.GetPresentMode(PresentMode.Mailbox);
+		SurfaceFormat surfaceFormat = swapchainProperties.GetSurfaceFormat(Format.R8G8B8A8SRGB, ColorSpace.SRGBNonlinearKHR);
+		PresentMode presentMode = swapchainProperties.GetPresentMode(PresentMode.MailboxKHR);
 		uint imageCount = swapchainProperties.Capabilities.MinImageCount + 1;
 
 		/*Extent2D*/
@@ -430,7 +430,7 @@ internal sealed partial class Renderer : IDisposable
 			imageSharingMode: SharingMode.Concurrent,
 			queueFamilyIndices: new[] { graphicsQueueContext, presentationQueueContext, computeQueueContext, transferQueueContext }.DistinctBy(x => x.FamilyIndex).Select(x => x.FamilyIndex).ToArray(),
 			preTransform: swapchainProperties.Capabilities.CurrentTransform,
-			compositeAlpha: CompositeAlphaFlags.Opaque,
+			compositeAlpha: CompositeAlphaFlags.OpaqueKHR,
 			presentMode: presentMode,
 			clipped: true,
 			oldSwapchain: default
@@ -449,7 +449,7 @@ internal sealed partial class Renderer : IDisposable
 						next: default,
 						flags: default,
 						image: x,
-						viewType: ImageViewType.Generic2D,
+						viewType: ImageViewType.TwoDimensional,
 						format: swapchainImageFormat,
 						components: new(r: ComponentSwizzle.Identity, g: ComponentSwizzle.Identity, b: ComponentSwizzle.Identity, a: ComponentSwizzle.Identity),
 						subresourceRange: new(
@@ -551,12 +551,12 @@ internal sealed partial class Renderer : IDisposable
 		using var imageCreateInfo = new ImageCreateInfo(
 			next: default,
 			flags: default,
-			imageType: ImageType.Generic2D,
+			imageType: ImageType.TwoDimensional,
 			format: depthFormat,
 			extent: new(swapchainExtent.Width, swapchainExtent.Height, 1),
 			mipLevels: 1,
 			arrayLayers: 1,
-			samples: SampleCount.Bit1,
+			samples: 1,
 			tiling: ImageTiling.Optimal,
 			usage: ImageUsage.DepthStencilAttachment | ImageUsage.Sampled,
 			sharingMode: SharingMode.Exclusive,
@@ -580,7 +580,7 @@ internal sealed partial class Renderer : IDisposable
 			next: default,
 			flags: default,
 			image: depthImage,
-			viewType: ImageViewType.Generic2D,
+			viewType: ImageViewType.TwoDimensional,
 			format: depthFormat,
 			components: default,
 			subresourceRange: new(

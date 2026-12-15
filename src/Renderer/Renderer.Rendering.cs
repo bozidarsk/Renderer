@@ -108,7 +108,7 @@ internal sealed partial class Renderer
 		using var multisample = new PipelineMultisampleStateCreateInfo(
 			next: default,
 			flags: default,
-			rasterizationSamples: SampleCount.Bit1,
+			rasterizationSamples: 1,
 			sampleShadingEnable: false,
 			minSampleShading: 1f,
 			sampleMask: null,
@@ -156,7 +156,7 @@ internal sealed partial class Renderer
 			flags: default,
 			dynamicStates:
 			[
-				DynamicState.VertexInput,
+				DynamicState.VertexInputEXT,
 				DynamicState.Scissor,
 				DynamicState.Viewport,
 			]
@@ -529,7 +529,7 @@ internal sealed partial class Renderer
 					dstStage: PipelineStage2.BottomOfPipe,
 					dstAccess: Access2.None,
 					oldLayout: ImageLayout.ColorAttachmentOptimal,
-					newLayout: ImageLayout.PresentSrc,
+					newLayout: ImageLayout.PresentSrcKHR,
 					srcQueueFamilyIndex: ~0u,
 					dstQueueFamilyIndex: ~0u,
 					image: swapchainImages[swapchainImageIndex],
