@@ -1,10 +1,20 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying the parameters of a newly created buffer object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCreateInfo.html">VkBufferCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct BufferCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.BufferCreateInfo;
@@ -24,8 +34,6 @@ public readonly struct BufferCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateBuffer(DeviceHandle device, in BufferCreateInfo createInfo, AllocationCallbacksHandle allocator, out BufferHandle buffer);
 	}
 
 	public void Dispose()

@@ -1,12 +1,21 @@
-#pragma warning disable CS0649
-
 using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// Specify parameters of a label region.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsLabelEXT.html">VkDebugUtilsLabelEXT</see></term>
+/// <description>Provided by: VK_EXT_debug_utils</description>
+/// </item>
+/// </list>
+/// </remarks>
 public unsafe struct DebugUtilsLabel : IDisposable
 {
-	public readonly StructureType Type = StructureType.DebugUtilsLabelExt;
+	public readonly StructureType Type = StructureType.DebugUtilsLabelEXT;
 	public readonly nint Next;
 	private readonly cstring labelName;
 	private fixed float color[4];

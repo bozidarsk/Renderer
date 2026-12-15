@@ -1,10 +1,20 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created render pass.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreateInfo.html">VkRenderPassCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct RenderPassCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.RenderPassCreateInfo;
@@ -27,8 +37,6 @@ public readonly struct RenderPassCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateRenderPass(DeviceHandle device, in RenderPassCreateInfo createInfo, AllocationCallbacksHandle allocator, out RenderPassHandle renderPass);
 	}
 
 	public void Dispose()

@@ -1,10 +1,20 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created image view.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageViewCreateInfo.html">VkImageViewCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ImageViewCreateInfo
 {
 	public readonly StructureType Type = StructureType.ImageViewCreateInfo;
@@ -24,8 +34,6 @@ public readonly struct ImageViewCreateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateImageView(DeviceHandle device, in ImageViewCreateInfo createInfo, AllocationCallbacksHandle allocator, out ImageViewHandle imageView);
 	}
 
 	public ImageViewCreateInfo(

@@ -1,11 +1,18 @@
-using System;
-using System.Linq;
-using System.Runtime.InteropServices;
-
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created query pool.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPoolCreateInfo.html">VkQueryPoolCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct QueryPoolCreateInfo
 {
 	public readonly StructureType Type = StructureType.QueryPoolCreateInfo;
@@ -21,8 +28,6 @@ public readonly struct QueryPoolCreateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateQueryPool(DeviceHandle device, in QueryPoolCreateInfo createInfo, AllocationCallbacksHandle allocator, out QueryPoolHandle framebuffer);
 	}
 
 	public QueryPoolCreateInfo(

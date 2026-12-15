@@ -3,9 +3,20 @@ using System.Linq;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure describing parameters of a queue presentation.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentInfoKHR.html">VkPresentInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_swapchain</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PresentInfo : IDisposable
 {
-	public readonly StructureType Type = StructureType.PresentInfo;
+	public readonly StructureType Type = StructureType.PresentInfoKHR;
 	public readonly nint Next;
 	private readonly uint waitSemaphoreCount;
 	private readonly Box<SemaphoreHandle> waitSemaphores;

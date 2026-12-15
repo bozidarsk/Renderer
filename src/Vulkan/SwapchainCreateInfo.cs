@@ -1,13 +1,23 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created swapchain object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainCreateInfoKHR.html">VkSwapchainCreateInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_swapchain</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SwapchainCreateInfo : IDisposable
 {
-	public readonly StructureType Type = StructureType.SwapchainCreateInfo;
+	public readonly StructureType Type = StructureType.SwapchainCreateInfoKHR;
 	public readonly nint Next;
 	public readonly SwapchainCreateFlags Flags;
 	private readonly SurfaceHandle surface;
@@ -37,8 +47,6 @@ public readonly struct SwapchainCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateSwapchainKHR(DeviceHandle device, in SwapchainCreateInfo createInfo, AllocationCallbacksHandle allocator, out SwapchainHandle swapchain);
 	}
 
 	public void Dispose()

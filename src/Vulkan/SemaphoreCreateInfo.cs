@@ -1,9 +1,18 @@
-using System.Runtime.InteropServices;
-
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created semaphore.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreCreateInfo.html">VkSemaphoreCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SemaphoreCreateInfo
 {
 	public readonly StructureType Type = StructureType.SemaphoreCreateInfo;
@@ -16,8 +25,6 @@ public readonly struct SemaphoreCreateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateSemaphore(DeviceHandle device, in SemaphoreCreateInfo createInfo, AllocationCallbacksHandle allocator, out SemaphoreHandle semaphore);
 	}
 
 	public SemaphoreCreateInfo(nint next, SemaphoreCreateFlags flags) => (this.Next, this.Flags) = (next, flags);

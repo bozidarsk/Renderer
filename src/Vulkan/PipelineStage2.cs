@@ -1,5 +1,20 @@
 namespace Vulkan;
 
+/// <summary>
+/// A 64-bit mask of pipeline stage flags.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineStageFlagBits2.html">VkPipelineStageFlagBits2</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineStageFlagBits2KHR.html">VkPipelineStageFlagBits2KHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 [System.Flags]
 public enum PipelineStage2 : ulong
 {
@@ -29,58 +44,112 @@ public enum PipelineStage2 : ulong
 	IndexInput = 0x1000000000ul,
 	VertexAttributeInput = 0x2000000000ul,
 	PreRasterizationShaders = 0x4000000000ul,
-	VideoDecodeKhr = 0x04000000ul,
-	VideoEncodeKhr = 0x08000000ul,
-	NoneKhr = 0ul,
-	TopOfPipeKhr = 0x00000001ul,
-	DrawIndirectKhr = 0x00000002ul,
-	VertexInputKhr = 0x00000004ul,
-	VertexShaderKhr = 0x00000008ul,
-	TessellationControlShaderKhr = 0x00000010ul,
-	TessellationEvaluationShaderKhr = 0x00000020ul,
-	GeometryShaderKhr = 0x00000040ul,
-	FragmentShaderKhr = 0x00000080ul,
-	EarlyFragmentTestsKhr = 0x00000100ul,
-	LateFragmentTestsKhr = 0x00000200ul,
-	ColorAttachmentOutputKhr = 0x00000400ul,
-	ComputeShaderKhr = 0x00000800ul,
-	AllTransferKhr = 0x00001000ul,
-	TransferKhr = 0x00001000ul,
-	BottomOfPipeKhr = 0x00002000ul,
-	HostKhr = 0x00004000ul,
-	AllGraphicsKhr = 0x00008000ul,
-	AllCommandsKhr = 0x00010000ul,
-	CopyKhr = 0x100000000ul,
-	ResolveKhr = 0x200000000ul,
-	BlitKhr = 0x400000000ul,
-	ClearKhr = 0x800000000ul,
-	IndexInputKhr = 0x1000000000ul,
-	VertexAttributeInputKhr = 0x2000000000ul,
-	PreRasterizationShadersKhr = 0x4000000000ul,
-	TransformFeedbackExt = 0x01000000ul,
-	ConditionalRenderingExt = 0x00040000ul,
-	CommandPreprocessNv = 0x00020000ul,
-	CommandPreprocessExt = 0x00020000ul,
-	FragmentShadingRateAttachmentKhr = 0x00400000ul,
-	ShadingRateImageNv = 0x00400000ul,
-	AccelerationStructureBuildKhr = 0x02000000ul,
-	RayTracingShaderKhr = 0x00200000ul,
-	RayTracingShaderNv = 0x00200000ul,
-	AccelerationStructureBuildNv = 0x02000000ul,
-	FragmentDensityProcessExt = 0x00800000ul,
-	TaskShaderNv = 0x00080000ul,
-	MeshShaderNv = 0x00100000ul,
-	TaskShaderExt = 0x00080000ul,
-	MeshShaderExt = 0x00100000ul,
-	SubpassShaderHuawei = 0x8000000000ul,
-	SubpassShadingHuawei = 0x8000000000ul,
-	InvocationMaskHuawei = 0x10000000000ul,
-	AccelerationStructureCopyKhr = 0x10000000ul,
-	MicromapBuildExt = 0x40000000ul,
-	ClusterCullingShaderHuawei = 0x20000000000ul,
-	OpticalFlowNv = 0x20000000ul,
-	ConvertCooperativeVectorMatrixNv = 0x100000000000ul,
-	DataGraphArm = 0x40000000000ul,
-	CopyIndirectKhr = 0x400000000000ul,
-	MemoryDecompressionExt = 0x200000000000ul,
+	/// <remarks>Provided by: VK_KHR_video_decode_queue</remarks>
+	VideoDecodeKHR = 0x04000000ul,
+	/// <remarks>Provided by: VK_KHR_video_encode_queue</remarks>
+	VideoEncodeKHR = 0x08000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	NoneKHR = 0ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	TopOfPipeKHR = 0x00000001ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	DrawIndirectKHR = 0x00000002ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	VertexInputKHR = 0x00000004ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	VertexShaderKHR = 0x00000008ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	TessellationControlShaderKHR = 0x00000010ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	TessellationEvaluationShaderKHR = 0x00000020ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	GeometryShaderKHR = 0x00000040ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	FragmentShaderKHR = 0x00000080ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	EarlyFragmentTestsKHR = 0x00000100ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	LateFragmentTestsKHR = 0x00000200ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	ColorAttachmentOutputKHR = 0x00000400ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	ComputeShaderKHR = 0x00000800ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	AllTransferKHR = 0x00001000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	TransferKHR = 0x00001000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	BottomOfPipeKHR = 0x00002000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	HostKHR = 0x00004000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	AllGraphicsKHR = 0x00008000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	AllCommandsKHR = 0x00010000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	CopyKHR = 0x100000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	ResolveKHR = 0x200000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	BlitKHR = 0x400000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	ClearKHR = 0x800000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	IndexInputKHR = 0x1000000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	VertexAttributeInputKHR = 0x2000000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2</remarks>
+	PreRasterizationShadersKHR = 0x4000000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_EXT_transform_feedback</remarks>
+	TransformFeedbackEXT = 0x01000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_EXT_conditional_rendering</remarks>
+	ConditionalRenderingEXT = 0x00040000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_NV_device_generated_commands</remarks>
+	CommandPreprocessNV = 0x00020000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_EXT_device_generated_commands</remarks>
+	CommandPreprocessEXT = 0x00020000ul,
+	/// <remarks>Provided by: VK_KHR_fragment_shading_rate with VK_KHR_synchronization2</remarks>
+	FragmentShadingRateAttachmentKHR = 0x00400000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_NV_shading_rate_image</remarks>
+	ShadingRateImageNV = 0x00400000ul,
+	/// <remarks>Provided by: VK_KHR_acceleration_structure with VK_KHR_synchronization2</remarks>
+	AccelerationStructureBuildKHR = 0x02000000ul,
+	/// <remarks>Provided by: VK_KHR_ray_tracing_pipeline with VK_KHR_synchronization2</remarks>
+	RayTracingShaderKHR = 0x00200000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_NV_ray_tracing</remarks>
+	RayTracingShaderNV = 0x00200000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_NV_ray_tracing</remarks>
+	AccelerationStructureBuildNV = 0x02000000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_EXT_fragment_density_map</remarks>
+	FragmentDensityProcessEXT = 0x00800000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_NV_mesh_shader</remarks>
+	TaskShaderNV = 0x00080000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_NV_mesh_shader</remarks>
+	MeshShaderNV = 0x00100000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_EXT_mesh_shader</remarks>
+	TaskShaderEXT = 0x00080000ul,
+	/// <remarks>Provided by: VK_KHR_synchronization2 with VK_EXT_mesh_shader</remarks>
+	MeshShaderEXT = 0x00100000ul,
+	/// <remarks>Provided by: VK_HUAWEI_subpass_shading</remarks>
+	SubpassShaderHUAWEI = 0x8000000000ul,
+	/// <remarks>Provided by: VK_HUAWEI_invocation_mask</remarks>
+	InvocationMaskHUAWEI = 0x10000000000ul,
+	/// <remarks>Provided by: VK_KHR_ray_tracing_maintenance1 with VK_KHR_synchronization2 or VK_VERSION_1_3</remarks>
+	AccelerationStructureCopyKHR = 0x10000000ul,
+	/// <remarks>Provided by: VK_EXT_opacity_micromap</remarks>
+	MicromapBuildEXT = 0x40000000ul,
+	/// <remarks>Provided by: VK_HUAWEI_cluster_culling_shader</remarks>
+	ClusterCullingShaderHUAWEI = 0x20000000000ul,
+	/// <remarks>Provided by: VK_NV_optical_flow</remarks>
+	OpticalFlowNV = 0x20000000ul,
+	/// <remarks>Provided by: VK_NV_cooperative_vector</remarks>
+	ConvertCooperativeVectorMatrixNV = 0x100000000000ul,
+	/// <remarks>Provided by: VK_ARM_data_graph</remarks>
+	DataGraphARM = 0x40000000000ul,
+	/// <remarks>Provided by: VK_KHR_copy_memory_indirect</remarks>
+	CopyIndirectKHR = 0x400000000000ul,
+	/// <remarks>Provided by: VK_EXT_memory_decompression</remarks>
+	MemoryDecompressionEXT = 0x200000000000ul,
+	/// <remarks>Provided by: VK_EXT_cooperative_vector</remarks>
+	ConvertCooperativeVectorMatrixEXT = 0x100000000000ul,
 }

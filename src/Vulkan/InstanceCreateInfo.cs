@@ -3,10 +3,21 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created instance.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkInstanceCreateInfo.html">VkInstanceCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct InstanceCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.InstanceCreateInfo;
@@ -36,8 +47,6 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return properties;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateInstanceLayerProperties(out uint count, ref LayerProperties pProperties);
 	}
 
 	public static unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
@@ -53,8 +62,6 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return extensions;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateInstanceExtensionProperties(string? layerName, out uint count, ref ExtensionProperties pExtensions);
 	}
 
 	public Instance CreateInstance(AllocationCallbacks? allocator)
@@ -63,8 +70,6 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateInstance(in InstanceCreateInfo info, AllocationCallbacksHandle allocator, out InstanceHandle instance);
 	}
 
 	public void Dispose()

@@ -1,15 +1,27 @@
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class PhysicalDevice
+/// <summary>
+/// Opaque handle to a physical device object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevice.html">VkPhysicalDevice</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 {
 	private readonly PhysicalDeviceHandle physicalDevice;
 
-	internal PhysicalDeviceHandle Handle => physicalDevice;
+	internal override PhysicalDeviceHandle Handle => physicalDevice;
+	public override ObjectType Type => ObjectType.PhysicalDevice;
 
 	public PhysicalDeviceMemoryProperties MemoryProperties
 	{
@@ -17,8 +29,6 @@ public sealed class PhysicalDevice
 		{
 			vkGetPhysicalDeviceMemoryProperties(physicalDevice, out PhysicalDeviceMemoryProperties properties);
 			return properties;
-
-			[DllImport(VK_LIB)] static extern void vkGetPhysicalDeviceMemoryProperties(PhysicalDeviceHandle physicalDevice, out PhysicalDeviceMemoryProperties properties);
 		}
 	}
 
@@ -28,8 +38,6 @@ public sealed class PhysicalDevice
 		{
 			vkGetPhysicalDeviceProperties(physicalDevice, out PhysicalDeviceProperties properties);
 			return properties;
-
-			[DllImport(VK_LIB)] static extern void vkGetPhysicalDeviceProperties(PhysicalDeviceHandle physicalDevice, out PhysicalDeviceProperties properties);
 		}
 	}
 
@@ -39,8 +47,6 @@ public sealed class PhysicalDevice
 		{
 			vkGetPhysicalDeviceFeatures(physicalDevice, out PhysicalDeviceFeaturesStruct features);
 			return features;
-
-			[DllImport(VK_LIB)] static extern void vkGetPhysicalDeviceFeatures(PhysicalDeviceHandle physicalDevice, out PhysicalDeviceFeaturesStruct features);
 		}
 	}
 
@@ -54,8 +60,6 @@ public sealed class PhysicalDevice
 			vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out count, ref MemoryMarshal.GetArrayDataReference(queueFamilyProperties));
 
 			return queueFamilyProperties;
-
-			[DllImport(VK_LIB)] static extern void vkGetPhysicalDeviceQueueFamilyProperties(PhysicalDeviceHandle physicalDevice, out uint count, ref QueueFamilyProperties pQueueFamilyProperties);
 		}
 	}
 
@@ -63,8 +67,6 @@ public sealed class PhysicalDevice
 	{
 		vkGetPhysicalDeviceFormatProperties(physicalDevice, format, out FormatProperties properties);
 		return properties;
-
-		[DllImport(VK_LIB)] static extern void vkGetPhysicalDeviceFormatProperties(PhysicalDeviceHandle physicalDevice, Format format, out FormatProperties properties);
 	}
 
 	public unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
@@ -80,11 +82,7 @@ public sealed class PhysicalDevice
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return properties;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateDeviceExtensionProperties(PhysicalDeviceHandle physicalDevice, string? layerName, out uint count, ref ExtensionProperties pProperties);
 	}
-
-	public override string ToString() => physicalDevice.ToString();
 
 	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice) => this.physicalDevice = physicalDevice;
 }

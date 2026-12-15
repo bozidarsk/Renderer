@@ -2,6 +2,17 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying command buffer inheritance information.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferInheritanceInfo.html">VkCommandBufferInheritanceInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct CommandBufferInheritanceInfo
 {
 	public readonly StructureType Type = StructureType.CommandBufferInheritanceInfo;

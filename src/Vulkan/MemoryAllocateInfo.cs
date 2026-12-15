@@ -1,9 +1,18 @@
-using System.Runtime.InteropServices;
-
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure containing parameters of a memory allocation.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryAllocateInfo.html">VkMemoryAllocateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct MemoryAllocateInfo
 {
 	public readonly StructureType Type = StructureType.MemoryAllocateInfo;
@@ -17,8 +26,6 @@ public readonly struct MemoryAllocateInfo
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkAllocateMemory(DeviceHandle device, in MemoryAllocateInfo createInfo, AllocationCallbacksHandle allocator, out DeviceMemoryHandle deviceMemory);
 	}
 
 	public MemoryAllocateInfo(

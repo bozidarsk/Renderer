@@ -1,53 +1,48 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class QueryPool : IDisposable
+/// <summary>
+/// Opaque handle to a query pool object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPool.html">VkQueryPool</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class QueryPool : VulkanObject<QueryPool>, IDisposable
 {
 	private readonly QueryPoolHandle queryPool;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal QueryPoolHandle Handle => queryPool;
+	internal override QueryPoolHandle Handle => queryPool;
+	public override ObjectType Type => ObjectType.QueryPool;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void GetPoolResults(uint firstQuery, uint queryCount, int dataSize, ref byte data, int stride, QueryResultFlags flags)
 	{
 		vkGetQueryPoolResults(device.Handle, queryPool, firstQuery, queryCount, (nuint)dataSize, ref data, (ulong)stride, flags);
-
-		[DllImport(VK_LIB)] static extern Result vkGetQueryPoolResults(DeviceHandle device, QueryPoolHandle queryPool, uint firstQuery, uint queryCount, nuint dataSize, ref byte data, DeviceSize stride, QueryResultFlags flags);
-	}
-
-	public string Name
-	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.QueryPool,
-				objectHandle: (ulong)(nint)queryPool,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
 	}
 
 	public void Dispose()
 	{
 		vkDestroyQueryPool(device.Handle, queryPool, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroyQueryPool(DeviceHandle device, QueryPoolHandle framebuffer, AllocationCallbacksHandle allocator);
 	}
-
-	public override string ToString() => queryPool.ToString();
 
 	internal QueryPool(QueryPoolHandle framebuffer, Device device, AllocationCallbacks? allocator) =>
 		(this.queryPool, this.device, this.allocator) = (framebuffer, device, allocator)

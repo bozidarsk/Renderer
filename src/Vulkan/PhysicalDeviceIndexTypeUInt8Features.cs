@@ -1,5 +1,24 @@
 namespace Vulkan;
 
+/// <summary>
+/// Structure describing whether uint8 index type can be used.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceIndexTypeUint8Features.html">VkPhysicalDeviceIndexTypeUint8Features</see></term>
+/// <description>Provided by: VK_VERSION_1_4</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceIndexTypeUint8FeaturesKHR.html">VkPhysicalDeviceIndexTypeUint8FeaturesKHR</see></term>
+/// <description>Provided by: VK_KHR_index_type_uint8</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceIndexTypeUint8FeaturesEXT.html">VkPhysicalDeviceIndexTypeUint8FeaturesEXT</see></term>
+/// <description>Provided by: VK_EXT_index_type_uint8</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PhysicalDeviceIndexTypeUInt8Features
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceIndexTypeUInt8Features;

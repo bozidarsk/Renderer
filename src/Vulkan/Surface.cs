@@ -2,17 +2,29 @@ using System;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Surface : IDisposable
+/// <summary>
+/// Opaque handle to a surface object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceKHR.html">VkSurfaceKHR</see></term>
+/// <description>Provided by: VK_KHR_surface</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Surface : VulkanObject<Surface>, IDisposable
 {
 	private readonly SurfaceHandle surface;
 	private readonly Instance instance;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SurfaceHandle Handle => surface;
+	internal override SurfaceHandle Handle => surface;
+	public override ObjectType Type => ObjectType.SurfaceKHR;
 
 	public bool IsSupported(PhysicalDevice physicalDevice, uint queueFamilyIndex)
 	{
@@ -20,8 +32,6 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return x;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfaceSupportKHR(PhysicalDeviceHandle physicalDevice, uint queueFamilyIndex, SurfaceHandle surface, out bool32 supported);
 	}
 
 	public unsafe PresentMode[] GetSurfacePresentModes(PhysicalDevice physicalDevice)
@@ -37,8 +47,6 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return modes;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfacePresentModesKHR(PhysicalDeviceHandle physicalDevice, SurfaceHandle surface, out uint count, ref PresentMode pModes);
 	}
 
 	public unsafe SurfaceFormat[] GetSurfaceFormats(PhysicalDevice physicalDevice)
@@ -54,8 +62,6 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return formats;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfaceFormatsKHR(PhysicalDeviceHandle physicalDevice, SurfaceHandle surface, out uint count, ref SurfaceFormat pFormats);
 	}
 
 	public SurfaceCapabilities GetSurfaceCapabilities(PhysicalDevice physicalDevice)
@@ -64,18 +70,12 @@ public sealed class Surface : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return capabilities;
-
-		[DllImport(VK_LIB)] static extern Result vkGetPhysicalDeviceSurfaceCapabilitiesKHR(PhysicalDeviceHandle physicalDevice, SurfaceHandle surface, out SurfaceCapabilities capabilities);
 	}
 
 	public void Dispose()
 	{
 		vkDestroySurfaceKHR(instance.Handle, surface, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroySurfaceKHR(InstanceHandle instance, SurfaceHandle surface, AllocationCallbacksHandle allocator);
 	}
-
-	public override string ToString() => surface.ToString();
 
 	internal Surface(SurfaceHandle surface, Instance instance, AllocationCallbacks? allocator) =>
 		(this.surface, this.instance, this.allocator) = (surface, instance, allocator)

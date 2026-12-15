@@ -1,8 +1,19 @@
 namespace Vulkan;
 
+/// <summary>
+/// Structure describing what extended dynamic state is supported by the implementation.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.html">VkPhysicalDeviceExtendedDynamicState3FeaturesEXT</see></term>
+/// <description>Provided by: VK_EXT_extended_dynamic_state3</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PhysicalDeviceExtendedDynamicState3Features
 {
-	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicState3FeaturesExt;
+	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicState3FeaturesEXT;
 	public readonly nint Next;
 	public readonly bool32 TessellationDomainOrigin;
 	public readonly bool32 DepthClampEnable;

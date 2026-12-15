@@ -2,6 +2,21 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying dependency information for a synchronization command.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDependencyInfo.html">VkDependencyInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDependencyInfoKHR.html">VkDependencyInfoKHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DependencyInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DependencyInfo;

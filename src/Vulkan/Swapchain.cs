@@ -3,17 +3,39 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Swapchain : IDisposable
+/// <summary>
+/// Opaque handle to a swapchain object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainKHR.html">VkSwapchainKHR</see></term>
+/// <description>Provided by: VK_KHR_swapchain</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Swapchain : VulkanObject<Swapchain>, IDisposable
 {
 	private readonly SwapchainHandle swapchain;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SwapchainHandle Handle => swapchain;
+	internal override SwapchainHandle Handle => swapchain;
+	public override ObjectType Type => ObjectType.SwapchainKHR;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public uint GetNextImage(Semaphore? semaphore, Fence? fence)
 	{
@@ -21,8 +43,6 @@ public sealed class Swapchain : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return imageIndex;
-
-		[DllImport(VK_LIB)] static extern Result vkAcquireNextImageKHR(DeviceHandle device, SwapchainHandle swapchain, ulong timeout, SemaphoreHandle semaphore, FenceHandle fence, out uint imageIndex);
 	}
 
 	public unsafe Image[] GetImages()
@@ -34,38 +54,12 @@ public sealed class Swapchain : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return images.Select(x => new Image(x, device, allocator)).ToArray();
-
-		[DllImport(VK_LIB)] static extern Result vkGetSwapchainImagesKHR(DeviceHandle device, SwapchainHandle swapchain, out uint count, ref ImageHandle pImages);
-	}
-
-	public string Name
-	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.SwapchainKhr,
-				objectHandle: (ulong)(nint)swapchain,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
 	}
 
 	public void Dispose()
 	{
 		vkDestroySwapchainKHR(device.Handle, swapchain, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroySwapchainKHR(DeviceHandle device, SwapchainHandle swapchain, AllocationCallbacksHandle allocator);
 	}
-
-	public override string ToString() => swapchain.ToString();
 
 	internal Swapchain(SwapchainHandle swapchain, Device device, AllocationCallbacks? allocator) =>
 		(this.swapchain, this.device, this.allocator) = (swapchain, device, allocator)

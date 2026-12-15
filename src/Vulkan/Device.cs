@@ -2,16 +2,57 @@ using System;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Device : IDisposable
+/// <summary>
+/// Opaque handle to a device object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDevice.html">VkDevice</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Device : VulkanObject<Device>, IDisposable
 {
 	private readonly DeviceHandle device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal DeviceHandle Handle => device;
+	internal override DeviceHandle Handle => device;
+	public override ObjectType Type => ObjectType.Device;
+
+	public override string? Name
+	{
+		set
+		{
+			SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
+
+	public void SetObjectName<TSelf>(VulkanObject<TSelf> obj, string? name) where TSelf : VulkanObject<TSelf>
+	{
+		if (obj == null)
+			throw new ArgumentNullException();
+
+		if (obj.Handle == default)
+			throw new ObjectDisposedException(nameof(obj));
+
+		using var nameInfo = new DebugUtilsObjectNameInfo(
+			next: default,
+			objectType: obj.Type,
+			objectHandle: (ulong)(nint)obj.Handle,
+			objectName: name
+		);
+
+		Result result = vkSetDebugUtilsObjectNameEXT(device, in nameInfo);
+		if (result != Result.Success) throw new VulkanException(result);
+	}
 
 	public unsafe void UpdateDescriptorSets(WriteDescriptorSet[]? writes, WriteDescriptorSet[]? copies)
 	{
@@ -22,14 +63,6 @@ public sealed class Device : IDisposable
 			(uint)(copies?.Length ?? 0),
 			ref (copies != null) ? ref MemoryMarshal.GetArrayDataReference(copies) : ref Unsafe.AsRef<WriteDescriptorSet>(default)
 		);
-
-		[DllImport(VK_LIB)] static extern void vkUpdateDescriptorSets(
-			DeviceHandle device,
-			uint descriptorWriteCount,
-			ref WriteDescriptorSet pDescriptorWrites,
-			uint descriptorCopyCount,
-			ref WriteDescriptorSet pDescriptorCopies
-		);
 	}
 
 	public Queue GetQueue(uint queueFamilyIndex, uint queueIndex)
@@ -37,45 +70,17 @@ public sealed class Device : IDisposable
 		vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, out QueueHandle queue);
 
 		return new(queue);
-
-		[DllImport(VK_LIB)] static extern void vkGetDeviceQueue(DeviceHandle device, uint queueFamilyIndex, uint queueIndex, out QueueHandle queue);
 	}
 
 	public void WaitIdle()
 	{
 		vkDeviceWaitIdle(device);
-
-		[DllImport(VK_LIB)] static extern void vkDeviceWaitIdle(DeviceHandle device);
-	}
-
-	public string Name
-	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.Device,
-				objectHandle: (ulong)(nint)device,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
 	}
 
 	public void Dispose()
 	{
 		vkDestroyDevice(device, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroyDevice(DeviceHandle device, AllocationCallbacksHandle allocator);
 	}
-
-	public override string ToString() => device.ToString();
 
 	internal Device(DeviceHandle device, AllocationCallbacks? allocator) =>
 		(this.device, this.allocator) = (device, allocator)

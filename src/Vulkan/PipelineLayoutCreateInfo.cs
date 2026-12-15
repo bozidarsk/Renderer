@@ -1,11 +1,21 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying the parameters of a newly created pipeline layout object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineLayoutCreateInfo.html">VkPipelineLayoutCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineLayoutCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineLayoutCreateInfo;
@@ -25,8 +35,6 @@ public readonly struct PipelineLayoutCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreatePipelineLayout(DeviceHandle device, in PipelineLayoutCreateInfo createInfo, AllocationCallbacksHandle allocator, out PipelineLayoutHandle pipelineLayout);
 	}
 
 	public void Dispose()

@@ -1,11 +1,20 @@
 using System;
-using System.ComponentModel;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying the parameters of a newly created image object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageCreateInfo.html">VkImageCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ImageCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.ImageCreateInfo;
@@ -32,8 +41,6 @@ public readonly struct ImageCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateImage(DeviceHandle device, in ImageCreateInfo createInfo, AllocationCallbacksHandle allocator, out ImageHandle image);
 	}
 
 	public void Dispose()
