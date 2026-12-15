@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class BufferView : VulkanObject<BufferView>, IDisposable
+public sealed class BufferView : VulkanObject<BufferView>
 {
 	private readonly BufferViewHandle bufferView;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class BufferView : VulkanObject<BufferView>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyBufferView(device.Handle, bufferView, allocator?.Handle ?? default);
 	}
 
-	internal BufferView(BufferViewHandle bufferView, Device device, AllocationCallbacks? allocator) =>
-		(this.bufferView, this.device, this.allocator) = (bufferView, device, allocator)
-	;
+	internal BufferView(BufferViewHandle bufferView, Device device, AllocationCallbacks? allocator)
+	{
+		this.bufferView = bufferView;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

@@ -56,5 +56,10 @@ public sealed class Queue : VulkanObject<Queue>
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
-	internal Queue(QueueHandle queue) => this.queue = queue;
+	internal Queue(QueueHandle queue)
+	{
+		this.queue = queue;
+
+		// device.Register(this);
+	}
 }

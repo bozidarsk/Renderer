@@ -17,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Device : VulkanObject<Device>, IDisposable
+public sealed class Device : VulkanObject<Device>
 {
 	private readonly DeviceHandle device;
 	private readonly AllocationCallbacks? allocator;
@@ -40,7 +40,7 @@ public sealed class Device : VulkanObject<Device>, IDisposable
 		if (obj == null)
 			throw new ArgumentNullException();
 
-		if (obj.Handle == default)
+		if (obj.IsDisposed)
 			throw new ObjectDisposedException(nameof(obj));
 
 		using var nameInfo = new DebugUtilsObjectNameInfo(
@@ -77,12 +77,19 @@ public sealed class Device : VulkanObject<Device>, IDisposable
 		vkDeviceWaitIdle(device);
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+
 		vkDestroyDevice(device, allocator?.Handle ?? default);
 	}
 
-	internal Device(DeviceHandle device, AllocationCallbacks? allocator) =>
-		(this.device, this.allocator) = (device, allocator)
-	;
+	internal Device(DeviceHandle device, AllocationCallbacks? allocator)
+	{
+		this.device = device;
+		this.allocator = allocator;
+	}
 }

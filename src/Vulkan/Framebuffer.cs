@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Framebuffer : VulkanObject<Framebuffer>, IDisposable
+public sealed class Framebuffer : VulkanObject<Framebuffer>
 {
 	private readonly FramebufferHandle framebuffer;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class Framebuffer : VulkanObject<Framebuffer>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyFramebuffer(device.Handle, framebuffer, allocator?.Handle ?? default);
 	}
 
-	internal Framebuffer(FramebufferHandle framebuffer, Device device, AllocationCallbacks? allocator) =>
-		(this.framebuffer, this.device, this.allocator) = (framebuffer, device, allocator)
-	;
+	internal Framebuffer(FramebufferHandle framebuffer, Device device, AllocationCallbacks? allocator)
+	{
+		this.framebuffer = framebuffer;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

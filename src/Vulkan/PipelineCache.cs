@@ -28,5 +28,21 @@ public sealed class PipelineCache : VulkanObject<PipelineCache>
 	// 	get;
 	// }
 
-	internal PipelineCache(PipelineCacheHandle pipelineCache) => this.pipelineCache = pipelineCache;
+// 	public override void Dispose()
+// 	{
+// 		if (IsDisposed)
+// 			return;
+//
+// 		base.Dispose();
+// 		device.Unregister(this);
+//
+// 		vkDestroyPipelineCache(device.Handle, pipelineCache, allocator?.Handle ?? default);
+// 	}
+
+	internal PipelineCache(PipelineCacheHandle pipelineCache)
+	{
+		this.pipelineCache = pipelineCache;
+
+		// device.Register(this);
+	}
 }

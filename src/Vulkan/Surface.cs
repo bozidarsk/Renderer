@@ -17,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Surface : VulkanObject<Surface>, IDisposable
+public sealed class Surface : VulkanObject<Surface>
 {
 	private readonly SurfaceHandle surface;
 	private readonly Instance instance;
@@ -72,12 +72,23 @@ public sealed class Surface : VulkanObject<Surface>, IDisposable
 		return capabilities;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		instance.Unregister(this);
+
 		vkDestroySurfaceKHR(instance.Handle, surface, allocator?.Handle ?? default);
 	}
 
-	internal Surface(SurfaceHandle surface, Instance instance, AllocationCallbacks? allocator) =>
-		(this.surface, this.instance, this.allocator) = (surface, instance, allocator)
-	;
+	internal Surface(SurfaceHandle surface, Instance instance, AllocationCallbacks? allocator)
+	{
+		this.surface = surface;
+		this.instance = instance;
+		this.allocator = allocator;
+
+		instance.Register(this);
+	}
 }

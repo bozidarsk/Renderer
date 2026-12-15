@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Image : VulkanObject<Image>, IDisposable
+public sealed class Image : VulkanObject<Image>
 {
 	private readonly ImageHandle image;
 	private readonly Device device;
@@ -43,12 +43,23 @@ public sealed class Image : VulkanObject<Image>, IDisposable
 		}
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyImage(device.Handle, image, allocator?.Handle ?? default);
 	}
 
-	internal Image(ImageHandle image, Device device, AllocationCallbacks? allocator) =>
-		(this.image, this.device, this.allocator) = (image, device, allocator)
-	;
+	internal Image(ImageHandle image, Device device, AllocationCallbacks? allocator)
+	{
+		this.image = image;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

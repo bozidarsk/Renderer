@@ -19,7 +19,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Instance : VulkanObject<Instance>, IDisposable
+public sealed class Instance : VulkanObject<Instance>
 {
 	private readonly InstanceHandle instance;
 	private readonly AllocationCallbacks? allocator;
@@ -57,14 +57,19 @@ public sealed class Instance : VulkanObject<Instance>, IDisposable
 		[DllImport(GLFW_LIB)] static extern Result glfwCreateWindowSurface(InstanceHandle instance, nint window, AllocationCallbacksHandle allocator, out SurfaceHandle surface);
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
-		this.Surface?.Dispose();
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
 
 		vkDestroyInstance(instance, allocator?.Handle ?? default);
 	}
 
-	internal Instance(InstanceHandle instance, AllocationCallbacks? allocator) =>
-		(this.instance, this.allocator) = (instance, allocator)
-	;
+	internal Instance(InstanceHandle instance, AllocationCallbacks? allocator)
+	{
+		this.instance = instance;
+		this.allocator = allocator;
+	}
 }

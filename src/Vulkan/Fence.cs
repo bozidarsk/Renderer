@@ -17,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Fence : VulkanObject<Fence>, IDisposable
+public sealed class Fence : VulkanObject<Fence>
 {
 	private readonly FenceHandle fence;
 	private readonly Device device;
@@ -46,14 +46,25 @@ public sealed class Fence : VulkanObject<Fence>, IDisposable
 		vkResetFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]));
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyFence(device.Handle, fence, allocator?.Handle ?? default);
 	}
 
-	internal Fence(FenceHandle fence, Device device, AllocationCallbacks? allocator) =>
-		(this.fence, this.device, this.allocator) = (fence, device, allocator)
-	;
+	internal Fence(FenceHandle fence, Device device, AllocationCallbacks? allocator)
+	{
+		this.fence = fence;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }
 
 public static class FenceExtensions

@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Semaphore : VulkanObject<Semaphore>, IDisposable
+public sealed class Semaphore : VulkanObject<Semaphore>
 {
 	private readonly SemaphoreHandle semaphore;
 	private readonly Device device;
@@ -55,12 +55,23 @@ public sealed class Semaphore : VulkanObject<Semaphore>, IDisposable
 		return value;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroySemaphore(device.Handle, semaphore, allocator?.Handle ?? default);
 	}
 
-	internal Semaphore(SemaphoreHandle semaphore, Device device, AllocationCallbacks? allocator) =>
-		(this.semaphore, this.device, this.allocator) = (semaphore, device, allocator)
-	;
+	internal Semaphore(SemaphoreHandle semaphore, Device device, AllocationCallbacks? allocator)
+	{
+		this.semaphore = semaphore;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

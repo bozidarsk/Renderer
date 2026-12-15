@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Buffer : VulkanObject<Buffer>, IDisposable
+public sealed class Buffer : VulkanObject<Buffer>
 {
 	private readonly BufferHandle buffer;
 	private readonly Device device;
@@ -43,12 +43,23 @@ public sealed class Buffer : VulkanObject<Buffer>, IDisposable
 		}
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyBuffer(device.Handle, buffer, allocator?.Handle ?? default);
 	}
 
-	internal Buffer(BufferHandle buffer, Device device, AllocationCallbacks? allocator) =>
-		(this.buffer, this.device, this.allocator) = (buffer, device, allocator)
-	;
+	internal Buffer(BufferHandle buffer, Device device, AllocationCallbacks? allocator)
+	{
+		this.buffer = buffer;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

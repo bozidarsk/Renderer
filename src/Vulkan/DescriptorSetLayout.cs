@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DescriptorSetLayout : VulkanObject<DescriptorSetLayout>, IDisposable
+public sealed class DescriptorSetLayout : VulkanObject<DescriptorSetLayout>
 {
 	private readonly DescriptorSetLayoutHandle descriptorSetLayout;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class DescriptorSetLayout : VulkanObject<DescriptorSetLayout>, IDi
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyDescriptorSetLayout(device.Handle, descriptorSetLayout, allocator?.Handle ?? default);
 	}
 
-	internal DescriptorSetLayout(DescriptorSetLayoutHandle descriptorSetLayout, Device device, AllocationCallbacks? allocator) =>
-		(this.descriptorSetLayout, this.device, this.allocator) = (descriptorSetLayout, device, allocator)
-	;
+	internal DescriptorSetLayout(DescriptorSetLayoutHandle descriptorSetLayout, Device device, AllocationCallbacks? allocator)
+	{
+		this.descriptorSetLayout = descriptorSetLayout;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }
