@@ -69,7 +69,7 @@ public sealed class Device : VulkanObject<Device>
 	{
 		vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, out QueueHandle queue);
 
-		return new(queue);
+		return new(queue, this);
 	}
 
 	public void WaitIdle()
