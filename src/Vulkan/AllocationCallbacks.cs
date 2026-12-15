@@ -98,8 +98,15 @@ public sealed class AllocationCallbacks : IDisposable
 
 	public unsafe void Dispose()
 	{
+		if (allocationCallbacks == default)
+			return;
+
 		fixed (AllocationCallbacksHandle* pAllocationCallbacks = &allocationCallbacks)
+		{
 			Marshal.FreeHGlobal(*(nint*)pAllocationCallbacks);
+
+			*pAllocationCallbacks = default;
+		}
 	}
 
 	public override string ToString() => (allocationCallbacks != default) ? allocationCallbacks.ToString() : "null";
