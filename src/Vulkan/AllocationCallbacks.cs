@@ -88,6 +88,12 @@ public sealed class AllocationCallbacks : IDisposable
 {
 	private readonly AllocationCallbacksHandle allocationCallbacks;
 
+	private readonly AllocationFunction allocationFunction;
+	private readonly ReallocationFunction reallocationFunction;
+	private readonly FreeFunction freeFunction;
+	private readonly InternalAllocationNotification internalAllocationNotification;
+	private readonly InternalFreeNotification internalFreeNotification;
+
 	internal AllocationCallbacksHandle Handle => allocationCallbacks;
 
 	public unsafe void Dispose()
@@ -109,6 +115,12 @@ public sealed class AllocationCallbacks : IDisposable
 	{
 		if (allocationFunction == null || reallocationFunction == null || freeFunction == null || internalAllocationNotification == null || internalFreeNotification == null)
 			throw new ArgumentNullException();
+
+		this.allocationFunction = allocationFunction;
+		this.reallocationFunction = reallocationFunction;
+		this.freeFunction = freeFunction;
+		this.internalAllocationNotification = internalAllocationNotification;
+		this.internalFreeNotification = internalFreeNotification;
 
 		nint* data = (nint*)Marshal.AllocHGlobal(6 * sizeof(nint));
 
