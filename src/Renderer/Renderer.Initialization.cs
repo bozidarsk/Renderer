@@ -25,6 +25,7 @@ internal sealed partial class Renderer : IDisposable
 
 	private Instance instance;
 	private DebugUtilsMessenger debugUtilsMessenger;
+	private Surface surface;
 	private PhysicalDevice physicalDevice;
 	private Device device;
 	private Swapchain swapchain;
@@ -172,6 +173,11 @@ internal sealed partial class Renderer : IDisposable
 		debugUtilsMessenger = debugUtilsMessengerCreateInfo.CreateDebugUtilsMessanger(instance, allocator);
 	}
 
+	private void InitializeSurface()
+	{
+		surface = instance.CreateSurface(window);
+	}
+
 	private void InitializePhysicalDevice()
 	{
 		var devices = instance.PhysicalDevices;
@@ -218,7 +224,7 @@ internal sealed partial class Renderer : IDisposable
 		}
 
 		{
-			presentationQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => instance.Surface!.IsSupported(physicalDevice, (uint)i));
+			presentationQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => surface.IsSupported(physicalDevice, (uint)i));
 		}
 
 		{
@@ -405,7 +411,7 @@ internal sealed partial class Renderer : IDisposable
 	{
 		(int framebufferWidth, int framebufferHeight) = window.FramebufferSize;
 
-		SwapchainProperties swapchainProperties = new(physicalDevice, instance.Surface!);
+		SwapchainProperties swapchainProperties = new(physicalDevice, surface);
 		SurfaceFormat surfaceFormat = swapchainProperties.GetSurfaceFormat(Format.R8G8B8A8SRGB, ColorSpace.SRGBNonlinearKHR);
 		PresentMode presentMode = swapchainProperties.GetPresentMode(PresentMode.MailboxKHR);
 		uint imageCount = swapchainProperties.Capabilities.MinImageCount + 1;
@@ -420,7 +426,7 @@ internal sealed partial class Renderer : IDisposable
 		using var swapchainCreateInfo = new SwapchainCreateInfo(
 			next: default,
 			flags: default,
-			surface: instance.Surface!,
+			surface: surface,
 			minImageCount: imageCount,
 			imageFormat: swapchainImageFormat,
 			imageColorSpace: surfaceFormat.ColorSpace,
@@ -631,9 +637,7 @@ internal sealed partial class Renderer : IDisposable
 	{
 		InitializeInstance();
 		InitializeDebugUtilsMessenger();
-
-		instance.CreateSurface(window);
-
+		InitializeSurface();
 		InitializePhysicalDevice();
 		InitializeDevice();
 		InitializeSwapchain();
@@ -694,6 +698,7 @@ internal sealed partial class Renderer : IDisposable
 		descriptorSetLayout.Dispose();
 
 		device.Dispose();
+		surface.Dispose();
 		debugUtilsMessenger.Dispose();
 		instance.Dispose();
 	}
