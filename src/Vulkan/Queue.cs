@@ -18,19 +18,20 @@ namespace Vulkan;
 public sealed class Queue : VulkanObject<Queue>
 {
 	private readonly QueueHandle queue;
+	private readonly Device device;
 
 	internal override QueueHandle Handle => queue;
 	public override ObjectType Type => ObjectType.Queue;
 
-	// public override string? Name
-	// {
-	// 	set
-	// 	{
-	// 		device.SetObjectName(this, value);
-	// 		field = value;
-	// 	}
-	// 	get;
-	// }
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
 
 	public void Submit(Fence? fence, params SubmitInfo[] infos)
 	{
@@ -56,5 +57,11 @@ public sealed class Queue : VulkanObject<Queue>
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
-	internal Queue(QueueHandle queue) => this.queue = queue;
+	internal Queue(QueueHandle queue, Device device)
+	{
+		this.queue = queue;
+		this.device = device;
+
+		device.Register(this);
+	}
 }

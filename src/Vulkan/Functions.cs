@@ -927,6 +927,15 @@ internal static unsafe class Functions
 			(device, pipeline, allocator)
 	;
 
+	public static void vkDestroyPipelineCache(
+		DeviceHandle device,
+		PipelineCacheHandle pipelineCache,
+		AllocationCallbacksHandle allocator
+	) => (
+		(delegate* unmanaged[Cdecl]<DeviceHandle, PipelineCacheHandle, AllocationCallbacksHandle, void>)GetFunction(device))
+			(device, pipelineCache, allocator)
+	;
+
 	public static void vkDestroyPipelineLayout(
 		DeviceHandle device,
 		PipelineLayoutHandle pipelineLayout,

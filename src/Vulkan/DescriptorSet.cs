@@ -16,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DescriptorSet : VulkanObject<DescriptorSet>, IDisposable
+public sealed class DescriptorSet : VulkanObject<DescriptorSet>
 {
 	private readonly DescriptorSetHandle descriptorSet;
 	private readonly Device device;
@@ -35,12 +35,23 @@ public sealed class DescriptorSet : VulkanObject<DescriptorSet>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkFreeDescriptorSets(device.Handle, descriptorPool.Handle, 1, ref MemoryMarshal.GetArrayDataReference([descriptorSet]));
 	}
 
-	internal DescriptorSet(DescriptorSetHandle descriptorSet, Device device, DescriptorPool descriptorPool) =>
-		(this.descriptorSet, this.device, this.descriptorPool) = (descriptorSet, device, descriptorPool)
-	;
+	internal DescriptorSet(DescriptorSetHandle descriptorSet, Device device, DescriptorPool descriptorPool)
+	{
+		this.descriptorSet = descriptorSet;
+		this.device = device;
+		this.descriptorPool = descriptorPool;
+
+		device.Register(this);
+	}
 }

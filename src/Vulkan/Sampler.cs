@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Sampler : VulkanObject<Sampler>, IDisposable
+public sealed class Sampler : VulkanObject<Sampler>
 {
 	private readonly SamplerHandle sampler;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class Sampler : VulkanObject<Sampler>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroySampler(device.Handle, sampler, allocator?.Handle ?? default);
 	}
 
-	internal Sampler(SamplerHandle sampler, Device device, AllocationCallbacks? allocator) =>
-		(this.sampler, this.device, this.allocator) = (sampler, device, allocator)
-	;
+	internal Sampler(SamplerHandle sampler, Device device, AllocationCallbacks? allocator)
+	{
+		this.sampler = sampler;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

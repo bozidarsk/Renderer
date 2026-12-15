@@ -84,5 +84,8 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return properties;
 	}
 
-	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice) => this.physicalDevice = physicalDevice;
+	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice)
+	{
+		this.physicalDevice = physicalDevice;
+	}
 }

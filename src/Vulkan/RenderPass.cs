@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class RenderPass : VulkanObject<RenderPass>, IDisposable
+public sealed class RenderPass : VulkanObject<RenderPass>
 {
 	private readonly RenderPassHandle renderPass;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class RenderPass : VulkanObject<RenderPass>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyRenderPass(device.Handle, renderPass, allocator?.Handle ?? default);
 	}
 
-	internal RenderPass(RenderPassHandle renderPass, Device device, AllocationCallbacks? allocator) =>
-		(this.renderPass, this.device, this.allocator) = (renderPass, device, allocator)
-	;
+	internal RenderPass(RenderPassHandle renderPass, Device device, AllocationCallbacks? allocator)
+	{
+		this.renderPass = renderPass;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class PipelineLayout : VulkanObject<PipelineLayout>, IDisposable
+public sealed class PipelineLayout : VulkanObject<PipelineLayout>
 {
 	private readonly PipelineLayoutHandle pipelineLayout;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class PipelineLayout : VulkanObject<PipelineLayout>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyPipelineLayout(device.Handle, pipelineLayout, allocator?.Handle ?? default);
 	}
 
-	internal PipelineLayout(PipelineLayoutHandle pipelineLayout, Device device, AllocationCallbacks? allocator) =>
-		(this.pipelineLayout, this.device, this.allocator) = (pipelineLayout, device, allocator)
-	;
+	internal PipelineLayout(PipelineLayoutHandle pipelineLayout, Device device, AllocationCallbacks? allocator)
+	{
+		this.pipelineLayout = pipelineLayout;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

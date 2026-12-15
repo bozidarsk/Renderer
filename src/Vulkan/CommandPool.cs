@@ -17,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class CommandPool : VulkanObject<CommandPool>, IDisposable
+public sealed class CommandPool : VulkanObject<CommandPool>
 {
 	private readonly CommandPoolHandle commandPool;
 	private readonly Device device;
@@ -44,12 +44,23 @@ public sealed class CommandPool : VulkanObject<CommandPool>, IDisposable
 		vkFreeCommandBuffers(device.Handle, commandPool, (uint)buffers.Length, ref MemoryMarshal.GetArrayDataReference(buffers.Select(x => x.Handle).ToArray()));
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyCommandPool(device.Handle, commandPool, allocator?.Handle ?? default);
 	}
 
-	internal CommandPool(CommandPoolHandle commandPool, Device device, AllocationCallbacks? allocator) =>
-		(this.commandPool, this.device, this.allocator) = (commandPool, device, allocator)
-	;
+	internal CommandPool(CommandPoolHandle commandPool, Device device, AllocationCallbacks? allocator)
+	{
+		this.commandPool = commandPool;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

@@ -18,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Swapchain : VulkanObject<Swapchain>, IDisposable
+public sealed class Swapchain : VulkanObject<Swapchain>
 {
 	private readonly SwapchainHandle swapchain;
 	private readonly Device device;
@@ -53,15 +53,26 @@ public sealed class Swapchain : VulkanObject<Swapchain>, IDisposable
 		Result result = vkGetSwapchainImagesKHR(device.Handle, swapchain, out count, ref MemoryMarshal.GetArrayDataReference(images));
 		if (result != Result.Success) throw new VulkanException(result);
 
-		return images.Select(x => new Image(x, device, allocator)).ToArray();
+		return images.Select(x => new Image(x, device, allocator) { IsDisposed = true }).ToArray();
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroySwapchainKHR(device.Handle, swapchain, allocator?.Handle ?? default);
 	}
 
-	internal Swapchain(SwapchainHandle swapchain, Device device, AllocationCallbacks? allocator) =>
-		(this.swapchain, this.device, this.allocator) = (swapchain, device, allocator)
-	;
+	internal Swapchain(SwapchainHandle swapchain, Device device, AllocationCallbacks? allocator)
+	{
+		this.swapchain = swapchain;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

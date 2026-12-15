@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class ShaderModule : VulkanObject<ShaderModule>, IDisposable
+public sealed class ShaderModule : VulkanObject<ShaderModule>
 {
 	private readonly ShaderModuleHandle shaderModule;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class ShaderModule : VulkanObject<ShaderModule>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyShaderModule(device.Handle, shaderModule, allocator?.Handle ?? default);
 	}
 
-	internal ShaderModule(ShaderModuleHandle shaderModule, Device device, AllocationCallbacks? allocator) =>
-		(this.shaderModule, this.device, this.allocator) = (shaderModule, device, allocator)
-	;
+	internal ShaderModule(ShaderModuleHandle shaderModule, Device device, AllocationCallbacks? allocator)
+	{
+		this.shaderModule = shaderModule;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

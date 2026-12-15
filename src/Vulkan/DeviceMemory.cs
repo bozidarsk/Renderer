@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DeviceMemory : VulkanObject<DeviceMemory>, IDisposable
+public sealed class DeviceMemory : VulkanObject<DeviceMemory>
 {
 	private readonly DeviceMemoryHandle deviceMemory;
 	private readonly Device device;
@@ -59,12 +59,23 @@ public sealed class DeviceMemory : VulkanObject<DeviceMemory>, IDisposable
 		vkUnmapMemory(device.Handle, deviceMemory);
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkFreeMemory(device.Handle, deviceMemory, allocator?.Handle ?? default);
 	}
 
-	internal DeviceMemory(DeviceMemoryHandle deviceMemory, Device device, AllocationCallbacks? allocator) =>
-		(this.deviceMemory, this.device, this.allocator) = (deviceMemory, device, allocator)
-	;
+	internal DeviceMemory(DeviceMemoryHandle deviceMemory, Device device, AllocationCallbacks? allocator)
+	{
+		this.deviceMemory = deviceMemory;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

@@ -18,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class CommandBuffer : VulkanObject<CommandBuffer>, IDisposable
+public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 {
 	private readonly CommandBufferHandle commandBuffer;
 	private readonly Device device;
@@ -276,9 +276,23 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>, IDisposable
 		vkCmdEndDebugUtilsLabelEXT(commandBuffer);
 	}
 
-	public void Dispose() => commandPool.FreeCommandBuffers(this);
+	public override void Dispose()
+	{
+		if (IsDisposed)
+			return;
 
-	internal CommandBuffer(CommandBufferHandle commandBuffer, Device device, CommandPool commandPool) =>
-		(this.commandBuffer, this.device, this.commandPool) = (commandBuffer, device, commandPool)
-	;
+		base.Dispose();
+		commandPool.Unregister(this);
+
+		commandPool.FreeCommandBuffers(this);
+	}
+
+	internal CommandBuffer(CommandBufferHandle commandBuffer, Device device, CommandPool commandPool)
+	{
+		this.commandBuffer = commandBuffer;
+		this.device = device;
+		this.commandPool = commandPool;
+
+		commandPool.Register(this);
+	}
 }

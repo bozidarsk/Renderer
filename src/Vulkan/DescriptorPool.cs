@@ -15,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class DescriptorPool : VulkanObject<DescriptorPool>, IDisposable
+public sealed class DescriptorPool : VulkanObject<DescriptorPool>
 {
 	private readonly DescriptorPoolHandle descriptorPool;
 	private readonly Device device;
@@ -34,12 +34,23 @@ public sealed class DescriptorPool : VulkanObject<DescriptorPool>, IDisposable
 		get;
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
 		vkDestroyDescriptorPool(device.Handle, descriptorPool, allocator?.Handle ?? default);
 	}
 
-	internal DescriptorPool(DescriptorPoolHandle descriptorPool, Device device, AllocationCallbacks? allocator) =>
-		(this.descriptorPool, this.device, this.allocator) = (descriptorPool, device, allocator)
-	;
+	internal DescriptorPool(DescriptorPoolHandle descriptorPool, Device device, AllocationCallbacks? allocator)
+	{
+		this.descriptorPool = descriptorPool;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }

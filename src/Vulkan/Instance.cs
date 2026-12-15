@@ -19,15 +19,13 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public sealed class Instance : VulkanObject<Instance>, IDisposable
+public sealed class Instance : VulkanObject<Instance>
 {
 	private readonly InstanceHandle instance;
 	private readonly AllocationCallbacks? allocator;
 
 	internal override InstanceHandle Handle => instance;
 	public override ObjectType Type => ObjectType.Instance;
-
-	public Surface? Surface { private set; get; }
 
 	public unsafe PhysicalDevice[] PhysicalDevices
 	{
@@ -47,24 +45,29 @@ public sealed class Instance : VulkanObject<Instance>, IDisposable
 		}
 	}
 
-	public void CreateSurface(GLFW.Window window)
+	public Surface CreateSurface(GLFW.Window window)
 	{
 		Result result = glfwCreateWindowSurface(instance, window.NativeHandle, allocator?.Handle ?? default, out SurfaceHandle surface);
 		if (result != Result.Success) throw new VulkanException(result);
 
-		this.Surface = new(surface, this, allocator);
+		return new(surface, this, allocator);
 
 		[DllImport(GLFW_LIB)] static extern Result glfwCreateWindowSurface(InstanceHandle instance, nint window, AllocationCallbacksHandle allocator, out SurfaceHandle surface);
 	}
 
-	public void Dispose()
+	public override void Dispose()
 	{
-		this.Surface?.Dispose();
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
 
 		vkDestroyInstance(instance, allocator?.Handle ?? default);
 	}
 
-	internal Instance(InstanceHandle instance, AllocationCallbacks? allocator) =>
-		(this.instance, this.allocator) = (instance, allocator)
-	;
+	internal Instance(InstanceHandle instance, AllocationCallbacks? allocator)
+	{
+		this.instance = instance;
+		this.allocator = allocator;
+	}
 }
