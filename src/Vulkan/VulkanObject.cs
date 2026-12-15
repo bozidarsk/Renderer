@@ -52,5 +52,13 @@ public /* closed */ abstract class VulkanObject<TSelf> : IDisposable where TSelf
 			x.Dispose();
 	}
 
-	public override string ToString() => Name ?? $"{Type}({Handle})";
+	public override string ToString()
+	{
+		string? name = null;
+
+		try { name = Name; }
+		catch (NotImplementedException) { }
+
+		return name ?? $"{Type}({Handle})";
+	}
 }
