@@ -34,11 +34,13 @@ public sealed class QueryPool : VulkanObject<QueryPool>
 		get;
 	}
 
+	// DOCS vkGetQueryPoolResults
 	public void GetPoolResults(uint firstQuery, uint queryCount, int dataSize, ref byte data, int stride, QueryResultFlags flags)
 	{
 		vkGetQueryPoolResults(device.Handle, queryPool, firstQuery, queryCount, (nuint)dataSize, ref data, (ulong)stride, flags);
 	}
 
+	// DOCS vkDestroyQueryPool
 	public override void Dispose()
 	{
 		if (IsDisposed)

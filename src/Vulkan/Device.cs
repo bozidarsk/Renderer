@@ -37,6 +37,7 @@ public sealed class Device : VulkanObject<Device>
 		get;
 	}
 
+	// DOCS vkSetDebugUtilsObjectNameEXT
 	public void SetObjectName<TSelf>(VulkanObject<TSelf> obj, string? name) where TSelf : VulkanObject<TSelf>
 	{
 		if (obj == null)
@@ -56,6 +57,7 @@ public sealed class Device : VulkanObject<Device>
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkUpdateDescriptorSets
 	public unsafe void UpdateDescriptorSets(WriteDescriptorSet[]? writes, WriteDescriptorSet[]? copies)
 	{
 		vkUpdateDescriptorSets(
@@ -67,6 +69,7 @@ public sealed class Device : VulkanObject<Device>
 		);
 	}
 
+	// DOCS vkGetDeviceQueue
 	public Queue GetQueue(uint queueFamilyIndex, uint queueIndex)
 	{
 		vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, out QueueHandle queue);
@@ -74,11 +77,13 @@ public sealed class Device : VulkanObject<Device>
 		return new(queue, this);
 	}
 
+	// DOCS vkDeviceWaitIdle
 	public void WaitIdle()
 	{
 		vkDeviceWaitIdle(device);
 	}
 
+	// DOCS vkDestroyDevice
 	public override void Dispose()
 	{
 		if (IsDisposed)

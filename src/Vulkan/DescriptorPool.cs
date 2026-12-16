@@ -34,6 +34,7 @@ public sealed class DescriptorPool : VulkanObject<DescriptorPool>
 		get;
 	}
 
+	// DOCS vkDestroyDescriptorPool
 	public override void Dispose()
 	{
 		if (IsDisposed)

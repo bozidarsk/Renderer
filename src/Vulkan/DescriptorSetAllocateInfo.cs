@@ -28,6 +28,7 @@ public readonly struct DescriptorSetAllocateInfo : IDisposable
 	public DescriptorPool DescriptorPool => throw new NotImplementedException(); // cannot get allocator and device params
 	public DescriptorSetLayout[]? SetLayouts => throw new NotImplementedException(); // cannot get allocator and device params
 
+	// DOCS vkAllocateDescriptorSets
 	public DescriptorSet[] CreateDescriptorSets(Device device, DescriptorPool descriptorPool)
 	{
 		var descriptorSetHandles = new DescriptorSetHandle[descriptorSetCount];

@@ -28,6 +28,7 @@ public readonly struct ImageViewCreateInfo
 
 	public Image Image => throw new NotImplementedException(); // cannot get allocator and device params
 
+	// DOCS vkCreateImageView
 	public ImageView CreateImageView(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateImageView(device.Handle, in this, allocator?.Handle ?? default, out ImageViewHandle handle);

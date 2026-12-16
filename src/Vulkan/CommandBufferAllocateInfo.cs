@@ -27,6 +27,7 @@ public readonly struct CommandBufferAllocateInfo
 
 	public CommandPool CommandPool => throw new NotImplementedException(); // cannot get allocator and device params
 
+	// DOCS vkAllocateCommandBuffers
 	public CommandBuffer[] CreateCommandBuffers(Device device, CommandPool commandPool)
 	{
 		var commandBuffers = new CommandBufferHandle[this.CommandBufferCount];

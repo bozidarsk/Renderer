@@ -25,6 +25,7 @@ public readonly struct ShaderModuleCreateInfo : IDisposable
 
 	public byte[] Code => code.ToArray((uint)codeSize)!;
 
+	// DOCS vkCreateShaderModule
 	public ShaderModule CreateShaderModule(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateShaderModule(device.Handle, in this, allocator?.Handle ?? default, out ShaderModuleHandle handle);

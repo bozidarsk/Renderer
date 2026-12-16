@@ -24,6 +24,7 @@ public sealed class DebugUtilsMessenger : VulkanObject<DebugUtilsMessenger>
 	internal override DebugUtilsMessengerHandle Handle => debugUtilsMessenger;
 	public override ObjectType Type => ObjectType.DebugUtilsMessengerEXT;
 
+	// DOCS vkDestroyDebugUtilsMessengerEXT
 	public override void Dispose()
 	{
 		if (IsDisposed)

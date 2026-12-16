@@ -34,6 +34,7 @@ public sealed class DescriptorSetLayout : VulkanObject<DescriptorSetLayout>
 		get;
 	}
 
+	// DOCS vkDestroyDescriptorSetLayout
 	public override void Dispose()
 	{
 		if (IsDisposed)

@@ -31,6 +31,7 @@ public readonly struct FramebufferCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public ImageView[]? Attachments => throw new NotImplementedException(); // cannot get allocator and device params
 
+	// DOCS vkCreateFramebuffer
 	public Framebuffer CreateFramebuffer(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateFramebuffer(device.Handle, in this, allocator?.Handle ?? default, out FramebufferHandle handle);

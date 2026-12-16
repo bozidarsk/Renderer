@@ -34,6 +34,7 @@ public sealed class BufferView : VulkanObject<BufferView>
 		get;
 	}
 
+	// DOCS vkDestroyBufferView
 	public override void Dispose()
 	{
 		if (IsDisposed)

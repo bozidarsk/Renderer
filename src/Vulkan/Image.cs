@@ -35,6 +35,7 @@ public sealed class Image : VulkanObject<Image>
 	}
 
 	private MemoryRequirements? memoryRequirements = null;
+	// DOCS vkGetImageMemoryRequirements
 	public MemoryRequirements MemoryRequirements
 	{
 		get
@@ -49,6 +50,7 @@ public sealed class Image : VulkanObject<Image>
 		}
 	}
 
+	// DOCS vkDestroyImage
 	public override void Dispose()
 	{
 		if (IsDisposed)

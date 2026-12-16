@@ -36,6 +36,7 @@ public sealed class CommandPool : VulkanObject<CommandPool>
 		get;
 	}
 
+	// DOCS vkFreeCommandBuffers
 	public void FreeCommandBuffers(params CommandBuffer[] buffers)
 	{
 		if (buffers == null)
@@ -44,6 +45,7 @@ public sealed class CommandPool : VulkanObject<CommandPool>
 		vkFreeCommandBuffers(device.Handle, commandPool, (uint)buffers.Length, ref MemoryMarshal.GetArrayDataReference(buffers.Select(x => x.Handle).ToArray()));
 	}
 
+	// DOCS vkDestroyCommandPool
 	public override void Dispose()
 	{
 		if (IsDisposed)

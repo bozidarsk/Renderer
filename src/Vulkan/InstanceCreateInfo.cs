@@ -34,6 +34,7 @@ public readonly struct InstanceCreateInfo : IDisposable
 	public string?[]? EnabledLayerNames => enabledLayerNames.ToArray(enabledLayerCount)?.Select(x => (string?)x).ToArray();
 	public string?[]? EnabledExtensionNames => enabledExtensionNames.ToArray(enabledExtensionCount)?.Select(x => (string?)x).ToArray();
 
+	// DOCS vkEnumerateInstanceLayerProperties
 	public static unsafe LayerProperties[] GetLayerProperties()
 	{
 		Result result;
@@ -49,6 +50,7 @@ public readonly struct InstanceCreateInfo : IDisposable
 		return properties;
 	}
 
+	// DOCS vkEnumerateInstanceExtensionProperties
 	public static unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
 	{
 		Result result;
@@ -64,6 +66,7 @@ public readonly struct InstanceCreateInfo : IDisposable
 		return extensions;
 	}
 
+	// DOCS vkCreateInstance
 	public Instance CreateInstance(AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateInstance(in this, allocator?.Handle ?? default, out InstanceHandle handle);

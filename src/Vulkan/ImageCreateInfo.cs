@@ -35,6 +35,7 @@ public readonly struct ImageCreateInfo : IDisposable
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
 
+	// DOCS vkCreateImage
 	public Image CreateImage(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateImage(device.Handle, in this, allocator?.Handle ?? default, out ImageHandle handle);

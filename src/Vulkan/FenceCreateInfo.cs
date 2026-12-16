@@ -19,6 +19,7 @@ public readonly struct FenceCreateInfo
 	public readonly nint Next;
 	public readonly FenceCreateFlags Flags;
 
+	// DOCS vkCreateFence
 	public Fence CreateFence(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateFence(device.Handle, in this, allocator?.Handle ?? default, out FenceHandle handle);

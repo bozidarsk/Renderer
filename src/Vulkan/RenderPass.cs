@@ -34,6 +34,7 @@ public sealed class RenderPass : VulkanObject<RenderPass>
 		get;
 	}
 
+	// DOCS vkDestroyRenderPass
 	public override void Dispose()
 	{
 		if (IsDisposed)

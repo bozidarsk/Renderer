@@ -34,6 +34,7 @@ public sealed class Sampler : VulkanObject<Sampler>
 		get;
 	}
 
+	// DOCS vkDestroySampler
 	public override void Dispose()
 	{
 		if (IsDisposed)

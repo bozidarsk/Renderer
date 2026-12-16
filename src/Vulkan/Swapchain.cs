@@ -37,6 +37,7 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 		get;
 	}
 
+	// DOCS vkAcquireNextImageKHR
 	public uint GetNextImage(Semaphore? semaphore, Fence? fence)
 	{
 		Result result = vkAcquireNextImageKHR(device.Handle, swapchain, ulong.MaxValue, semaphore?.Handle ?? default, fence?.Handle ?? default, out uint imageIndex);
@@ -45,6 +46,7 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 		return imageIndex;
 	}
 
+	// DOCS vkGetSwapchainImagesKHR
 	public unsafe Image[] GetImages()
 	{
 		vkGetSwapchainImagesKHR(device.Handle, swapchain, out uint count, ref Unsafe.AsRef<ImageHandle>(default));
@@ -56,6 +58,7 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 		return images.Select(x => new Image(x, device, allocator) { IsDisposed = true }).ToArray();
 	}
 
+	// DOCS vkDestroySwapchainKHR
 	public override void Dispose()
 	{
 		if (IsDisposed)

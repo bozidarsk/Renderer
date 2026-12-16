@@ -37,6 +37,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		get;
 	}
 
+	// DOCS vkCmdPushDescriptorSetKHR
 	public void PushDescriptorSet(PipelineBindPoint bindPoint, PipelineLayout layout, params WriteDescriptorSet[] writes)
 	{
 		if (writes == null)
@@ -45,11 +46,13 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdPushDescriptorSetKHR(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
 	}
 
+	// DOCS vkCmdPushConstants
 	public void PushConstants(PipelineLayout layout, ShaderStage stage, uint offset, uint size, ref byte data)
 	{
 		vkCmdPushConstants(commandBuffer, layout.Handle, stage, offset, size, ref data);
 	}
 
+	// DOCS vkCmdBindDescriptorSets
 	public unsafe void BindDescriptorSets(PipelineBindPoint bindPoint, PipelineLayout layout, DescriptorSet[] sets, uint[]? dynamicOffsets = null)
 	{
 		if (sets == null)
@@ -67,6 +70,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		);
 	}
 
+	// DOCS vkCmdBindVertexBuffers
 	public void BindVertexBuffers(params Buffer[] buffers)
 	{
 		if (buffers == null)
@@ -81,6 +85,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		);
 	}
 
+	// DOCS vkCmdBindIndexBuffer
 	public void BindIndexBuffer(Buffer buffer, IndexType type)
 	{
 		vkCmdBindIndexBuffer(
@@ -91,6 +96,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		);
 	}
 
+	// DOCS vkCmdCopyBuffer
 	public void CopyBuffer(Buffer source, Buffer destination, DeviceSize size)
 	{
 		if (source == null || destination == null)
@@ -101,6 +107,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdCopyBuffer(commandBuffer, source.Handle, destination.Handle, 1, ref region);
 	}
 
+	// DOCS vkCmdCopyBuffer
 	public void CopyBuffer(Buffer source, Buffer destination, params BufferCopy[] regions)
 	{
 		if (source == null || destination == null || regions == null)
@@ -109,50 +116,59 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdCopyBuffer(commandBuffer, source.Handle, destination.Handle, (uint)regions.Length, ref MemoryMarshal.GetArrayDataReference(regions));
 	}
 
+	// DOCS vkResetCommandBuffer
 	public void Reset(CommandBufferResetFlags flags)
 	{
 		Result result = vkResetCommandBuffer(commandBuffer, flags);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkBeginCommandBuffer
 	public void Begin(CommandBufferBeginInfo beginInfo)
 	{
 		Result result = vkBeginCommandBuffer(commandBuffer, in beginInfo);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkEndCommandBuffer
 	public void End()
 	{
 		Result result = vkEndCommandBuffer(commandBuffer);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkCmdBeginRenderPass
 	public void BeginRenderPass(RenderPassBeginInfo renderPassInfo, SubpassContents contents)
 	{
 		Result result = vkCmdBeginRenderPass(commandBuffer, in renderPassInfo, contents);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkCmdEndRenderPass
 	public void EndRenderPass()
 	{
 		vkCmdEndRenderPass(commandBuffer);
 	}
 
+	// DOCS vkCmdBeginRendering
 	public void BeginRendering(RenderingInfo renderingInfo)
 	{
 		vkCmdBeginRendering(commandBuffer, in renderingInfo);
 	}
 
+	// DOCS vkCmdEndRendering
 	public void EndRendering()
 	{
 		vkCmdEndRendering(commandBuffer);
 	}
 
+	// DOCS vkCmdBindPipeline
 	public void BindPipeline(Pipeline pipeline, PipelineBindPoint bindPoint)
 	{
 		vkCmdBindPipeline(commandBuffer, bindPoint, pipeline.Handle);
 	}
 
+	// DOCS vkCmdSetViewport
 	public void SetViewports(params Viewport[] viewports)
 	{
 		if (viewports == null)
@@ -161,6 +177,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdSetViewport(commandBuffer, 0, (uint)viewports.Length, ref MemoryMarshal.GetArrayDataReference(viewports));
 	}
 
+	// DOCS vkCmdSetScissor
 	public void SetScissors(params Rect2D[] scissors)
 	{
 		if (scissors == null)
@@ -169,6 +186,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdSetScissor(commandBuffer, 0, (uint)scissors.Length, ref MemoryMarshal.GetArrayDataReference(scissors));
 	}
 
+	// DOCS vkCmdSetVertexInputEXT
 	public void SetVertexInput(VertexInputBindingDescription2[] bindingDescriptions, VertexInputAttributeDescription2[] attributeDescriptions)
 	{
 		if (bindingDescriptions == null || attributeDescriptions == null)
@@ -183,16 +201,19 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		);
 	}
 
+	// DOCS vkCmdSetCullModeEXT
 	public void SetCullMode(CullMode mode)
 	{
 		vkCmdSetCullModeEXT(commandBuffer, mode);
 	}
 
+	// DOCS vkCmdSetFrontFaceEXT
 	public void SetFrontFace(FrontFace frontFace)
 	{
 		vkCmdSetFrontFaceEXT(commandBuffer, frontFace);
 	}
 
+	// DOCS vkCmdSetColorBlendEnableEXT
 	public void SetBlendEnable(int attachment, bool enable)
 	{
 		bool32[] blendEnables = [enable];
@@ -200,6 +221,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdSetColorBlendEnableEXT(commandBuffer, (uint)attachment, 1, ref MemoryMarshal.GetArrayDataReference(blendEnables));
 	}
 
+	// DOCS vkCmdSetColorBlendEquationEXT
 	public void SetBlendEquation(int attachment, ColorBlendEquation equation)
 	{
 		ColorBlendEquation[] equations = [equation];
@@ -207,16 +229,19 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdSetColorBlendEquationEXT(commandBuffer, (uint)attachment, 1, ref MemoryMarshal.GetArrayDataReference(equations));
 	}
 
+	// DOCS vkCmdDraw
 	public void Draw(int vertextCount, int instanceCount = 1, int firstVertex = 0, int firstInstance = 0)
 	{
 		vkCmdDraw(commandBuffer, (uint)vertextCount, (uint)instanceCount, (uint)firstVertex, (uint)firstInstance);
 	}
 
+	// DOCS vkCmdDrawIndexed
 	public void DrawIndexed(int indexCount, int instanceCount = 1, int firstIndex = 0, int vertexOffset = 0, int firstInstance = 0)
 	{
 		vkCmdDrawIndexed(commandBuffer, (uint)indexCount, (uint)instanceCount, (uint)firstIndex, vertexOffset, (uint)firstInstance);
 	}
 
+	// DOCS vkCmdCopyBufferToImage
 	public void CopyBufferToImage(Buffer buffer, Image image, ImageLayout layout, params BufferImageCopy[] regions)
 	{
 		if (buffer == null || image == null || regions == null)
@@ -225,6 +250,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdCopyBufferToImage(commandBuffer, buffer.Handle, image.Handle, layout, (uint)regions.Length, ref MemoryMarshal.GetArrayDataReference(regions));
 	}
 
+	// DOCS vkCmdCopyImageToBuffer
 	public void CopyImageToBuffer(Image image, Buffer buffer, ImageLayout layout, params BufferImageCopy[] regions)
 	{
 		if (buffer == null || image == null || regions == null)
@@ -233,6 +259,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		vkCmdCopyImageToBuffer(commandBuffer, image.Handle, layout, buffer.Handle, (uint)regions.Length, ref MemoryMarshal.GetArrayDataReference(regions));
 	}
 
+	// DOCS vkCmdPipelineBarrier
 	public unsafe void PipelineBarrier(
 		PipelineStage srcStage,
 		PipelineStage dstStage,
@@ -256,21 +283,25 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		);
 	}
 
+	// DOCS vkCmdPipelineBarrier2
 	public void PipelineBarrier2(DependencyInfo dependencyInfo)
 	{
 		vkCmdPipelineBarrier2(commandBuffer, in dependencyInfo);
 	}
 
+	// DOCS vkCmdWriteTimestamp
 	public void WriteTimestamp(PipelineStage pipelineStage, QueryPool queryPool, uint query)
 	{
 		vkCmdWriteTimestamp(commandBuffer, pipelineStage, queryPool.Handle, query);
 	}
 
+	// DOCS vkCmdBeginDebugUtilsLabelEXT
 	public void BeginDebugUtilsLabel(DebugUtilsLabel label)
 	{
 		vkCmdBeginDebugUtilsLabelEXT(commandBuffer, in label);
 	}
 
+	// DOCS vkCmdEndDebugUtilsLabelEXT
 	public void EndDebugUtilsLabel()
 	{
 		vkCmdEndDebugUtilsLabelEXT(commandBuffer);

@@ -52,6 +52,7 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public Pipeline BasePipeline => throw new NotImplementedException(); // cannot get allocator and device params
 
+	// DOCS vkCreateGraphicsPipelines
 	public Pipeline CreateGraphicsPipeline(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateGraphicsPipelines(device.Handle, default, 1, ref MemoryMarshal.GetArrayDataReference([this]), allocator?.Handle ?? default, out PipelineHandle handle);

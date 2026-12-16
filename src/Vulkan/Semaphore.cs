@@ -34,6 +34,7 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		get;
 	}
 
+	// DOCS vkWaitSemaphores
 	public void Wait(ulong value)
 	{
 		using var waitInfo = new SemaphoreWaitInfo(
@@ -47,6 +48,7 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkGetSemaphoreCounterValue
 	public ulong GetCounterValue()
 	{
 		Result result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out ulong value);
@@ -55,6 +57,7 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		return value;
 	}
 
+	// DOCS vkDestroySemaphore
 	public override void Dispose()
 	{
 		if (IsDisposed)

@@ -26,6 +26,7 @@ public sealed class Surface : VulkanObject<Surface>
 	internal override SurfaceHandle Handle => surface;
 	public override ObjectType Type => ObjectType.SurfaceKHR;
 
+	// DOCS vkDestroySurfaceKHR
 	public override void Dispose()
 	{
 		if (IsDisposed)

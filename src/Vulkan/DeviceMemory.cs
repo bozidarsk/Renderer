@@ -34,18 +34,21 @@ public sealed class DeviceMemory : VulkanObject<DeviceMemory>
 		get;
 	}
 
+	// DOCS vkBindBufferMemory
 	public void Bind(Buffer buffer, DeviceSize offset = default)
 	{
 		Result result = vkBindBufferMemory(device.Handle, buffer.Handle, deviceMemory, offset);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkBindImageMemory
 	public void Bind(Image image, DeviceSize offset = default)
 	{
 		Result result = vkBindImageMemory(device.Handle, image.Handle, deviceMemory, offset);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkMapMemory
 	public nint Map(DeviceSize size, DeviceSize offset, MemoryMapFlags flags)
 	{
 		Result result = vkMapMemory(device.Handle, deviceMemory, offset, size, flags, out nint pointer);
@@ -54,11 +57,13 @@ public sealed class DeviceMemory : VulkanObject<DeviceMemory>
 		return pointer;
 	}
 
+	// DOCS vkUnmapMemory
 	public void Unmap()
 	{
 		vkUnmapMemory(device.Handle, deviceMemory);
 	}
 
+	// DOCS vkFreeMemory
 	public override void Dispose()
 	{
 		if (IsDisposed)

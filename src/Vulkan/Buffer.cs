@@ -24,6 +24,8 @@ public sealed class Buffer : VulkanObject<Buffer>
 	internal override BufferHandle Handle => buffer;
 	public override ObjectType Type => ObjectType.Buffer;
 
+	private MemoryRequirements? memoryRequirements = null;
+
 	public override string? Name
 	{
 		set
@@ -34,7 +36,7 @@ public sealed class Buffer : VulkanObject<Buffer>
 		get;
 	}
 
-	private MemoryRequirements? memoryRequirements = null;
+	// DOCS vkGetBufferMemoryRequirements
 	public MemoryRequirements MemoryRequirements
 	{
 		get
@@ -49,6 +51,7 @@ public sealed class Buffer : VulkanObject<Buffer>
 		}
 	}
 
+	// DOCS vkDestroyBuffer
 	public override void Dispose()
 	{
 		if (IsDisposed)

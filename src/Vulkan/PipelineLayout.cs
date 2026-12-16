@@ -34,6 +34,7 @@ public sealed class PipelineLayout : VulkanObject<PipelineLayout>
 		get;
 	}
 
+	// DOCS vkDestroyPipelineLayout
 	public override void Dispose()
 	{
 		if (IsDisposed)

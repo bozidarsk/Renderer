@@ -28,6 +28,7 @@ public readonly struct BufferCreateInfo : IDisposable
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
 
+	// DOCS vkCreateBuffer
 	public Buffer CreateBuffer(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateBuffer(device.Handle, in this, allocator?.Handle ?? default, out BufferHandle handle);

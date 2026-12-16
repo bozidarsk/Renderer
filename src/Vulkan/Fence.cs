@@ -36,16 +36,19 @@ public sealed class Fence : VulkanObject<Fence>
 		get;
 	}
 
+	// DOCS vkWaitForFences
 	public void Wait()
 	{
 		vkWaitForFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]), true, ulong.MaxValue);
 	}
 
+	// DOCS vkResetFences
 	public void Reset()
 	{
 		vkResetFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]));
 	}
 
+	// DOCS vkDestroyFence
 	public override void Dispose()
 	{
 		if (IsDisposed)
@@ -69,6 +72,7 @@ public sealed class Fence : VulkanObject<Fence>
 
 public static class FenceExtensions
 {
+	// DOCS vkWaitForFences
 	public static void WaitAll(this Fence[] fences, Device device)
 	{
 		if (fences == null)
@@ -77,6 +81,7 @@ public static class FenceExtensions
 		vkWaitForFences(device.Handle, (uint)fences.Length, ref MemoryMarshal.GetArrayDataReference(fences.Select(x => x.Handle).ToArray()), true, ulong.MaxValue);
 	}
 
+	// DOCS vkResetFences
 	public static void ResetAll(this Fence[] fences, Device device)
 	{
 		if (fences == null)

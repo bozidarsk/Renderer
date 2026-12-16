@@ -19,6 +19,7 @@ public readonly struct SemaphoreCreateInfo
 	public readonly nint Next;
 	public readonly SemaphoreCreateFlags Flags;
 
+	// DOCS vkCreateSemaphore
 	public Semaphore CreateSemaphore(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateSemaphore(device.Handle, in this, allocator?.Handle ?? default, out SemaphoreHandle handle);

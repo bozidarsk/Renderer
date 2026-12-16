@@ -20,6 +20,7 @@ public readonly struct MemoryAllocateInfo
 	public readonly DeviceSize AllocationSize;
 	public readonly uint MemoryTypeIndex;
 
+	// DOCS vkAllocateMemory
 	public DeviceMemory CreateDeviceMemory(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkAllocateMemory(device.Handle, in this, allocator?.Handle ?? default, out DeviceMemoryHandle handle);

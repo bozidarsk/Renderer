@@ -20,6 +20,7 @@ public readonly struct CommandPoolCreateInfo
 	public readonly CommandPoolCreateFlags Flags;
 	public readonly uint QueueFamilyIndex;
 
+	// DOCS vkCreateCommandPool
 	public CommandPool CreateCommandPool(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateCommandPool(device.Handle, in this, allocator?.Handle ?? default, out CommandPoolHandle handle);

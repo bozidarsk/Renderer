@@ -34,6 +34,7 @@ public sealed class Framebuffer : VulkanObject<Framebuffer>
 		get;
 	}
 
+	// DOCS vkDestroyFramebuffer
 	public override void Dispose()
 	{
 		if (IsDisposed)

@@ -26,6 +26,7 @@ public readonly struct DescriptorPoolCreateInfo : IDisposable
 
 	public DescriptorPoolSize[]? PoolSizes => poolSizes.ToArray(poolSizeCount);
 
+	// DOCS vkCreateDescriptorPool
 	public DescriptorPool CreateDescriptorPool(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateDescriptorPool(device.Handle, in this, allocator?.Handle ?? default, out DescriptorPoolHandle handle);

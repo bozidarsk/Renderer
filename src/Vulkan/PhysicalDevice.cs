@@ -27,6 +27,11 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	internal uint ApiVersion => instance.ApiVersion;
 
 	private PhysicalDeviceMemoryProperties? memoryProperties = null;
+	private PhysicalDeviceProperties? properties = null;
+	private PhysicalDeviceFeatures? features = null;
+	private QueueFamilyProperties[]? queueFamilyProperties = null;
+
+	// DOCS vkGetPhysicalDeviceMemoryProperties
 	public PhysicalDeviceMemoryProperties MemoryProperties
 	{
 		get
@@ -41,7 +46,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
-	private PhysicalDeviceProperties? properties = null;
+	// DOCS vkGetPhysicalDeviceProperties
 	public PhysicalDeviceProperties Properties
 	{
 		get
@@ -56,7 +61,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
-	private PhysicalDeviceFeatures? features = null;
+	// DOCS vkGetPhysicalDeviceFeatures
 	public PhysicalDeviceFeatures Features
 	{
 		get
@@ -71,7 +76,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
-	private QueueFamilyProperties[]? queueFamilyProperties = null;
+	// DOCS vkGetPhysicalDeviceQueueFamilyProperties
 	public unsafe QueueFamilyProperties[] QueueFamilyProperties
 	{
 		get
@@ -91,6 +96,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
+	// DOCS vkGetPhysicalDeviceSurfaceSupportKHR
 	public bool IsSupported(Surface surface, uint queueFamilyIndex)
 	{
 		Result result = vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice, queueFamilyIndex, surface.Handle, out bool32 x);
@@ -99,6 +105,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return x;
 	}
 
+	// DOCS vkGetPhysicalDeviceSurfacePresentModesKHR
 	public unsafe PresentMode[] GetSurfacePresentModes(Surface surface)
 	{
 		Result result;
@@ -114,6 +121,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return modes;
 	}
 
+	// DOCS vkGetPhysicalDeviceSurfaceFormatsKHR
 	public unsafe SurfaceFormat[] GetSurfaceFormats(Surface surface)
 	{
 		Result result;
@@ -129,6 +137,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return formats;
 	}
 
+	// DOCS vkGetPhysicalDeviceSurfaceCapabilitiesKHR
 	public SurfaceCapabilities GetSurfaceCapabilities(Surface surface)
 	{
 		Result result = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, surface.Handle, out SurfaceCapabilities capabilities);
@@ -137,12 +146,14 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return capabilities;
 	}
 
+	// DOCS vkGetPhysicalDeviceFormatProperties
 	public FormatProperties GetFormatProperties(Format format)
 	{
 		vkGetPhysicalDeviceFormatProperties(physicalDevice, format, out FormatProperties properties);
 		return properties;
 	}
 
+	// DOCS vkEnumerateDeviceExtensionProperties
 	public unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
 	{
 		Result result;

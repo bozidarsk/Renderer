@@ -41,6 +41,7 @@ public readonly struct SwapchainCreateInfo : IDisposable
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
 
+	// DOCS vkCreateSwapchainKHR
 	public Swapchain CreateSwapchain(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateSwapchainKHR(device.Handle, in this, allocator?.Handle ?? default, out SwapchainHandle handle);

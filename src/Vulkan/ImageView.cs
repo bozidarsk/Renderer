@@ -34,6 +34,7 @@ public sealed class ImageView : VulkanObject<ImageView>
 		get;
 	}
 
+	// DOCS vkDestroyImageView
 	public override void Dispose()
 	{
 		if (IsDisposed)

@@ -29,6 +29,7 @@ public readonly struct PipelineLayoutCreateInfo : IDisposable
 	public DescriptorSetLayout[]? SetLayouts => throw new NotImplementedException(); // cannot get allocator and device params
 	public PushConstantRange[]? PushConstantRanges => pushConstantRanges.ToArray(pushConstantRangeCount);
 
+	// DOCS vkCreatePipelineLayout
 	public PipelineLayout CreatePipelineLayout(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreatePipelineLayout(device.Handle, in this, allocator?.Handle ?? default, out PipelineLayoutHandle handle);

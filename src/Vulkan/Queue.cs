@@ -33,24 +33,28 @@ public sealed class Queue : VulkanObject<Queue>
 		get;
 	}
 
+	// DOCS vkQueueSubmit
 	public void Submit(Fence? fence, params SubmitInfo[] infos)
 	{
 		Result result = vkQueueSubmit(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkQueueSubmit2
 	public void Submit2(Fence? fence, params SubmitInfo2[] infos)
 	{
 		Result result = vkQueueSubmit2(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkQueuePresentKHR
 	public void Present(PresentInfo info)
 	{
 		Result result = vkQueuePresentKHR(queue, in info);
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	// DOCS vkQueueWaitIdle
 	public void WaitIdle()
 	{
 		Result result = vkQueueWaitIdle(queue);

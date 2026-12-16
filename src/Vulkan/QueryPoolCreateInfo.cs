@@ -22,6 +22,7 @@ public readonly struct QueryPoolCreateInfo
 	public readonly uint QueryCount;
 	public readonly QueryPipelineStatisticFlags PipelineStatistics;
 
+	// DOCS vkCreateQueryPool
 	public QueryPool CreateQueryPool(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateQueryPool(device.Handle, in this, allocator?.Handle ?? default, out QueryPoolHandle handle);

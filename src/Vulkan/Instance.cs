@@ -30,6 +30,8 @@ public sealed class Instance : VulkanObject<Instance>
 	public required uint ApiVersion { get; init; }
 
 	private PhysicalDevice[]? physicalDevices = null;
+
+	// DOCS vkEnumeratePhysicalDevices
 	public unsafe PhysicalDevice[] PhysicalDevices
 	{
 		get
@@ -63,6 +65,7 @@ public sealed class Instance : VulkanObject<Instance>
 		[DllImport(GLFW_LIB)] static extern Result glfwCreateWindowSurface(InstanceHandle instance, nint window, AllocationCallbacksHandle allocator, out SurfaceHandle surface);
 	}
 
+	// DOCS vkDestroyInstance
 	public override void Dispose()
 	{
 		if (IsDisposed)
