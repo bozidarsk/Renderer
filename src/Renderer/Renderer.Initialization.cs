@@ -224,7 +224,7 @@ internal sealed partial class Renderer : IDisposable
 		}
 
 		{
-			presentationQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => surface.IsSupported(physicalDevice, (uint)i));
+			presentationQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => physicalDevice.IsSupported(surface, (uint)i));
 		}
 
 		{
