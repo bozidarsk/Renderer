@@ -23,41 +23,66 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	internal override PhysicalDeviceHandle Handle => physicalDevice;
 	public override ObjectType Type => ObjectType.PhysicalDevice;
 
+	private PhysicalDeviceMemoryProperties? memoryProperties = null;
 	public PhysicalDeviceMemoryProperties MemoryProperties
 	{
 		get
 		{
-			vkGetPhysicalDeviceMemoryProperties(physicalDevice, out PhysicalDeviceMemoryProperties properties);
-			return properties;
+			if (this.memoryProperties != null)
+				return this.memoryProperties.Value;
+
+			vkGetPhysicalDeviceMemoryProperties(physicalDevice, out PhysicalDeviceMemoryProperties memoryProperties);
+			this.memoryProperties = memoryProperties;
+
+			return memoryProperties;
 		}
 	}
 
+	private PhysicalDeviceProperties? properties = null;
 	public PhysicalDeviceProperties Properties
 	{
 		get
 		{
+			if (this.properties != null)
+				return this.properties.Value;
+
 			vkGetPhysicalDeviceProperties(physicalDevice, out PhysicalDeviceProperties properties);
+			this.properties = properties;
+
 			return properties;
 		}
 	}
 
+	private PhysicalDeviceFeatures? features = null;
 	public PhysicalDeviceFeatures Features
 	{
 		get
 		{
+			if (this.features != null)
+				return this.features.Value;
+
 			vkGetPhysicalDeviceFeatures(physicalDevice, out PhysicalDeviceFeaturesStruct features);
+			this.features = features;
+
 			return features;
 		}
 	}
 
+	private QueueFamilyProperties[]? queueFamilyProperties = null;
 	public unsafe QueueFamilyProperties[] QueueFamilyProperties
 	{
 		get
 		{
+			if (this.queueFamilyProperties != null)
+				return this.queueFamilyProperties;
+
 			vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out uint count, ref Unsafe.AsRef<QueueFamilyProperties>(default));
+
 			var queueFamilyProperties = new QueueFamilyProperties[count];
 
 			vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out count, ref MemoryMarshal.GetArrayDataReference(queueFamilyProperties));
+
+			this.queueFamilyProperties = queueFamilyProperties;
 
 			return queueFamilyProperties;
 		}

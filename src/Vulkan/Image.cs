@@ -34,12 +34,18 @@ public sealed class Image : VulkanObject<Image>
 		get;
 	}
 
+	private MemoryRequirements? memoryRequirements = null;
 	public MemoryRequirements MemoryRequirements
 	{
 		get
 		{
-			vkGetImageMemoryRequirements(device.Handle, image, out MemoryRequirements requirements);
-			return requirements;
+			if (this.memoryRequirements != null)
+				return this.memoryRequirements.Value;
+
+			vkGetImageMemoryRequirements(device.Handle, image, out MemoryRequirements memoryRequirements);
+			this.memoryRequirements = memoryRequirements;
+
+			return memoryRequirements;
 		}
 	}
 

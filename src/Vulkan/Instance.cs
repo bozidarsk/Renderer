@@ -27,21 +27,27 @@ public sealed class Instance : VulkanObject<Instance>
 	internal override InstanceHandle Handle => instance;
 	public override ObjectType Type => ObjectType.Instance;
 
+	private PhysicalDevice[]? physicalDevices = null;
 	public unsafe PhysicalDevice[] PhysicalDevices
 	{
 		get
 		{
+			if (this.physicalDevices != null)
+				return this.physicalDevices;
+
 			Result result;
 
 			result = vkEnumeratePhysicalDevices(instance, out uint count, ref Unsafe.AsRef<PhysicalDeviceHandle>(default));
 			if (result != Result.Success) throw new VulkanException(result);
 
-			PhysicalDeviceHandle[] devices = new PhysicalDeviceHandle[count];
+			var physicalDevices = new PhysicalDeviceHandle[count];
 
-			result = vkEnumeratePhysicalDevices(instance, out count, ref MemoryMarshal.GetArrayDataReference(devices));
+			result = vkEnumeratePhysicalDevices(instance, out count, ref MemoryMarshal.GetArrayDataReference(physicalDevices));
 			if (result != Result.Success) throw new VulkanException(result);
 
-			return devices.Select(x => new PhysicalDevice(x)).ToArray();
+			this.physicalDevices = physicalDevices.Select(x => new PhysicalDevice(x)).ToArray();
+
+			return this.physicalDevices;
 		}
 	}
 
