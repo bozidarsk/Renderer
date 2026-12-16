@@ -26,7 +26,7 @@ public class Texture : Asset
 	{
 		{ ImageLayout.ColorAttachmentOptimal, (Access.ColorAttachmentWrite, PipelineStage.ColorAttachmentOutput) },
 		{ ImageLayout.DepthAttachmentOptimal, (Access.DepthStencilAttachmentRead | Access.DepthStencilAttachmentWrite, PipelineStage.EarlyFragmentTests) },
-		{ ImageLayout.PresentSrc, (Access.None, PipelineStage.BottomOfPipe) },
+		{ ImageLayout.PresentSrcKHR, (Access.None, PipelineStage.BottomOfPipe) },
 		{ ImageLayout.ShaderReadOnlyOptimal, (Access.ShaderRead, PipelineStage.FragmentShader) },
 		{ ImageLayout.TransferDstOptimal, (Access.TransferWrite, PipelineStage.Transfer) },
 		{ ImageLayout.TransferSrcOptimal, (Access.TransferRead, PipelineStage.Transfer) },
@@ -101,12 +101,12 @@ public class Texture : Asset
 		);
 	}
 
-	public static Texture Create(int width, int height, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, 1, format, ImageType.Generic2D, usage, aspect);
-	public static Texture Create(int width, int height, int depth, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, depth, format, ImageType.Generic3D, usage, aspect);
+	public static Texture Create(int width, int height, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, 1, format, ImageType.TwoDimensional, usage, aspect);
+	public static Texture Create(int width, int height, int depth, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, depth, format, ImageType.ThreeDimensional, usage, aspect);
 
 	public static async Task<Texture> CreateAsync(int width, int height, uint[] data)
 	{
-		var texture = new Texture(width, height, 1, Format.B8G8R8A8UNorm, ImageType.Generic2D, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
+		var texture = new Texture(width, height, 1, Format.B8G8R8A8UNorm, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
 		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
@@ -119,7 +119,7 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, int depth, uint[] data)
 	{
-		var texture = new Texture(width, height, depth, Format.B8G8R8A8UNorm, ImageType.Generic3D, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
+		var texture = new Texture(width, height, depth, Format.B8G8R8A8UNorm, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
 		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
@@ -132,7 +132,7 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, Color[] data)
 	{
-		var texture = new Texture(width, height, 1, Format.R32G32B32A32SFloat, ImageType.Generic2D, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
+		var texture = new Texture(width, height, 1, Format.R32G32B32A32SFloat, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
 		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
@@ -145,7 +145,7 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, int depth, Color[] data)
 	{
-		var texture = new Texture(width, height, depth, Format.R32G32B32A32SFloat, ImageType.Generic3D, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
+		var texture = new Texture(width, height, depth, Format.R32G32B32A32SFloat, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
 		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
@@ -194,7 +194,7 @@ public class Texture : Asset
 			extent: new(width: (uint)this.Width, height: (uint)this.Height, depth: (uint)this.Depth),
 			mipLevels: 1,
 			arrayLayers: 1,
-			samples: SampleCount.Bit1,
+			samples: 1,
 			tiling: ImageTiling.Optimal,
 			usage: usage,
 			sharingMode: SharingMode.Concurrent,
@@ -220,9 +220,9 @@ public class Texture : Asset
 			image: this.Image,
 			viewType: this.Type switch
 			{
-				ImageType.Generic1D => ImageViewType.Generic1D,
-				ImageType.Generic2D => ImageViewType.Generic2D,
-				ImageType.Generic3D => ImageViewType.Generic3D,
+				ImageType.OneDimensional => ImageViewType.OneDimensional,
+				ImageType.TwoDimensional => ImageViewType.TwoDimensional,
+				ImageType.ThreeDimensional => ImageViewType.ThreeDimensional,
 				_ => throw new InvalidOperationException($"Cannot map {nameof(Vulkan.ImageType)}.{this.Type} to {nameof(Vulkan.ImageViewType)}.")
 			},
 			format: format,
