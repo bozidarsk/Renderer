@@ -142,6 +142,18 @@ internal static unsafe class Functions
 			(commandBuffer, firstAttachment, attachmentCount, ref colorBlendEquations)
 	;
 
+	public static void vkCmdPushDescriptorSet(
+		CommandBufferHandle commandBuffer,
+		PipelineBindPoint bindPoint,
+		PipelineLayoutHandle layout,
+		uint set,
+		uint descriptorWriteCount,
+		ref WriteDescriptorSet pDescriptorWrites
+	) => (
+		(delegate* unmanaged[Cdecl]<CommandBufferHandle, PipelineBindPoint, PipelineLayoutHandle, uint, uint, ref WriteDescriptorSet, void>)GetFunction(commandBuffer))
+			(commandBuffer, bindPoint, layout, set, descriptorWriteCount, ref pDescriptorWrites)
+	;
+
 	public static void vkCmdPushDescriptorSetKHR(
 		CommandBufferHandle commandBuffer,
 		PipelineBindPoint bindPoint,
@@ -154,12 +166,28 @@ internal static unsafe class Functions
 			(commandBuffer, bindPoint, layout, set, descriptorWriteCount, ref pDescriptorWrites)
 	;
 
+	public static void vkCmdSetCullMode(
+		CommandBufferHandle commandBuffer,
+		CullMode mode
+	) => (
+		(delegate* unmanaged[Cdecl]<CommandBufferHandle, CullMode, void>)GetFunction(commandBuffer))
+			(commandBuffer, mode)
+	;
+
 	public static void vkCmdSetCullModeEXT(
 		CommandBufferHandle commandBuffer,
 		CullMode mode
 	) => (
 		(delegate* unmanaged[Cdecl]<CommandBufferHandle, CullMode, void>)GetFunction(commandBuffer))
 			(commandBuffer, mode)
+	;
+
+	public static void vkCmdSetFrontFace(
+		CommandBufferHandle commandBuffer,
+		FrontFace frontFace
+	) => (
+		(delegate* unmanaged[Cdecl]<CommandBufferHandle, FrontFace, void>)GetFunction(commandBuffer))
+			(commandBuffer, frontFace)
 	;
 
 	public static void vkCmdSetFrontFaceEXT(
@@ -533,6 +561,15 @@ internal static unsafe class Functions
 			(device, semaphore, out value)
 	;
 
+	public static Result vkGetSemaphoreCounterValueKHR(
+		DeviceHandle device,
+		SemaphoreHandle semaphore,
+		out ulong value
+	) => (
+		(delegate* unmanaged[Cdecl]<DeviceHandle, SemaphoreHandle, out ulong, Result>)GetFunction(device))
+			(device, semaphore, out value)
+	;
+
 	public static Result vkGetSwapchainImagesKHR(
 		DeviceHandle device,
 		SwapchainHandle swapchain,
@@ -583,6 +620,16 @@ internal static unsafe class Functions
 			(queue, count, ref pInfos, fence)
 	;
 
+	public static Result vkQueueSubmit2KHR(
+		QueueHandle queue,
+		uint count,
+		ref SubmitInfo2 pInfos,
+		FenceHandle fence
+	) => (
+		(delegate* unmanaged[Cdecl]<QueueHandle, uint, ref SubmitInfo2, FenceHandle, Result>)GetFunction(queue))
+			(queue, count, ref pInfos, fence)
+	;
+
 	public static Result vkQueueWaitIdle(
 		QueueHandle queue
 	) => (
@@ -615,6 +662,15 @@ internal static unsafe class Functions
 			(device, in waitInfo, timeout)
 	;
 
+	public static Result vkWaitSemaphoresKHR(
+		DeviceHandle device,
+		in SemaphoreWaitInfo waitInfo,
+		ulong timeout
+	) => (
+		(delegate* unmanaged[Cdecl]<DeviceHandle, in SemaphoreWaitInfo, ulong, Result>)GetFunction(device))
+			(device, in waitInfo, timeout)
+	;
+
 	public static nint vkGetDeviceProcAddr(
 		DeviceHandle device,
 		string name
@@ -632,6 +688,14 @@ internal static unsafe class Functions
 	;
 
 	public static void vkCmdBeginRendering(
+		CommandBufferHandle commandBuffer,
+		in RenderingInfo renderingInfo
+	) => (
+		(delegate* unmanaged[Cdecl]<CommandBufferHandle, in RenderingInfo, void>)GetFunction(commandBuffer))
+			(commandBuffer, in renderingInfo)
+	;
+
+	public static void vkCmdBeginRenderingKHR(
 		CommandBufferHandle commandBuffer,
 		in RenderingInfo renderingInfo
 	) => (
@@ -755,6 +819,13 @@ internal static unsafe class Functions
 			(commandBuffer)
 	;
 
+	public static void vkCmdEndRenderingKHR(
+		CommandBufferHandle commandBuffer
+	) => (
+		(delegate* unmanaged[Cdecl]<CommandBufferHandle, void>)GetFunction(commandBuffer))
+			(commandBuffer)
+	;
+
 	public static void vkCmdPipelineBarrier(
 		CommandBufferHandle commandBuffer,
 		PipelineStage srcStage,
@@ -772,6 +843,14 @@ internal static unsafe class Functions
 	;
 
 	public static void vkCmdPipelineBarrier2(
+		CommandBufferHandle commandBuffer,
+		in DependencyInfo dependencyInfo
+	) => (
+		(delegate* unmanaged[Cdecl]<CommandBufferHandle, in DependencyInfo, void>)GetFunction(commandBuffer))
+			(commandBuffer, in dependencyInfo)
+	;
+
+	public static void vkCmdPipelineBarrier2KHR(
 		CommandBufferHandle commandBuffer,
 		in DependencyInfo dependencyInfo
 	) => (

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 
+using static Vulkan.Constants;
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -67,7 +68,13 @@ public sealed class Queue : VulkanObject<Queue>
 	/// </remarks>
 	public void Submit2(Fence? fence, params SubmitInfo2[] infos)
 	{
-		Result result = vkQueueSubmit2(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
+		Result result;
+
+		if (device.ApiVersion >= VK_VERSION_1_3)
+			result = vkQueueSubmit2(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
+		else
+			result = vkQueueSubmit2KHR(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
+
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 

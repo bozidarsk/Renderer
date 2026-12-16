@@ -1,5 +1,6 @@
 using System;
 
+using static Vulkan.Constants;
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -58,7 +59,13 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 			values: [value]
 		);
 
-		Result result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
+		Result result;
+
+		if (device.ApiVersion >= VK_VERSION_1_2)
+			result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
+		else
+			result = vkWaitSemaphoresKHR(device.Handle, in waitInfo, ulong.MaxValue);
+
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
@@ -79,7 +86,14 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 	/// </remarks>
 	public ulong GetCounterValue()
 	{
-		Result result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out ulong value);
+		Result result;
+		ulong value;
+
+		if (device.ApiVersion >= VK_VERSION_1_2)
+			result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out value);
+		else
+			result = vkGetSemaphoreCounterValueKHR(device.Handle, semaphore, out value);
+
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return value;

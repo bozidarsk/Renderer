@@ -3,6 +3,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
+using static Vulkan.Constants;
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -57,7 +58,10 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		if (writes == null)
 			throw new ArgumentNullException();
 
-		vkCmdPushDescriptorSetKHR(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
+		if (device.ApiVersion >= VK_VERSION_1_4)
+			vkCmdPushDescriptorSet(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
+		else
+			vkCmdPushDescriptorSetKHR(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
 	}
 
 	/// <summary>
@@ -291,7 +295,10 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void BeginRendering(RenderingInfo renderingInfo)
 	{
-		vkCmdBeginRendering(commandBuffer, in renderingInfo);
+		if (device.ApiVersion >= VK_VERSION_1_3)
+			vkCmdBeginRendering(commandBuffer, in renderingInfo);
+		else
+			vkCmdBeginRenderingKHR(commandBuffer, in renderingInfo);
 	}
 
 	/// <summary>
@@ -311,7 +318,10 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void EndRendering()
 	{
-		vkCmdEndRendering(commandBuffer);
+		if (device.ApiVersion >= VK_VERSION_1_3)
+			vkCmdEndRendering(commandBuffer);
+		else
+			vkCmdEndRenderingKHR(commandBuffer);
 	}
 
 	/// <summary>
@@ -410,7 +420,10 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void SetCullMode(CullMode mode)
 	{
-		vkCmdSetCullModeEXT(commandBuffer, mode);
+		if (device.ApiVersion >= VK_VERSION_1_3)
+			vkCmdSetCullMode(commandBuffer, mode);
+		else
+			vkCmdSetCullModeEXT(commandBuffer, mode);
 	}
 
 	/// <summary>
@@ -430,7 +443,10 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void SetFrontFace(FrontFace frontFace)
 	{
-		vkCmdSetFrontFaceEXT(commandBuffer, frontFace);
+		if (device.ApiVersion >= VK_VERSION_1_3)
+			vkCmdSetFrontFace(commandBuffer, frontFace);
+		else
+			vkCmdSetFrontFaceEXT(commandBuffer, frontFace);
 	}
 
 	/// <summary>
@@ -590,7 +606,10 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void PipelineBarrier2(DependencyInfo dependencyInfo)
 	{
-		vkCmdPipelineBarrier2(commandBuffer, in dependencyInfo);
+		if (device.ApiVersion >= VK_VERSION_1_3)
+			vkCmdPipelineBarrier2(commandBuffer, in dependencyInfo);
+		else
+			vkCmdPipelineBarrier2KHR(commandBuffer, in dependencyInfo);
 	}
 
 	/// <summary>
