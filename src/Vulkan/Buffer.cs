@@ -36,7 +36,17 @@ public sealed class Buffer : VulkanObject<Buffer>
 		get;
 	}
 
-	// DOCS vkGetBufferMemoryRequirements
+	/// <summary>
+	/// Returns the memory requirements for specified Vulkan object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferMemoryRequirements.html">vkGetBufferMemoryRequirements</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public MemoryRequirements MemoryRequirements
 	{
 		get
@@ -51,7 +61,17 @@ public sealed class Buffer : VulkanObject<Buffer>
 		}
 	}
 
-	// DOCS vkDestroyBuffer
+	/// <summary>
+	/// Destroy a buffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyBuffer.html">vkDestroyBuffer</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

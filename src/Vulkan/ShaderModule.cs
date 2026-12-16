@@ -34,7 +34,17 @@ public sealed class ShaderModule : VulkanObject<ShaderModule>
 		get;
 	}
 
-	// DOCS vkDestroyShaderModule
+	/// <summary>
+	/// Destroy a shader module.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyShaderModule.html">vkDestroyShaderModule</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

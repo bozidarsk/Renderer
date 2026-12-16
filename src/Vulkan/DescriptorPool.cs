@@ -34,7 +34,17 @@ public sealed class DescriptorPool : VulkanObject<DescriptorPool>
 		get;
 	}
 
-	// DOCS vkDestroyDescriptorPool
+	/// <summary>
+	/// Destroy a descriptor pool object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorPool.html">vkDestroyDescriptorPool</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

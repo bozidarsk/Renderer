@@ -41,7 +41,17 @@ public readonly struct SwapchainCreateInfo : IDisposable
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
 
-	// DOCS vkCreateSwapchainKHR
+	/// <summary>
+	/// Create a swapchain.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSwapchainKHRKHR.html">vkCreateSwapchainKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_swapchain</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Swapchain CreateSwapchain(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateSwapchainKHR(device.Handle, in this, allocator?.Handle ?? default, out SwapchainHandle handle);

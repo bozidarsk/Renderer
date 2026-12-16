@@ -34,7 +34,17 @@ public sealed class PipelineLayout : VulkanObject<PipelineLayout>
 		get;
 	}
 
-	// DOCS vkDestroyPipelineLayout
+	/// <summary>
+	/// Destroy a pipeline layout object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipelineLayout.html">vkDestroyPipelineLayout</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

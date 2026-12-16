@@ -52,7 +52,17 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public Pipeline BasePipeline => throw new NotImplementedException(); // cannot get allocator and device params
 
-	// DOCS vkCreateGraphicsPipelines
+	/// <summary>
+	/// Create graphics pipelines.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateGraphicsPipelines.html">vkCreateGraphicsPipelines</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Pipeline CreateGraphicsPipeline(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateGraphicsPipelines(device.Handle, default, 1, ref MemoryMarshal.GetArrayDataReference([this]), allocator?.Handle ?? default, out PipelineHandle handle);

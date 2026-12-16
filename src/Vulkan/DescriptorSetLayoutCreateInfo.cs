@@ -25,7 +25,17 @@ public readonly struct DescriptorSetLayoutCreateInfo : IDisposable
 
 	public DescriptorSetLayoutBinding[]? Bindings => bindings.ToArray(bindingCount);
 
-	// DOCS vkCreateDescriptorSetLayout
+	/// <summary>
+	/// Create a new descriptor set layout.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorSetLayout.html">vkCreateDescriptorSetLayout</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public DescriptorSetLayout CreateDescriptorSetLayout(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateDescriptorSetLayout(device.Handle, in this, allocator?.Handle ?? default, out DescriptorSetLayoutHandle handle);

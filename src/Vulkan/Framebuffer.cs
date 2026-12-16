@@ -34,7 +34,17 @@ public sealed class Framebuffer : VulkanObject<Framebuffer>
 		get;
 	}
 
-	// DOCS vkDestroyFramebuffer
+	/// <summary>
+	/// Destroy a framebuffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyFramebuffer.html">vkDestroyFramebuffer</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

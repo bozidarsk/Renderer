@@ -34,7 +34,21 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		get;
 	}
 
-	// DOCS vkWaitSemaphores
+	/// <summary>
+	/// Wait for timeline semaphores on the host.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitSemaphores.html">vkWaitSemaphores</see></term>
+	/// <description>Provided by: VK_VERSION_1_2</description>
+	/// </item>
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitSemaphoresKHR.html">vkWaitSemaphoresKHR</see></term>
+	/// <description>Provided by: VK_KHR_timeline_semaphore</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Wait(ulong value)
 	{
 		using var waitInfo = new SemaphoreWaitInfo(
@@ -48,7 +62,21 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
-	// DOCS vkGetSemaphoreCounterValue
+	/// <summary>
+	/// Query the current state of a timeline semaphore.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreCounterValue.html">vkGetSemaphoreCounterValue</see></term>
+	/// <description>Provided by: VK_VERSION_1_2</description>
+	/// </item>
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreCounterValueKHR.html">vkGetSemaphoreCounterValueKHR</see></term>
+	/// <description>Provided by: VK_KHR_timeline_semaphore</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public ulong GetCounterValue()
 	{
 		Result result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out ulong value);
@@ -57,7 +85,17 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		return value;
 	}
 
-	// DOCS vkDestroySemaphore
+	/// <summary>
+	/// Destroy a semaphore object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySemaphore.html">vkDestroySemaphore</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

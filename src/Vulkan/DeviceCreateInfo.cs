@@ -35,7 +35,17 @@ public readonly struct DeviceCreateInfo : IDisposable
 	public DeviceQueueCreateInfo[]? QueueCreateInfos => queueCreateInfos.ToArray(queueCreateInfoCount);
 	public PhysicalDeviceFeatures EnabledFeatures => (PhysicalDeviceFeaturesStruct)enabledFeatures;
 
-	// DOCS vkCreateDevice
+	/// <summary>
+	/// Create a new device instance.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDevice.html">vkCreateDevice</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Device CreateDevice(PhysicalDevice physicalDevice, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateDevice(physicalDevice.Handle, in this, allocator?.Handle ?? default, out DeviceHandle handle);

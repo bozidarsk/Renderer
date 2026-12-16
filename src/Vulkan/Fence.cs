@@ -36,19 +36,49 @@ public sealed class Fence : VulkanObject<Fence>
 		get;
 	}
 
-	// DOCS vkWaitForFences
+	/// <summary>
+	/// Wait for one or more fences to become signaled.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitForFences.html">vkWaitForFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Wait()
 	{
 		vkWaitForFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]), true, ulong.MaxValue);
 	}
 
-	// DOCS vkResetFences
+	/// <summary>
+	/// Resets one or more fence objects.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkResetFences.html">vkResetFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Reset()
 	{
 		vkResetFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]));
 	}
 
-	// DOCS vkDestroyFence
+	/// <summary>
+	/// Destroy a fence object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyFence.html">vkDestroyFence</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)
@@ -72,7 +102,17 @@ public sealed class Fence : VulkanObject<Fence>
 
 public static class FenceExtensions
 {
-	// DOCS vkWaitForFences
+	/// <summary>
+	/// Wait for one or more fences to become signaled.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitForFences.html">vkWaitForFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public static void WaitAll(this Fence[] fences, Device device)
 	{
 		if (fences == null)
@@ -81,7 +121,17 @@ public static class FenceExtensions
 		vkWaitForFences(device.Handle, (uint)fences.Length, ref MemoryMarshal.GetArrayDataReference(fences.Select(x => x.Handle).ToArray()), true, ulong.MaxValue);
 	}
 
-	// DOCS vkResetFences
+	/// <summary>
+	/// Resets one or more fence objects.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkResetFences.html">vkResetFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public static void ResetAll(this Fence[] fences, Device device)
 	{
 		if (fences == null)

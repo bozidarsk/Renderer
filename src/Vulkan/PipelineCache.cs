@@ -32,7 +32,17 @@ public sealed class PipelineCache : VulkanObject<PipelineCache>
 		get;
 	}
 
-	// DOCS vkDestroyPipelineCache
+	/// <summary>
+	/// Destroy a pipeline cache object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipelineCache.html">vkDestroyPipelineCache</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

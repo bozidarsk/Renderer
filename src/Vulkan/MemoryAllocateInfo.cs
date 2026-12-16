@@ -20,7 +20,17 @@ public readonly struct MemoryAllocateInfo
 	public readonly DeviceSize AllocationSize;
 	public readonly uint MemoryTypeIndex;
 
-	// DOCS vkAllocateMemory
+	/// <summary>
+	/// Allocate device memory.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkAllocateMemory.html">vkAllocateMemory</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public DeviceMemory CreateDeviceMemory(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkAllocateMemory(device.Handle, in this, allocator?.Handle ?? default, out DeviceMemoryHandle handle);

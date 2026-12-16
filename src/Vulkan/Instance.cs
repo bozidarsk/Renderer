@@ -31,7 +31,17 @@ public sealed class Instance : VulkanObject<Instance>
 
 	private PhysicalDevice[]? physicalDevices = null;
 
-	// DOCS vkEnumeratePhysicalDevices
+	/// <summary>
+	/// Enumerates the physical devices accessible to a Vulkan instance.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDevices.html">vkEnumeratePhysicalDevices</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe PhysicalDevice[] PhysicalDevices
 	{
 		get
@@ -65,7 +75,17 @@ public sealed class Instance : VulkanObject<Instance>
 		[DllImport(GLFW_LIB)] static extern Result glfwCreateWindowSurface(InstanceHandle instance, nint window, AllocationCallbacksHandle allocator, out SurfaceHandle surface);
 	}
 
-	// DOCS vkDestroyInstance
+	/// <summary>
+	/// Destroy an instance of Vulkan.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyInstance.html">vkDestroyInstance</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

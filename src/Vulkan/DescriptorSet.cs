@@ -35,7 +35,17 @@ public sealed class DescriptorSet : VulkanObject<DescriptorSet>
 		get;
 	}
 
-	// DOCS vkFreeDescriptorSets
+	/// <summary>
+	/// Free one or more descriptor sets.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeDescriptorSets.html">vkFreeDescriptorSets</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

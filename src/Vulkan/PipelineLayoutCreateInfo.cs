@@ -29,7 +29,17 @@ public readonly struct PipelineLayoutCreateInfo : IDisposable
 	public DescriptorSetLayout[]? SetLayouts => throw new NotImplementedException(); // cannot get allocator and device params
 	public PushConstantRange[]? PushConstantRanges => pushConstantRanges.ToArray(pushConstantRangeCount);
 
-	// DOCS vkCreatePipelineLayout
+	/// <summary>
+	/// Creates a new pipeline layout object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreatePipelineLayout.html">vkCreatePipelineLayout</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public PipelineLayout CreatePipelineLayout(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreatePipelineLayout(device.Handle, in this, allocator?.Handle ?? default, out PipelineLayoutHandle handle);

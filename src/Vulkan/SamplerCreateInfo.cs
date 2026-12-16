@@ -34,7 +34,17 @@ public readonly struct SamplerCreateInfo
 	public readonly BorderColor BorderColor;
 	public readonly bool32 UnnormalizedCoordinates;
 
-	// DOCS vkCreateSampler
+	/// <summary>
+	/// Create a new sampler object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSampler.html">vkCreateSampler</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Sampler CreateSampler(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateSampler(device.Handle, in this, allocator?.Handle ?? default, out SamplerHandle handle);
