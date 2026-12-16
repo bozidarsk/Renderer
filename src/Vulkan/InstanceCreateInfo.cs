@@ -80,7 +80,7 @@ public readonly struct InstanceCreateInfo : IDisposable
 
 		var extensions = new ExtensionProperties[count];
 
-		result = result = vkEnumerateInstanceExtensionProperties(layerName, out count, ref MemoryMarshal.GetArrayDataReference(extensions));
+		result = vkEnumerateInstanceExtensionProperties(layerName, out count, ref MemoryMarshal.GetArrayDataReference(extensions));
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return extensions;
