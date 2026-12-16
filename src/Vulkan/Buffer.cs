@@ -34,12 +34,18 @@ public sealed class Buffer : VulkanObject<Buffer>
 		get;
 	}
 
+	private MemoryRequirements? memoryRequirements = null;
 	public MemoryRequirements MemoryRequirements
 	{
 		get
 		{
-			vkGetBufferMemoryRequirements(device.Handle, buffer, out MemoryRequirements requirements);
-			return requirements;
+			if (this.memoryRequirements != null)
+				return this.memoryRequirements.Value;
+
+			vkGetBufferMemoryRequirements(device.Handle, buffer, out MemoryRequirements memoryRequirements);
+			this.memoryRequirements = memoryRequirements;
+
+			return memoryRequirements;
 		}
 	}
 
