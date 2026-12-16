@@ -25,6 +25,8 @@ public sealed class Device : VulkanObject<Device>
 	internal override DeviceHandle Handle => device;
 	public override ObjectType Type => ObjectType.Device;
 
+	public required uint ApiVersion { get; init; }
+
 	public override string? Name
 	{
 		set

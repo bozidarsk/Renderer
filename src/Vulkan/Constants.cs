@@ -38,6 +38,12 @@ internal static class Constants
 #endif
 	;
 
+	public const uint VK_VERSION_1_0 = 0x400000;
+	public const uint VK_VERSION_1_1 = 0x401000;
+	public const uint VK_VERSION_1_2 = 0x402000;
+	public const uint VK_VERSION_1_3 = 0x403000;
+	public const uint VK_VERSION_1_4 = 0x404000;
+
 	public const int VK_MAX_EXTENSION_NAME_SIZE = 256;
 	public const int VK_MAX_DESCRIPTION_SIZE = 256;
 	public const int VK_MAX_PHYSICAL_DEVICE_NAME_SIZE = 256;

@@ -40,7 +40,7 @@ public readonly struct DeviceCreateInfo : IDisposable
 		Result result = vkCreateDevice(physicalDevice.Handle, in this, allocator?.Handle ?? default, out DeviceHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
-		return new(handle, allocator);
+		return new(handle, allocator) { ApiVersion = physicalDevice.ApiVersion };
 	}
 
 	public void Dispose()

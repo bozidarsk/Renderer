@@ -19,9 +19,12 @@ namespace Vulkan;
 public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 {
 	private readonly PhysicalDeviceHandle physicalDevice;
+	private readonly Instance instance;
 
 	internal override PhysicalDeviceHandle Handle => physicalDevice;
 	public override ObjectType Type => ObjectType.PhysicalDevice;
+
+	internal uint ApiVersion => instance.ApiVersion;
 
 	private PhysicalDeviceMemoryProperties? memoryProperties = null;
 	public PhysicalDeviceMemoryProperties MemoryProperties
@@ -155,8 +158,9 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return properties;
 	}
 
-	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice)
+	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice, Instance instance)
 	{
 		this.physicalDevice = physicalDevice;
+		this.instance = instance;
 	}
 }

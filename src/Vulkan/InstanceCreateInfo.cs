@@ -69,7 +69,7 @@ public readonly struct InstanceCreateInfo : IDisposable
 		Result result = vkCreateInstance(in this, allocator?.Handle ?? default, out InstanceHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
-		return new(handle, allocator);
+		return new(handle, allocator) { ApiVersion = ApplicationInfo.ApiVersion };
 	}
 
 	public void Dispose()
