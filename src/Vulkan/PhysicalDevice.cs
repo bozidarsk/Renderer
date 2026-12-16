@@ -88,6 +88,52 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
+	public bool IsSupported(Surface surface, uint queueFamilyIndex)
+	{
+		Result result = vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice, queueFamilyIndex, surface.Handle, out bool32 x);
+		if (result != Result.Success) throw new VulkanException(result);
+
+		return x;
+	}
+
+	public unsafe PresentMode[] GetSurfacePresentModes(Surface surface)
+	{
+		Result result;
+
+		result = vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface.Handle, out uint count, ref Unsafe.AsRef<PresentMode>(default));
+		if (result != Result.Success) throw new VulkanException(result);
+
+		var modes = new PresentMode[count];
+
+		result = vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface.Handle, out count, ref MemoryMarshal.GetArrayDataReference(modes));
+		if (result != Result.Success) throw new VulkanException(result);
+
+		return modes;
+	}
+
+	public unsafe SurfaceFormat[] GetSurfaceFormats(Surface surface)
+	{
+		Result result;
+
+		result = vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, surface.Handle, out uint count, ref Unsafe.AsRef<SurfaceFormat>(default));
+		if (result != Result.Success) throw new VulkanException(result);
+
+		var formats = new SurfaceFormat[count];
+
+		result = vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, surface.Handle, out count, ref MemoryMarshal.GetArrayDataReference(formats));
+		if (result != Result.Success) throw new VulkanException(result);
+
+		return formats;
+	}
+
+	public SurfaceCapabilities GetSurfaceCapabilities(Surface surface)
+	{
+		Result result = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, surface.Handle, out SurfaceCapabilities capabilities);
+		if (result != Result.Success) throw new VulkanException(result);
+
+		return capabilities;
+	}
+
 	public FormatProperties GetFormatProperties(Format format)
 	{
 		vkGetPhysicalDeviceFormatProperties(physicalDevice, format, out FormatProperties properties);
