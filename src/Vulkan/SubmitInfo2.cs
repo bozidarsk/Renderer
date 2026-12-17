@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SubmitInfo2 : IDisposable
+public readonly struct SubmitInfo2 : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.SubmitInfo2;
 	public readonly nint Next;
@@ -33,6 +34,13 @@ public readonly struct SubmitInfo2 : IDisposable
 	public CommandBufferSubmitInfo[]? CommandBufferInfos => commandBufferInfos.ToArray(commandBufferInfoCount);
 	public SemaphoreSubmitInfo[]? SignalSemaphoreInfos => signalSemaphoreInfos.ToArray(signalSemaphoreInfoCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		waitSemaphoreInfos.Dispose();
@@ -40,9 +48,8 @@ public readonly struct SubmitInfo2 : IDisposable
 		signalSemaphoreInfos.Dispose();
 	}
 
-	public SubmitInfo2(nint next, SubmitFlags flags, SemaphoreSubmitInfo[]? waitSemaphoreInfos, CommandBufferSubmitInfo[]? commandBufferInfos, SemaphoreSubmitInfo[]? signalSemaphoreInfos)
+	public SubmitInfo2(SubmitFlags flags, SemaphoreSubmitInfo[]? waitSemaphoreInfos, CommandBufferSubmitInfo[]? commandBufferInfos, SemaphoreSubmitInfo[]? signalSemaphoreInfos)
 	{
-		this.Next = next;
 		this.flags = flags;
 
 		this.waitSemaphoreInfoCount = (uint)(waitSemaphoreInfos?.Length ?? 0);

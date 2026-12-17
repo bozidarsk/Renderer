@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct ImageCreateInfo : IDisposable
+public readonly struct ImageCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.ImageCreateInfo;
 	public readonly nint Next;
@@ -34,6 +35,13 @@ public readonly struct ImageCreateInfo : IDisposable
 	public readonly ImageLayout InitialLayout;
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new image object.
@@ -60,7 +68,6 @@ public readonly struct ImageCreateInfo : IDisposable
 	}
 
 	public ImageCreateInfo(
-		nint next,
 		ImageCreateFlags flags,
 		ImageType imageType,
 		Format format,
@@ -75,7 +82,6 @@ public readonly struct ImageCreateInfo : IDisposable
 		ImageLayout initialLayout
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.ImageType = imageType;
 		this.Format = format;

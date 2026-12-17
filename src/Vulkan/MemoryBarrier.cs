@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,20 +13,25 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct MemoryBarrier
+public readonly struct MemoryBarrier : IChainable
 {
 	public readonly StructureType Type = StructureType.MemoryBarrier;
 	public readonly nint Next;
 	public readonly Access SrcAccess;
 	public readonly Access DstAccess;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public MemoryBarrier(
-		nint next,
 		Access srcAccess,
 		Access dstAccess
 	)
 	{
-		this.Next = next;
 		this.SrcAccess = srcAccess;
 		this.DstAccess = dstAccess;
 	}

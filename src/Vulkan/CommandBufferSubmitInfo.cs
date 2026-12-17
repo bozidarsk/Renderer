@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct CommandBufferSubmitInfo
+public readonly struct CommandBufferSubmitInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.CommandBufferSubmitInfo;
 	public readonly nint Next;
@@ -26,9 +27,15 @@ public readonly struct CommandBufferSubmitInfo
 
 	public CommandBuffer CommandBuffer => throw new NotImplementedException(); // cannot get device and commandPool params
 
-	public CommandBufferSubmitInfo(nint next, CommandBuffer commandBuffer, uint deviceMask)
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
 	{
-		this.Next = next;
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public CommandBufferSubmitInfo(CommandBuffer commandBuffer, uint deviceMask)
+	{
 		this.commandBuffer = commandBuffer.Handle;
 		this.DeviceMask = deviceMask;
 	}

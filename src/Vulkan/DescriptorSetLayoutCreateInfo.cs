@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DescriptorSetLayoutCreateInfo : IDisposable
+public readonly struct DescriptorSetLayoutCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetLayoutCreateInfo;
 	public readonly nint Next;
@@ -24,6 +25,13 @@ public readonly struct DescriptorSetLayoutCreateInfo : IDisposable
 	private readonly Box<DescriptorSetLayoutBinding> bindings;
 
 	public DescriptorSetLayoutBinding[]? Bindings => bindings.ToArray(bindingCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new descriptor set layout.
@@ -50,12 +58,10 @@ public readonly struct DescriptorSetLayoutCreateInfo : IDisposable
 	}
 
 	public DescriptorSetLayoutCreateInfo(
-		nint next,
 		DescriptorSetLayoutCreateFlags flags,
 		DescriptorSetLayoutBinding[]? bindings
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.bindingCount = (uint)(bindings?.Length ?? 0);

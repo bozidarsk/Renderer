@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,7 +13,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineRasterizationStateCreateInfo
+public readonly struct PipelineRasterizationStateCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineRasterizationStateCreateInfo;
 	public readonly nint Next;
@@ -27,8 +29,14 @@ public readonly struct PipelineRasterizationStateCreateInfo
 	public readonly float DepthBiasSlopeFactor;
 	public readonly float LineWidth;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PipelineRasterizationStateCreateInfo(
-		nint next,
 		PipelineRasterizationStateCreateFlags flags,
 		bool depthClampEnable,
 		bool rasterizerDiscardEnable,
@@ -42,7 +50,6 @@ public readonly struct PipelineRasterizationStateCreateInfo
 		float lineWidth
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.DepthClampEnable = depthClampEnable;
 		this.RasterizerDiscardEnable = rasterizerDiscardEnable;

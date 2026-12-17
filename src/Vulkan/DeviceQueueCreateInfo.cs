@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DeviceQueueCreateInfo : IDisposable
+public readonly struct DeviceQueueCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DeviceQueueCreateInfo;
 	public readonly nint Next;
@@ -24,14 +25,20 @@ public readonly struct DeviceQueueCreateInfo : IDisposable
 
 	public float[]? QueuePriorities => queuePriorities.ToArray(queueCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		queuePriorities.Dispose();
 	}
 
-	public DeviceQueueCreateInfo(nint next, DeviceQueueCreateFlags flags, uint queueFamilyIndex, float[]? queuePriorities)
+	public DeviceQueueCreateInfo(DeviceQueueCreateFlags flags, uint queueFamilyIndex, float[]? queuePriorities)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.QueueFamilyIndex = queueFamilyIndex;
 

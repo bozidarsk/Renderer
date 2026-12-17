@@ -18,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct InstanceCreateInfo : IDisposable
+public readonly struct InstanceCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.InstanceCreateInfo;
 	public readonly nint Next;
@@ -33,6 +33,13 @@ public readonly struct InstanceCreateInfo : IDisposable
 
 	public string?[]? EnabledLayerNames => enabledLayerNames.ToArray(enabledLayerCount)?.Select(x => (string?)x).ToArray();
 	public string?[]? EnabledExtensionNames => enabledExtensionNames.ToArray(enabledExtensionCount)?.Select(x => (string?)x).ToArray();
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Returns up to requested number of global layer properties.
@@ -118,9 +125,8 @@ public readonly struct InstanceCreateInfo : IDisposable
 		enabledExtensionNames.Dispose();
 	}
 
-	public InstanceCreateInfo(nint next, InstanceCreateFlags flags, ApplicationInfo applicationInfo, string?[]? enabledLayerNames, string?[]? enabledExtensionNames)
+	public InstanceCreateInfo(InstanceCreateFlags flags, ApplicationInfo applicationInfo, string?[]? enabledLayerNames, string?[]? enabledExtensionNames)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.applicationInfo = new(applicationInfo);

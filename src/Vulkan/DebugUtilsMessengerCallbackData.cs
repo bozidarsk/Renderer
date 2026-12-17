@@ -1,5 +1,5 @@
 using System;
-using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -14,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DebugUtilsMessengerCallbackData : IDisposable
+public readonly struct DebugUtilsMessengerCallbackData : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsMessengerCallbackDataEXT;
 	public readonly nint Next;
@@ -35,6 +35,13 @@ public readonly struct DebugUtilsMessengerCallbackData : IDisposable
 	public DebugUtilsLabel[]? CommandBufferLabels => cmdBufLabels.ToArray(cmdBufLabelCount);
 	public DebugUtilsObjectNameInfo[]? Objects => objects.ToArray(objectCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		foreach (var x in queueLabels.ToArray(queueLabelCount) ?? [])
@@ -54,7 +61,6 @@ public readonly struct DebugUtilsMessengerCallbackData : IDisposable
 	}
 
 	public DebugUtilsMessengerCallbackData(
-		nint next,
 		DebugUtilsMessengerCallbackDataFlags flags,
 		string? messageIdName,
 		int messageIdNumber,
@@ -64,7 +70,6 @@ public readonly struct DebugUtilsMessengerCallbackData : IDisposable
 		DebugUtilsObjectNameInfo[]? objects
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.messageIdName = messageIdName;
 		this.MessageIdNumber = messageIdNumber;

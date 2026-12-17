@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct RenderPassCreateInfo : IDisposable
+public readonly struct RenderPassCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.RenderPassCreateInfo;
 	public readonly nint Next;
@@ -30,6 +31,13 @@ public readonly struct RenderPassCreateInfo : IDisposable
 	public AttachmentDescription[]? Attachments => attachments.ToArray(attachmentCount);
 	public SubpassDescription[]? Subpasses => subpasses.ToArray(subpassCount);
 	public SubpassDependency[]? Dependencies => dependencies.ToArray(dependencyCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new render pass object.
@@ -58,14 +66,12 @@ public readonly struct RenderPassCreateInfo : IDisposable
 	}
 
 	public RenderPassCreateInfo(
-		nint next,
 		RenderPassCreateFlags flags,
 		AttachmentDescription[]? attachments,
 		SubpassDescription[]? subpasses,
 		SubpassDependency[]? dependencies
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.attachmentCount = (uint)(attachments?.Length ?? 0);

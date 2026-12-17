@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DescriptorPoolCreateInfo : IDisposable
+public readonly struct DescriptorPoolCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DescriptorPoolCreateInfo;
 	public readonly nint Next;
@@ -25,6 +26,13 @@ public readonly struct DescriptorPoolCreateInfo : IDisposable
 	private readonly Box<DescriptorPoolSize> poolSizes;
 
 	public DescriptorPoolSize[]? PoolSizes => poolSizes.ToArray(poolSizeCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Creates a descriptor pool object.
@@ -51,13 +59,11 @@ public readonly struct DescriptorPoolCreateInfo : IDisposable
 	}
 
 	public DescriptorPoolCreateInfo(
-		nint next,
 		DescriptorPoolCreateFlags flags,
 		uint maxSets,
 		DescriptorPoolSize[]? poolSizes
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.MaxSets = maxSets;
 

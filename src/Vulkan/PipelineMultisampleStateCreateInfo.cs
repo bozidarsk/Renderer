@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineMultisampleStateCreateInfo : IDisposable
+public readonly struct PipelineMultisampleStateCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineMultisampleStateCreateInfo;
 	public readonly nint Next;
@@ -27,13 +28,19 @@ public readonly struct PipelineMultisampleStateCreateInfo : IDisposable
 
 	public SampleMask SampleMask => sampleMask;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		sampleMask.Dispose();
 	}
 
 	public PipelineMultisampleStateCreateInfo(
-		nint next,
 		PipelineMultisampleStateCreateFlags flags,
 		SampleCount rasterizationSamples,
 		bool sampleShadingEnable,
@@ -43,7 +50,6 @@ public readonly struct PipelineMultisampleStateCreateInfo : IDisposable
 		bool alphaToOneEnable
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.RasterizationSamples = rasterizationSamples;
 		this.SampleShadingEnable = sampleShadingEnable;

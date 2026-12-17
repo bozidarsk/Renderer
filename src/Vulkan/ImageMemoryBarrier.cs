@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct ImageMemoryBarrier
+public readonly struct ImageMemoryBarrier : IChainable
 {
 	public readonly StructureType Type = StructureType.ImageMemoryBarrier;
 	public readonly nint Next;
@@ -28,8 +29,14 @@ public readonly struct ImageMemoryBarrier
 
 	public Image Image => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public ImageMemoryBarrier(
-		nint next,
 		Access srcAccess,
 		Access dstAccess,
 		ImageLayout oldLayout,
@@ -40,7 +47,6 @@ public readonly struct ImageMemoryBarrier
 		ImageSubresourceRange subresourceRange
 	)
 	{
-		this.Next = next;
 		this.SrcAccess = srcAccess;
 		this.DstAccess = dstAccess;
 		this.OldLayout = oldLayout;
