@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -14,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct WriteDescriptorSet : IDisposable
+public readonly struct WriteDescriptorSet : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.WriteDescriptorSet;
 	public readonly nint Next;
@@ -32,6 +33,13 @@ public readonly struct WriteDescriptorSet : IDisposable
 	public DescriptorBufferInfo[]? BufferInfo => bufferInfos.ToArray(descriptorCount);
 	public BufferView[]? TexelBufferView => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		imageInfos.Dispose();
@@ -40,7 +48,6 @@ public readonly struct WriteDescriptorSet : IDisposable
 	}
 
 	public WriteDescriptorSet(
-		nint next,
 		DescriptorSet? destinationSet,
 		uint destinationBinding,
 		uint destinationArrayElement,
@@ -51,7 +58,6 @@ public readonly struct WriteDescriptorSet : IDisposable
 	)
 
 	{
-		this.Next = next;
 		this.destinationSet = (destinationSet != null) ? destinationSet.Handle : default;
 		this.DestinationBinding = destinationBinding;
 		this.DestinationArrayElement = destinationArrayElement;

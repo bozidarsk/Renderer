@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct BufferMemoryBarrier2
+public readonly struct BufferMemoryBarrier2 : IChainable
 {
 	public readonly StructureType Type = StructureType.BufferMemoryBarrier2;
 	public readonly nint Next;
@@ -33,8 +34,14 @@ public readonly struct BufferMemoryBarrier2
 
 	public Buffer Buffer => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public BufferMemoryBarrier2(
-		nint next,
 		PipelineStage2 srcStage,
 		Access2 srcAccess,
 		PipelineStage2 dstStage,
@@ -46,7 +53,6 @@ public readonly struct BufferMemoryBarrier2
 		DeviceSize size
 	)
 	{
-		this.Next = next;
 		this.SrcStage = srcStage;
 		this.SrcAccess = srcAccess;
 		this.DstStage = dstStage;

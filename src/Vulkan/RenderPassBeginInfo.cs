@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct RenderPassBeginInfo : IDisposable
+public readonly struct RenderPassBeginInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.RenderPassBeginInfo;
 	public readonly nint Next;
@@ -26,20 +27,25 @@ public readonly struct RenderPassBeginInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public Framebuffer Framebuffer => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		clearValues.Dispose();
 	}
 
 	public RenderPassBeginInfo(
-		nint next,
 		RenderPass renderPass,
 		Framebuffer framebuffer,
 		Rect2D renderArea,
 		ClearValue[]? clearValues
 	)
 	{
-		this.Next = next;
 		this.renderPass = renderPass.Handle;
 		this.framebuffer = framebuffer.Handle;
 		this.RenderArea = renderArea;

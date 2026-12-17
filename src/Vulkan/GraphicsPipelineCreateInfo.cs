@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -16,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct GraphicsPipelineCreateInfo : IDisposable
+public readonly struct GraphicsPipelineCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.GraphicsPipelineCreateInfo;
 	public readonly nint Next;
@@ -52,6 +53,13 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public Pipeline BasePipeline => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	/// <summary>
 	/// Create graphics pipelines.
 	/// </summary>
@@ -86,7 +94,6 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 	}
 
 	public GraphicsPipelineCreateInfo(
-		nint next,
 		PipelineCreateFlags flags,
 		PipelineShaderStageCreateInfo[]? stages,
 		PipelineVertexInputStateCreateInfo? vertexInputState,
@@ -105,7 +112,6 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 		int basePipelineIndex
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.stageCount = (uint)(stages?.Length ?? 0);

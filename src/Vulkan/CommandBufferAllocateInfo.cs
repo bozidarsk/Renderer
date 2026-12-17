@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct CommandBufferAllocateInfo
+public readonly struct CommandBufferAllocateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.CommandBufferAllocateInfo;
 	public readonly nint Next;
@@ -26,6 +27,13 @@ public readonly struct CommandBufferAllocateInfo
 	public readonly uint CommandBufferCount;
 
 	public CommandPool CommandPool => throw new NotImplementedException(); // cannot get allocator and device params
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Allocate command buffers from an existing command pool.
@@ -49,13 +57,11 @@ public readonly struct CommandBufferAllocateInfo
 	}
 
 	public CommandBufferAllocateInfo(
-		nint next,
 		CommandPool commandPool,
 		CommandBufferLevel level,
 		uint commandBufferCount
 	)
 	{
-		this.Next = next;
 		this.commandPool = commandPool.Handle;
 		this.Level = level;
 		this.CommandBufferCount = commandBufferCount;

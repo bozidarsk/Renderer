@@ -26,20 +26,23 @@ internal sealed class QueueContext : IDisposable
 
 	public uint FamilyIndex { get; }
 
-	private readonly static SemaphoreTypeCreateInfo semaphoreTypeCreateInfo = new(next: default, semaphoreType: SemaphoreType.Timeline, initialValue: 0);
-	private readonly unsafe static SemaphoreCreateInfo semaphoreCreateInfo = new(next: (nint)Unsafe.AsPointer(ref semaphoreTypeCreateInfo), flags: default);
+	private readonly static SemaphoreTypeCreateInfo semaphoreTypeCreateInfo = new(semaphoreType: SemaphoreType.Timeline, initialValue: 0);
+	private readonly static SemaphoreCreateInfo semaphoreCreateInfo = new(flags: default);
+
+	static QueueContext()
+	{
+		semaphoreCreateInfo.Chain(in semaphoreTypeCreateInfo);
+	}
 
 	private void Run()
 	{
 		var allocateInfo = new CommandBufferAllocateInfo(
-			next: default,
 			commandPool: commandPool,
 			level: CommandBufferLevel.Primary,
 			commandBufferCount: 1
 		);
 
 		using var beginInfo = new CommandBufferBeginInfo(
-			next: default,
 			usage: CommandBufferUsage.OneTimeSubmit,
 			inheritanceInfo: null
 		);
@@ -68,13 +71,11 @@ internal sealed class QueueContext : IDisposable
 				cmd.End();
 
 				using var submitInfo = new SubmitInfo2(
-					next: default,
 					flags: default,
 					waitSemaphoreInfos: null,
 					commandBufferInfos:
 					[
 						new(
-							next: default,
 							commandBuffer: cmd,
 							deviceMask: default
 						)
@@ -82,7 +83,6 @@ internal sealed class QueueContext : IDisposable
 					signalSemaphoreInfos:
 					[
 						new(
-							next: default,
 							semaphore: timelineSemaphore,
 							value: recordJob.SignalValue,
 							stage: PipelineStage2.AllCommands,
@@ -136,7 +136,6 @@ internal sealed class QueueContext : IDisposable
 	{
 		jobs.Add(new PresentJob(
 				new PresentInfo(
-					next: default,
 					waitSemaphores: null,
 					swapchains: swapchains,
 					imageIndices: imageIndices,
@@ -161,7 +160,6 @@ internal sealed class QueueContext : IDisposable
 		this.FamilyIndex = familyIndex;
 
 		var commandPoolCreateInfo = new CommandPoolCreateInfo(
-			next: default,
 			flags: CommandPoolCreateFlags.ResetCommandBuffer,
 			queueFamilyIndex: familyIndex
 		);

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct ApplicationInfo : IDisposable
+public readonly struct ApplicationInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.ApplicationInfo;
 	public readonly nint Next;
@@ -26,15 +27,21 @@ public readonly struct ApplicationInfo : IDisposable
 	public string? ApplicationName => applicationName;
 	public string? EngineName => engineName;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		applicationName.Dispose();
 		engineName.Dispose();
 	}
 
-	public ApplicationInfo(nint next, string applicationName, uint applicationVersion, string engineName, uint engineVersion, uint apiVersion)
+	public ApplicationInfo(string applicationName, uint applicationVersion, string engineName, uint engineVersion, uint apiVersion)
 	{
-		this.Next = next;
 		this.applicationName = applicationName;
 		this.ApplicationVersion = applicationVersion;
 		this.engineName = engineName;

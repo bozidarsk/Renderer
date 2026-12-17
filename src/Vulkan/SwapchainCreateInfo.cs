@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SwapchainCreateInfo : IDisposable
+public readonly struct SwapchainCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.SwapchainCreateInfoKHR;
 	public readonly nint Next;
@@ -40,6 +41,13 @@ public readonly struct SwapchainCreateInfo : IDisposable
 	public Swapchain OldSwapchain => throw new NotImplementedException(); // cannot get device and allocator params
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a swapchain.
@@ -66,7 +74,6 @@ public readonly struct SwapchainCreateInfo : IDisposable
 	}
 
 	public SwapchainCreateInfo(
-		nint next,
 		SwapchainCreateFlags flags,
 		Surface surface,
 		uint minImageCount,
@@ -84,7 +91,6 @@ public readonly struct SwapchainCreateInfo : IDisposable
 		Swapchain? oldSwapchain
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.surface = surface.Handle;
 		this.MinImageCount = minImageCount;

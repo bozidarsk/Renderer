@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,18 +13,23 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceExtendedDynamicStateFeatures
+public readonly struct PhysicalDeviceExtendedDynamicStateFeatures : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicStateFeaturesEXT;
 	public readonly nint Next;
 	public readonly bool32 ExtendedDynamicState;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PhysicalDeviceExtendedDynamicStateFeatures(
-		nint next,
 		bool extendedDynamicState
 	)
 	{
-		this.Next = next;
 		this.ExtendedDynamicState = extendedDynamicState;
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SemaphoreSubmitInfo
+public readonly struct SemaphoreSubmitInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.SemaphoreSubmitInfo;
 	public readonly nint Next;
@@ -28,9 +29,15 @@ public readonly struct SemaphoreSubmitInfo
 
 	public Semaphore Semaphore => throw new NotImplementedException(); // cannot get device and allocator params
 
-	public SemaphoreSubmitInfo(nint next, Semaphore semaphore, ulong value, PipelineStage2 stage, uint deviceIndex)
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
 	{
-		this.Next = next;
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public SemaphoreSubmitInfo(Semaphore semaphore, ulong value, PipelineStage2 stage, uint deviceIndex)
+	{
 		this.semaphore = semaphore.Handle;
 		this.Value = value;
 		this.Stage = stage;

@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,13 +13,21 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceVertexInputDynamicStateFeatures
+public readonly struct PhysicalDeviceVertexInputDynamicStateFeatures : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceVertexInputDynamicStateFeaturesEXT;
 	public readonly nint Next;
 	public readonly bool32 VertexInputDynamicState;
 
-	public PhysicalDeviceVertexInputDynamicStateFeatures(nint next, bool vertexInputDynamicState) =>
-		(this.Next, this.VertexInputDynamicState) = (next, vertexInputDynamicState)
-	;
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public PhysicalDeviceVertexInputDynamicStateFeatures(bool vertexInputDynamicState)
+	{
+		this.VertexInputDynamicState = vertexInputDynamicState;
+	}
 }

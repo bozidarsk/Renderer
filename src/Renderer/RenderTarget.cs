@@ -42,13 +42,11 @@ public class RenderTarget : Asset
 		this.EndDependencies = endDependencies ?? throw new ArgumentNullException();
 
 		this.RenderingInfo = new RenderingInfo(
-			next: default,
 			flags: default,
 			renderArea: new(offset: new(0, 0), extent: new((uint)this.Width, (uint)this.Height)),
 			layerCount: 1,
 			viewMask: 0,
 			colorAttachments: this.ColorAttachments.Select(x => new RenderingAttachmentInfo(
-					next: default,
 					imageView: x.Texture.ImageView,
 					imageLayout: ImageLayout.ColorAttachmentOptimal,
 					resolveMode: ResolveMode.None,
@@ -61,7 +59,6 @@ public class RenderTarget : Asset
 			).ToArray(),
 			depthAttachment: (this.DepthAttachment != null)
 				? new RenderingAttachmentInfo(
-					next: default,
 					imageView: this.DepthAttachment.Texture.ImageView,
 					imageLayout: ImageLayout.DepthAttachmentOptimal,
 					resolveMode: ResolveMode.None,
@@ -74,7 +71,6 @@ public class RenderTarget : Asset
 				: null,
 			stencilAttachment: (this.StencilAttachment != null)
 				? new RenderingAttachmentInfo(
-					next: default,
 					imageView: this.StencilAttachment.Texture.ImageView,
 					imageLayout: ImageLayout.StencilAttachmentOptimal,
 					resolveMode: ResolveMode.None,
@@ -88,12 +84,10 @@ public class RenderTarget : Asset
 		);
 
 		this.BeginDependencyInfo = new DependencyInfo(
-			next: default,
 			dependencyFlags: default,
 			memoryBarriers: null,
 			bufferMemoryBarriers: null,
 			imageMemoryBarriers: this.BeginDependencies.Select(x => new ImageMemoryBarrier2(
-					next: default,
 					srcStage: x.SourceStage,
 					srcAccess: x.SourceAccess,
 					dstStage: x.DestinationStage,
@@ -109,12 +103,10 @@ public class RenderTarget : Asset
 		);
 
 		this.EndDependencyInfo = new DependencyInfo(
-			next: default,
 			dependencyFlags: default,
 			memoryBarriers: null,
 			bufferMemoryBarriers: null,
 			imageMemoryBarriers: this.EndDependencies.Select(x => new ImageMemoryBarrier2(
-					next: default,
 					srcStage: x.SourceStage,
 					srcAccess: x.SourceAccess,
 					dstStage: x.DestinationStage,

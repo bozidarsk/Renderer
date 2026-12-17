@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -14,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SubmitInfo : IDisposable
+public readonly struct SubmitInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.SubmitInfo;
 	public readonly nint Next;
@@ -31,6 +32,13 @@ public readonly struct SubmitInfo : IDisposable
 	public CommandBuffer[]? CommandBuffers => throw new NotImplementedException(); // cannot get allocator and device params
 	public Semaphore[]? SignalSemaphores => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		waitSemaphores.Dispose();
@@ -40,7 +48,6 @@ public readonly struct SubmitInfo : IDisposable
 	}
 
 	public SubmitInfo(
-		nint next,
 		Semaphore[]? waitSemaphores,
 		PipelineStage[]? waitDstStageMasks,
 		CommandBuffer[]? commandBuffers,
@@ -49,8 +56,6 @@ public readonly struct SubmitInfo : IDisposable
 	{
 		if (waitSemaphores?.Length != waitDstStageMasks?.Length)
 			throw new ArgumentOutOfRangeException();
-
-		this.Next = next;
 
 		this.waitSemaphoreCount = (uint)(waitSemaphores?.Length ?? 0);
 		this.waitSemaphores = new(waitSemaphores?.Select(x => x.Handle).ToArray());

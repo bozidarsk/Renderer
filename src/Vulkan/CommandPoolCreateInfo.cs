@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -13,12 +15,19 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct CommandPoolCreateInfo
+public readonly struct CommandPoolCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.CommandPoolCreateInfo;
 	public readonly nint Next;
 	public readonly CommandPoolCreateFlags Flags;
 	public readonly uint QueueFamilyIndex;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new command pool object.
@@ -40,12 +49,10 @@ public readonly struct CommandPoolCreateInfo
 	}
 
 	public CommandPoolCreateInfo(
-		nint next,
 		CommandPoolCreateFlags flags,
 		uint queueFamilyIndex
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.QueueFamilyIndex = queueFamilyIndex;
 	}

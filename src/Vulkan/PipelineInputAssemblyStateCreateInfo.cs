@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,7 +13,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineInputAssemblyStateCreateInfo
+public readonly struct PipelineInputAssemblyStateCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineInputAssemblyStateCreateInfo;
 	public readonly nint Next;
@@ -19,9 +21,15 @@ public readonly struct PipelineInputAssemblyStateCreateInfo
 	public readonly PrimitiveTopology Topology;
 	public readonly bool32 PrimitiveRestartEnable;
 
-	public PipelineInputAssemblyStateCreateInfo(nint next, PipelineInputAssemblyStateCreateFlags flags, PrimitiveTopology topology, bool primitiveRestartEnable)
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
 	{
-		this.Next = next;
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public PipelineInputAssemblyStateCreateInfo(PipelineInputAssemblyStateCreateFlags flags, PrimitiveTopology topology, bool primitiveRestartEnable)
+	{
 		this.Flags = flags;
 		this.Topology = topology;
 		this.PrimitiveRestartEnable = primitiveRestartEnable;

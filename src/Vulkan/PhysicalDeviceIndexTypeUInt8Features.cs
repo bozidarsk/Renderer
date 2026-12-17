@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -19,18 +21,23 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceIndexTypeUInt8Features
+public readonly struct PhysicalDeviceIndexTypeUInt8Features : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceIndexTypeUInt8Features;
 	public readonly nint Next;
 	public readonly bool32 IndexTypeUInt8;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PhysicalDeviceIndexTypeUInt8Features(
-		nint next,
 		bool indexTypeUInt8
 	)
 	{
-		this.Next = next;
 		this.IndexTypeUInt8 = indexTypeUInt8;
 	}
 }

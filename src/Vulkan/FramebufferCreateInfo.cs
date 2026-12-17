@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -16,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct FramebufferCreateInfo : IDisposable
+public readonly struct FramebufferCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.FramebufferCreateInfo;
 	public readonly nint Next;
@@ -30,6 +31,13 @@ public readonly struct FramebufferCreateInfo : IDisposable
 
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public ImageView[]? Attachments => throw new NotImplementedException(); // cannot get allocator and device params
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new framebuffer object.
@@ -56,7 +64,6 @@ public readonly struct FramebufferCreateInfo : IDisposable
 	}
 
 	public FramebufferCreateInfo(
-		nint next,
 		FramebufferCreateFlags flags,
 		RenderPass renderPass,
 		ImageView[]? attachments,
@@ -65,7 +72,6 @@ public readonly struct FramebufferCreateInfo : IDisposable
 		uint layers
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.renderPass = renderPass.Handle;
 		this.Width = width;

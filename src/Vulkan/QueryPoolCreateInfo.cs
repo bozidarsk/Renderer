@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -13,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct QueryPoolCreateInfo
+public readonly struct QueryPoolCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.QueryPoolCreateInfo;
 	public readonly nint Next;
@@ -21,6 +23,13 @@ public readonly struct QueryPoolCreateInfo
 	public readonly QueryType QueryType;
 	public readonly uint QueryCount;
 	public readonly QueryPipelineStatisticFlags PipelineStatistics;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new query pool object.
@@ -42,14 +51,12 @@ public readonly struct QueryPoolCreateInfo
 	}
 
 	public QueryPoolCreateInfo(
-		nint next,
 		QueryPoolCreateFlags flags,
 		QueryType queryType,
 		uint queryCount,
 		QueryPipelineStatisticFlags pipelineStatistics
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.QueryType = queryType;
 		this.QueryCount = queryCount;
