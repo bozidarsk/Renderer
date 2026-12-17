@@ -88,14 +88,12 @@ public class ShaderProgram : Asset
 			}
 
 			using var shaderModuleCreateInfo = new ShaderModuleCreateInfo(
-				next: default,
 				flags: default,
 				code: this.Shaders[i].Code
 			);
 
 			var module = shaderModuleCreateInfo.CreateShaderModule(renderer.Device, renderer.Allocator);
 			var stage = new PipelineShaderStageCreateInfo(
-				next: default,
 				flags: default,
 				stage: this.Shaders[i].Stage,
 				module: module,

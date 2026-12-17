@@ -121,7 +121,6 @@ public class Buffer : Asset
 		this.MemoryProperty = memoryProperty;
 
 		using var createInfo = new BufferCreateInfo(
-			next: default,
 			flags: default,
 			size: size,
 			usage: usage,
@@ -134,7 +133,6 @@ public class Buffer : Asset
 		var memoryRequirements = this.VkBuffer.MemoryRequirements;
 
 		var allocateInfo = new MemoryAllocateInfo(
-			next: default,
 			allocationSize: memoryRequirements.Size,
 			memoryTypeIndex: renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
 		);

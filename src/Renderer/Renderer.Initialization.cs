@@ -135,7 +135,6 @@ internal sealed partial class Renderer : IDisposable
 	private void InitializeInstance()
 	{
 		using var appInfo = new ApplicationInfo(
-			next: default,
 			applicationName: "Vulkan Test",
 			applicationVersion: MakeVersion(1, 0, 0),
 			engineName: "No Engine",
@@ -149,7 +148,6 @@ internal sealed partial class Renderer : IDisposable
 		extensions.Add("VK_KHR_get_physical_device_properties2");
 
 		using var instanceCreateInfo = new InstanceCreateInfo(
-			next: default,
 			flags: InstanceCreateFlags.EnumeratePortabilityKHR,
 			applicationInfo: appInfo,
 			enabledLayerNames: ["VK_LAYER_KHRONOS_validation"],
@@ -162,7 +160,6 @@ internal sealed partial class Renderer : IDisposable
 	private void InitializeDebugUtilsMessenger()
 	{
 		var debugUtilsMessengerCreateInfo = new DebugUtilsMessengerCreateInfo(
-			next: default,
 			flags: default,
 			messageSeverity: DebugUtilsMessageSeverity.InfoEXT | DebugUtilsMessageSeverity.VerboseEXT | DebugUtilsMessageSeverity.WarningEXT | DebugUtilsMessageSeverity.ErrorEXT,
 			messageType: DebugUtilsMessageType.GeneralEXT | DebugUtilsMessageType.ValidationEXT | DebugUtilsMessageType.PerformanceEXT,
@@ -211,7 +208,7 @@ internal sealed partial class Renderer : IDisposable
 		Console.WriteLine($"Using physical device '{physicalDevice.Properties.DeviceName}'.");
 	}
 
-	private unsafe void InitializeDevice()
+	private void InitializeDevice()
 	{
 		uint graphicsQueueFamilyIndex, presentationQueueFamilyIndex, computeQueueFamilyIndex, transferQueueFamilyIndex;
 		var properties = physicalDevice.QueueFamilyProperties;
@@ -245,50 +242,42 @@ internal sealed partial class Renderer : IDisposable
 		}
 
 		using var graphicsDeviceQueueCreateInfo = new DeviceQueueCreateInfo(
-			next: default,
 			flags: default,
 			queueFamilyIndex: graphicsQueueFamilyIndex,
 			queuePriorities: [1f]
 		);
 
 		using var presentationDeviceQueueCreateInfo = new DeviceQueueCreateInfo(
-			next: default,
 			flags: default,
 			queueFamilyIndex: presentationQueueFamilyIndex,
 			queuePriorities: [1f]
 		);
 
 		using var computeDeviceQueueCreateInfo = new DeviceQueueCreateInfo(
-			next: default,
 			flags: default,
 			queueFamilyIndex: computeQueueFamilyIndex,
 			queuePriorities: [1f]
 		);
 
 		using var transferDeviceQueueCreateInfo = new DeviceQueueCreateInfo(
-			next: default,
 			flags: default,
 			queueFamilyIndex: transferQueueFamilyIndex,
 			queuePriorities: [1f]
 		);
 
 		var extendedDynamicStateFeatures = new PhysicalDeviceExtendedDynamicStateFeatures(
-			next: default,
 			extendedDynamicState: true
 		);
 
 		var indexTypeUInt8Features = new PhysicalDeviceIndexTypeUInt8Features(
-			next: (nint)(&extendedDynamicStateFeatures),
 			indexTypeUInt8: true
 		);
 
 		var vertexInputDynamicStateFeatures = new PhysicalDeviceVertexInputDynamicStateFeatures(
-			next: (nint)(&indexTypeUInt8Features),
 			vertexInputDynamicState: true
 		);
 
 		var extendedDynamicState3Features = new PhysicalDeviceExtendedDynamicState3Features(
-			next: (nint)(&vertexInputDynamicStateFeatures),
 			tessellationDomainOrigin: false,
 			depthClampEnable: false,
 			polygonMode: false,
@@ -323,17 +312,14 @@ internal sealed partial class Renderer : IDisposable
 		);
 
 		var dynamicRenderingFeatures = new PhysicalDeviceDynamicRenderingFeatures(
-			next: (nint)(&extendedDynamicState3Features),
 			dynamicRendering: true
 		);
 
 		var synchronization2Features = new PhysicalDeviceSynchronization2Features(
-			next: (nint)(&dynamicRenderingFeatures),
 			synchronization2: true
 		);
 
 		var descriptorIndexingFeatures = new PhysicalDeviceDescriptorIndexingFeatures(
-			next: (nint)(&synchronization2Features),
 			shaderInputAttachmentArrayDynamicIndexing: false,
 			shaderUniformTexelBufferArrayDynamicIndexing: false,
 			shaderStorageTexelBufferArrayDynamicIndexing: false,
@@ -357,7 +343,6 @@ internal sealed partial class Renderer : IDisposable
 		);
 
 		using var deviceCreateInfo = new DeviceCreateInfo(
-			next: (nint)(&descriptorIndexingFeatures),
 			flags: default,
 			queueCreateInfos: new[] { graphicsDeviceQueueCreateInfo, presentationDeviceQueueCreateInfo, computeDeviceQueueCreateInfo, transferDeviceQueueCreateInfo }.DistinctBy(x => x.QueueFamilyIndex).ToArray(),
 			enabledLayerNames: null,
@@ -374,6 +359,16 @@ internal sealed partial class Renderer : IDisposable
 			],
 			enabledFeatures: physicalDevice.Features
 		);
+
+		deviceCreateInfo
+			.Chain(in descriptorIndexingFeatures)
+			.Chain(in synchronization2Features)
+			.Chain(in dynamicRenderingFeatures)
+			.Chain(in extendedDynamicState3Features)
+			.Chain(in vertexInputDynamicStateFeatures)
+			.Chain(in indexTypeUInt8Features)
+			.Chain(in extendedDynamicStateFeatures)
+		;
 
 		device = deviceCreateInfo.CreateDevice(physicalDevice, allocator);
 
@@ -424,7 +419,6 @@ internal sealed partial class Renderer : IDisposable
 			imageCount = swapchainProperties.Capabilities.MaxImageCount;
 
 		using var swapchainCreateInfo = new SwapchainCreateInfo(
-			next: default,
 			flags: default,
 			surface: surface,
 			minImageCount: imageCount,
@@ -452,7 +446,6 @@ internal sealed partial class Renderer : IDisposable
 			.Select(x =>
 				{
 					var imageViewCreateInfo = new ImageViewCreateInfo(
-						next: default,
 						flags: default,
 						image: x,
 						viewType: ImageViewType.TwoDimensional,
@@ -477,7 +470,6 @@ internal sealed partial class Renderer : IDisposable
 	private void InitializeDescriptorSetLayout()
 	{
 		using var bindingFlagsCreateInfo = new DescriptorSetLayoutBindingFlagsCreateInfo(
-			next: default,
 			bindingFlags: new DescriptorBindingFlags[] { default, DescriptorBindingFlags.PartiallyBound }.Concat(Enumerable.Repeat(DescriptorBindingFlags.PartiallyBound, MAX_TEXTURES + MAX_BUFFERS)).ToArray()
 		);
 
@@ -516,7 +508,6 @@ internal sealed partial class Renderer : IDisposable
 		);
 
 		using var descriptorSetLayoutCreateInfo = new DescriptorSetLayoutCreateInfo(
-			next: default,
 			flags: DescriptorSetLayoutCreateFlags.PushDescriptor,
 			bindings: new[] { [globalUniformsBinding, objectUniformsBinding], texturesBindings, buffersBindings }.SelectMany(x => x).ToArray()
 		);
@@ -537,7 +528,6 @@ internal sealed partial class Renderer : IDisposable
 	private void InitializePipelineLayout()
 	{
 		using var pipelineLayoutCreateInfo = new PipelineLayoutCreateInfo(
-			next: default,
 			flags: default,
 			setLayouts: [descriptorSetLayout],
 			pushConstantRanges: [new(stage: ShaderStage.All, offset: 0, size: physicalDevice.Properties.Limits.MaxPushConstantsSize)]
@@ -555,7 +545,6 @@ internal sealed partial class Renderer : IDisposable
 		);
 
 		using var imageCreateInfo = new ImageCreateInfo(
-			next: default,
 			flags: default,
 			imageType: ImageType.TwoDimensional,
 			format: depthFormat,
@@ -574,7 +563,6 @@ internal sealed partial class Renderer : IDisposable
 
 		var memoryRequirements = depthImage.MemoryRequirements;
 		var allocateInfo = new MemoryAllocateInfo(
-			next: default,
 			allocationSize: memoryRequirements.Size,
 			memoryTypeIndex: FindMemoryType(memoryRequirements.MemoryType, MemoryProperty.DeviceLocal)
 		);
@@ -583,7 +571,6 @@ internal sealed partial class Renderer : IDisposable
 		depthImageMemory.Bind(depthImage);
 
 		var imageViewCreateInfo = new ImageViewCreateInfo(
-			next: default,
 			flags: default,
 			image: depthImage,
 			viewType: ImageViewType.TwoDimensional,
@@ -604,7 +591,6 @@ internal sealed partial class Renderer : IDisposable
 	private void InitializeSyncObjects()
 	{
 		var fenceCreateInfo = new FenceCreateInfo(
-			next: default,
 			flags: default
 		);
 
