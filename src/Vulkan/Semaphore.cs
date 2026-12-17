@@ -61,11 +61,16 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 
 		Result result;
 
+#if VK_VERSION_1_2_OR_GREATER
+		result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
+#elif VK_KHR_timeline_semaphore
+		result = vkWaitSemaphoresKHR(device.Handle, in waitInfo, ulong.MaxValue);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_2)
 			result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
 		else
 			result = vkWaitSemaphoresKHR(device.Handle, in waitInfo, ulong.MaxValue);
-
+#endif
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 
@@ -89,6 +94,11 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		Result result;
 		ulong value;
 
+#if VK_VERSION_1_2
+		result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out value);
+#elif VK_KHR_timeline_semaphore
+		result = vkGetSemaphoreCounterValueKHR(device.Handle, semaphore, out value);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_2)
 			result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out value);
 		else
@@ -97,6 +107,7 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return value;
+#endif
 	}
 
 	/// <summary>

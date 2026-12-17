@@ -70,11 +70,16 @@ public sealed class Queue : VulkanObject<Queue>
 	{
 		Result result;
 
+#if VK_VERSION_1_3_OR_GREATER
+		result = vkQueueSubmit2(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
+#elif VK_KHR_synchronization2
+		result = vkQueueSubmit2KHR(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_3)
 			result = vkQueueSubmit2(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
 		else
 			result = vkQueueSubmit2KHR(queue, (uint)infos.Length, ref MemoryMarshal.GetArrayDataReference(infos), (fence != null) ? fence.Handle : default);
-
+#endif
 		if (result != Result.Success) throw new VulkanException(result);
 	}
 

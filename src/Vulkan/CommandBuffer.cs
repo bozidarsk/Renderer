@@ -58,10 +58,16 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 		if (writes == null)
 			throw new ArgumentNullException();
 
+#if VK_VERSION_1_4
+		vkCmdPushDescriptorSet(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
+#elif VK_KHR_push_descriptor
+		vkCmdPushDescriptorSetKHR(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
+#else
 		if (device.ApiVersion >= VK_VERSION_1_4)
 			vkCmdPushDescriptorSet(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
 		else
 			vkCmdPushDescriptorSetKHR(commandBuffer, bindPoint, layout.Handle, 0, (uint)writes.Length, ref MemoryMarshal.GetArrayDataReference(writes));
+#endif
 	}
 
 	/// <summary>
@@ -295,10 +301,16 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void BeginRendering(RenderingInfo renderingInfo)
 	{
+#if VK_VERSION_1_3
+		vkCmdBeginRendering(commandBuffer, in renderingInfo);
+#elif VK_KHR_dynamic_rendering
+		vkCmdBeginRenderingKHR(commandBuffer, in renderingInfo);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_3)
 			vkCmdBeginRendering(commandBuffer, in renderingInfo);
 		else
 			vkCmdBeginRenderingKHR(commandBuffer, in renderingInfo);
+#endif
 	}
 
 	/// <summary>
@@ -318,10 +330,16 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void EndRendering()
 	{
+#if VK_VERSION_1_3
+		vkCmdEndRendering(commandBuffer);
+#elif VK_KHR_dynamic_rendering
+		vkCmdEndRenderingKHR(commandBuffer);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_3)
 			vkCmdEndRendering(commandBuffer);
 		else
 			vkCmdEndRenderingKHR(commandBuffer);
+#endif
 	}
 
 	/// <summary>
@@ -420,10 +438,16 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void SetCullMode(CullMode mode)
 	{
+#if VK_VERSION_1_3
+		vkCmdSetCullMode(commandBuffer, mode);
+#elif VK_EXT_extended_dynamic_state || VK_EXT_shader_object
+		vkCmdSetCullModeEXT(commandBuffer, mode);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_3)
 			vkCmdSetCullMode(commandBuffer, mode);
 		else
 			vkCmdSetCullModeEXT(commandBuffer, mode);
+#endif
 	}
 
 	/// <summary>
@@ -443,10 +467,16 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void SetFrontFace(FrontFace frontFace)
 	{
+#if VK_VERSION_1_3
+		vkCmdSetFrontFace(commandBuffer, frontFace);
+#elif VK_EXT_extended_dynamic_state || VK_EXT_shader_object
+		vkCmdSetFrontFaceEXT(commandBuffer, frontFace);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_3)
 			vkCmdSetFrontFace(commandBuffer, frontFace);
 		else
 			vkCmdSetFrontFaceEXT(commandBuffer, frontFace);
+#endif
 	}
 
 	/// <summary>
@@ -606,10 +636,16 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 	/// </remarks>
 	public void PipelineBarrier2(DependencyInfo dependencyInfo)
 	{
+#if VK_VERSION_1_3_OR_GREATER
+		vkCmdPipelineBarrier2(commandBuffer, in dependencyInfo);
+#elif VK_KHR_synchronization2
+		vkCmdPipelineBarrier2KHR(commandBuffer, in dependencyInfo);
+#else
 		if (device.ApiVersion >= VK_VERSION_1_3)
 			vkCmdPipelineBarrier2(commandBuffer, in dependencyInfo);
 		else
 			vkCmdPipelineBarrier2KHR(commandBuffer, in dependencyInfo);
+#endif
 	}
 
 	/// <summary>
