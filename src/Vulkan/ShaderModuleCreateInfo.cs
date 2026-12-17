@@ -25,6 +25,17 @@ public readonly struct ShaderModuleCreateInfo : IDisposable
 
 	public byte[] Code => code.ToArray((uint)codeSize)!;
 
+	/// <summary>
+	/// Creates a new shader module object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateShaderModule.html">vkCreateShaderModule</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public ShaderModule CreateShaderModule(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateShaderModule(device.Handle, in this, allocator?.Handle ?? default, out ShaderModuleHandle handle);

@@ -22,6 +22,17 @@ public readonly struct QueryPoolCreateInfo
 	public readonly uint QueryCount;
 	public readonly QueryPipelineStatisticFlags PipelineStatistics;
 
+	/// <summary>
+	/// Create a new query pool object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateQueryPool.html">vkCreateQueryPool</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public QueryPool CreateQueryPool(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateQueryPool(device.Handle, in this, allocator?.Handle ?? default, out QueryPoolHandle handle);

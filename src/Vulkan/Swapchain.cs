@@ -37,6 +37,17 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 		get;
 	}
 
+	/// <summary>
+	/// Retrieve the index of the next available presentable image.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireNextImageKHRKHR.html">vkAcquireNextImageKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_swapchain</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public uint GetNextImage(Semaphore? semaphore, Fence? fence)
 	{
 		Result result = vkAcquireNextImageKHR(device.Handle, swapchain, ulong.MaxValue, semaphore?.Handle ?? default, fence?.Handle ?? default, out uint imageIndex);
@@ -45,6 +56,17 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 		return imageIndex;
 	}
 
+	/// <summary>
+	/// Obtain the array of presentable images associated with a swapchain.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainImagesKHRKHR.html">vkGetSwapchainImagesKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_swapchain</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe Image[] GetImages()
 	{
 		vkGetSwapchainImagesKHR(device.Handle, swapchain, out uint count, ref Unsafe.AsRef<ImageHandle>(default));
@@ -56,6 +78,17 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 		return images.Select(x => new Image(x, device, allocator) { IsDisposed = true }).ToArray();
 	}
 
+	/// <summary>
+	/// Destroy a swapchain object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySwapchainKHRKHR.html">vkDestroySwapchainKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_swapchain</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

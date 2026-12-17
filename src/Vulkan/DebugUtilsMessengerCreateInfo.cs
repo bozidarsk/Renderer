@@ -23,6 +23,17 @@ public readonly struct DebugUtilsMessengerCreateInfo
 	public readonly DebugUtilsMessengerCallbackEXT UserCallback;
 	public readonly nint UserData;
 
+	/// <summary>
+	/// Create a debug messenger object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDebugUtilsMessengerEXT.html">vkCreateDebugUtilsMessengerEXT</see></term>
+	/// <description>Provided by: VK_EXT_debug_utils</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public DebugUtilsMessenger CreateDebugUtilsMessanger(Instance instance, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateDebugUtilsMessengerEXT(instance.Handle, in this, allocator?.Handle ?? default, out DebugUtilsMessengerHandle handle);

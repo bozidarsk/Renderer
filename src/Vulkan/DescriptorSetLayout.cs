@@ -34,6 +34,17 @@ public sealed class DescriptorSetLayout : VulkanObject<DescriptorSetLayout>
 		get;
 	}
 
+	/// <summary>
+	/// Destroy a descriptor set layout object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorSetLayout.html">vkDestroyDescriptorSetLayout</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

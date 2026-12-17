@@ -31,6 +31,17 @@ public readonly struct FramebufferCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public ImageView[]? Attachments => throw new NotImplementedException(); // cannot get allocator and device params
 
+	/// <summary>
+	/// Create a new framebuffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateFramebuffer.html">vkCreateFramebuffer</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Framebuffer CreateFramebuffer(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateFramebuffer(device.Handle, in this, allocator?.Handle ?? default, out FramebufferHandle handle);

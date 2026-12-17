@@ -35,6 +35,17 @@ public sealed class Image : VulkanObject<Image>
 	}
 
 	private MemoryRequirements? memoryRequirements = null;
+	/// <summary>
+	/// Returns the memory requirements for specified Vulkan object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageMemoryRequirements.html">vkGetImageMemoryRequirements</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public MemoryRequirements MemoryRequirements
 	{
 		get
@@ -49,6 +60,17 @@ public sealed class Image : VulkanObject<Image>
 		}
 	}
 
+	/// <summary>
+	/// Destroy an image object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyImage.html">vkDestroyImage</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

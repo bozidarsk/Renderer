@@ -19,11 +19,29 @@ namespace Vulkan;
 public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 {
 	private readonly PhysicalDeviceHandle physicalDevice;
+	private readonly Instance instance;
 
 	internal override PhysicalDeviceHandle Handle => physicalDevice;
 	public override ObjectType Type => ObjectType.PhysicalDevice;
 
+	internal uint ApiVersion => instance.ApiVersion;
+
 	private PhysicalDeviceMemoryProperties? memoryProperties = null;
+	private PhysicalDeviceProperties? properties = null;
+	private PhysicalDeviceFeatures? features = null;
+	private QueueFamilyProperties[]? queueFamilyProperties = null;
+
+	/// <summary>
+	/// Reports memory information for the specified physical device.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceMemoryProperties.html">vkGetPhysicalDeviceMemoryProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public PhysicalDeviceMemoryProperties MemoryProperties
 	{
 		get
@@ -38,7 +56,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
-	private PhysicalDeviceProperties? properties = null;
+	/// <summary>
+	/// Returns properties of a physical device.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceProperties.html">vkGetPhysicalDeviceProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public PhysicalDeviceProperties Properties
 	{
 		get
@@ -53,7 +81,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
-	private PhysicalDeviceFeatures? features = null;
+	/// <summary>
+	/// Reports capabilities of a physical device.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFeatures.html">vkGetPhysicalDeviceFeatures</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public PhysicalDeviceFeatures Features
 	{
 		get
@@ -68,7 +106,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
-	private QueueFamilyProperties[]? queueFamilyProperties = null;
+	/// <summary>
+	/// Reports properties of the queues of the specified physical device.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyProperties.html">vkGetPhysicalDeviceQueueFamilyProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe QueueFamilyProperties[] QueueFamilyProperties
 	{
 		get
@@ -88,6 +136,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		}
 	}
 
+	/// <summary>
+	/// Query if presentation is supported.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceSupportKHRKHR.html">vkGetPhysicalDeviceSurfaceSupportKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_surface</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public bool IsSupported(Surface surface, uint queueFamilyIndex)
 	{
 		Result result = vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice, queueFamilyIndex, surface.Handle, out bool32 x);
@@ -96,6 +155,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return x;
 	}
 
+	/// <summary>
+	/// Query supported presentation modes.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfacePresentModesKHRKHR.html">vkGetPhysicalDeviceSurfacePresentModesKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_surface</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe PresentMode[] GetSurfacePresentModes(Surface surface)
 	{
 		Result result;
@@ -111,6 +181,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return modes;
 	}
 
+	/// <summary>
+	/// Query color formats supported by surface.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormatsKHRKHR.html">vkGetPhysicalDeviceSurfaceFormatsKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_surface</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe SurfaceFormat[] GetSurfaceFormats(Surface surface)
 	{
 		Result result;
@@ -126,6 +207,17 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return formats;
 	}
 
+	/// <summary>
+	/// Query surface capabilities.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilitiesKHRKHR.html">vkGetPhysicalDeviceSurfaceCapabilitiesKHRKHR</see></term>
+	/// <description>Provided by: VK_KHR_surface</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public SurfaceCapabilities GetSurfaceCapabilities(Surface surface)
 	{
 		Result result = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, surface.Handle, out SurfaceCapabilities capabilities);
@@ -134,12 +226,34 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return capabilities;
 	}
 
+	/// <summary>
+	/// Lists physical device’s format capabilities.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFormatProperties.html">vkGetPhysicalDeviceFormatProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public FormatProperties GetFormatProperties(Format format)
 	{
 		vkGetPhysicalDeviceFormatProperties(physicalDevice, format, out FormatProperties properties);
 		return properties;
 	}
 
+	/// <summary>
+	/// Returns properties of available physical device extensions.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumerateDeviceExtensionProperties.html">vkEnumerateDeviceExtensionProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
 	{
 		Result result;
@@ -155,8 +269,9 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 		return properties;
 	}
 
-	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice)
+	internal PhysicalDevice(PhysicalDeviceHandle physicalDevice, Instance instance)
 	{
 		this.physicalDevice = physicalDevice;
+		this.instance = instance;
 	}
 }

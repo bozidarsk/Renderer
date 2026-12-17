@@ -36,6 +36,17 @@ public sealed class CommandPool : VulkanObject<CommandPool>
 		get;
 	}
 
+	/// <summary>
+	/// Free command buffers.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeCommandBuffers.html">vkFreeCommandBuffers</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void FreeCommandBuffers(params CommandBuffer[] buffers)
 	{
 		if (buffers == null)
@@ -44,6 +55,17 @@ public sealed class CommandPool : VulkanObject<CommandPool>
 		vkFreeCommandBuffers(device.Handle, commandPool, (uint)buffers.Length, ref MemoryMarshal.GetArrayDataReference(buffers.Select(x => x.Handle).ToArray()));
 	}
 
+	/// <summary>
+	/// Destroy a command pool object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyCommandPool.html">vkDestroyCommandPool</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

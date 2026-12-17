@@ -27,7 +27,21 @@ public sealed class Instance : VulkanObject<Instance>
 	internal override InstanceHandle Handle => instance;
 	public override ObjectType Type => ObjectType.Instance;
 
+	public required uint ApiVersion { get; init; }
+
 	private PhysicalDevice[]? physicalDevices = null;
+
+	/// <summary>
+	/// Enumerates the physical devices accessible to a Vulkan instance.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDevices.html">vkEnumeratePhysicalDevices</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public unsafe PhysicalDevice[] PhysicalDevices
 	{
 		get
@@ -45,7 +59,7 @@ public sealed class Instance : VulkanObject<Instance>
 			result = vkEnumeratePhysicalDevices(instance, out count, ref MemoryMarshal.GetArrayDataReference(physicalDevices));
 			if (result != Result.Success) throw new VulkanException(result);
 
-			this.physicalDevices = physicalDevices.Select(x => new PhysicalDevice(x)).ToArray();
+			this.physicalDevices = physicalDevices.Select(x => new PhysicalDevice(x, this)).ToArray();
 
 			return this.physicalDevices;
 		}
@@ -61,6 +75,17 @@ public sealed class Instance : VulkanObject<Instance>
 		[DllImport(GLFW_LIB)] static extern Result glfwCreateWindowSurface(InstanceHandle instance, nint window, AllocationCallbacksHandle allocator, out SurfaceHandle surface);
 	}
 
+	/// <summary>
+	/// Destroy an instance of Vulkan.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyInstance.html">vkDestroyInstance</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

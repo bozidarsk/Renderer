@@ -27,6 +27,17 @@ public readonly struct CommandBufferAllocateInfo
 
 	public CommandPool CommandPool => throw new NotImplementedException(); // cannot get allocator and device params
 
+	/// <summary>
+	/// Allocate command buffers from an existing command pool.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkAllocateCommandBuffers.html">vkAllocateCommandBuffers</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public CommandBuffer[] CreateCommandBuffers(Device device, CommandPool commandPool)
 	{
 		var commandBuffers = new CommandBufferHandle[this.CommandBufferCount];

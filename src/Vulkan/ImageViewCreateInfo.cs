@@ -28,6 +28,17 @@ public readonly struct ImageViewCreateInfo
 
 	public Image Image => throw new NotImplementedException(); // cannot get allocator and device params
 
+	/// <summary>
+	/// Create an image view from an existing image.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateImageView.html">vkCreateImageView</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public ImageView CreateImageView(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateImageView(device.Handle, in this, allocator?.Handle ?? default, out ImageViewHandle handle);

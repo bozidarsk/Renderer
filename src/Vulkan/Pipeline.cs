@@ -34,6 +34,17 @@ public sealed class Pipeline : VulkanObject<Pipeline>
 		get;
 	}
 
+	/// <summary>
+	/// Destroy a pipeline object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipeline.html">vkDestroyPipeline</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public override void Dispose()
 	{
 		if (IsDisposed)

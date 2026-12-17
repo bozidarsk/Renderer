@@ -26,6 +26,17 @@ public readonly struct DescriptorPoolCreateInfo : IDisposable
 
 	public DescriptorPoolSize[]? PoolSizes => poolSizes.ToArray(poolSizeCount);
 
+	/// <summary>
+	/// Creates a descriptor pool object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorPool.html">vkCreateDescriptorPool</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public DescriptorPool CreateDescriptorPool(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateDescriptorPool(device.Handle, in this, allocator?.Handle ?? default, out DescriptorPoolHandle handle);
