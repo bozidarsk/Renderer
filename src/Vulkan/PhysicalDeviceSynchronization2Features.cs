@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -15,15 +17,21 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceSynchronization2Features
+public readonly struct PhysicalDeviceSynchronization2Features : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceSynchronization2Features;
 	public readonly nint Next;
 	public readonly bool32 Synchronization2;
 
-	public PhysicalDeviceSynchronization2Features(nint next, bool synchronization2)
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
 	{
-		this.Next = next;
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public PhysicalDeviceSynchronization2Features(bool synchronization2)
+	{
 		this.Synchronization2 = synchronization2;
 	}
 }

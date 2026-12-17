@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -16,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineLayoutCreateInfo : IDisposable
+public readonly struct PipelineLayoutCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineLayoutCreateInfo;
 	public readonly nint Next;
@@ -28,6 +29,13 @@ public readonly struct PipelineLayoutCreateInfo : IDisposable
 
 	public DescriptorSetLayout[]? SetLayouts => throw new NotImplementedException(); // cannot get allocator and device params
 	public PushConstantRange[]? PushConstantRanges => pushConstantRanges.ToArray(pushConstantRangeCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Creates a new pipeline layout object.
@@ -55,13 +63,11 @@ public readonly struct PipelineLayoutCreateInfo : IDisposable
 	}
 
 	public PipelineLayoutCreateInfo(
-		nint next,
 		PipelineLayoutCreateFlags flags,
 		DescriptorSetLayout[]? setLayouts,
 		PushConstantRange[]? pushConstantRanges
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.setLayoutCount = (uint)(setLayouts?.Length ?? 0);

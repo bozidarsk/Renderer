@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -13,12 +15,19 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct MemoryAllocateInfo
+public readonly struct MemoryAllocateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.MemoryAllocateInfo;
 	public readonly nint Next;
 	public readonly DeviceSize AllocationSize;
 	public readonly uint MemoryTypeIndex;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Allocate device memory.
@@ -40,12 +49,10 @@ public readonly struct MemoryAllocateInfo
 	}
 
 	public MemoryAllocateInfo(
-		nint next,
 		DeviceSize allocationSize,
 		uint memoryTypeIndex
 	)
 	{
-		this.Next = next;
 		this.AllocationSize = allocationSize;
 		this.MemoryTypeIndex = memoryTypeIndex;
 	}

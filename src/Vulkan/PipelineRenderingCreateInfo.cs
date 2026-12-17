@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineRenderingCreateInfo : IDisposable
+public readonly struct PipelineRenderingCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineRenderingCreateInfo;
 	public readonly nint Next;
@@ -29,20 +30,25 @@ public readonly struct PipelineRenderingCreateInfo : IDisposable
 
 	public Format[]? ColorAttachmentFormats => colorAttachmentFormats.ToArray(colorAttachmentCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		colorAttachmentFormats.Dispose();
 	}
 
 	public PipelineRenderingCreateInfo(
-		nint next,
 		uint viewMask,
 		Format[]? colorAttachmentFormats,
 		Format depthAttachmentFormat,
 		Format stencilAttachmentFormat
 	)
 	{
-		this.Next = next;
 		this.ViewMask = viewMask;
 		this.DepthAttachmentFormat = depthAttachmentFormat;
 		this.StencilAttachmentFormat = stencilAttachmentFormat;

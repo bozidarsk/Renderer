@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -15,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceDescriptorIndexingFeatures
+public readonly struct PhysicalDeviceDescriptorIndexingFeatures : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceDescriptorIndexingFeatures;
 	public readonly nint Next;
@@ -40,8 +42,14 @@ public readonly struct PhysicalDeviceDescriptorIndexingFeatures
 	public readonly bool32 DescriptorBindingVariableDescriptorCount;
 	public readonly bool32 RuntimeDescriptorArray;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PhysicalDeviceDescriptorIndexingFeatures(
-		nint next,
 		bool shaderInputAttachmentArrayDynamicIndexing,
 		bool shaderUniformTexelBufferArrayDynamicIndexing,
 		bool shaderStorageTexelBufferArrayDynamicIndexing,
@@ -64,7 +72,6 @@ public readonly struct PhysicalDeviceDescriptorIndexingFeatures
 		bool runtimeDescriptorArray
 	)
 	{
-		this.Next = next;
 		this.ShaderInputAttachmentArrayDynamicIndexing = shaderInputAttachmentArrayDynamicIndexing;
 		this.ShaderUniformTexelBufferArrayDynamicIndexing = shaderUniformTexelBufferArrayDynamicIndexing;
 		this.ShaderStorageTexelBufferArrayDynamicIndexing = shaderStorageTexelBufferArrayDynamicIndexing;

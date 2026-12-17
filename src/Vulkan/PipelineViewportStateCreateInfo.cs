@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineViewportStateCreateInfo : IDisposable
+public readonly struct PipelineViewportStateCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineViewportStateCreateInfo;
 	public readonly nint Next;
@@ -26,15 +27,21 @@ public readonly struct PipelineViewportStateCreateInfo : IDisposable
 	public Viewport[]? Viewports => viewports.ToArray(viewportCount);
 	public Rect2D[]? Scissors => scissors.ToArray(scissorCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		viewports.Dispose();
 		scissors.Dispose();
 	}
 
-	public PipelineViewportStateCreateInfo(nint next, PipelineViewportStateCreateFlags flags, Viewport[]? viewports, Rect2D[]? scissors)
+	public PipelineViewportStateCreateInfo(PipelineViewportStateCreateFlags flags, Viewport[]? viewports, Rect2D[]? scissors)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.viewportCount = (uint)(viewports?.Length ?? 0);

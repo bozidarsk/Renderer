@@ -57,7 +57,6 @@ public sealed class Device : VulkanObject<Device>
 			throw new ObjectDisposedException(nameof(obj));
 
 		using var nameInfo = new DebugUtilsObjectNameInfo(
-			next: default,
 			objectType: obj.Type,
 			objectHandle: (ulong)(nint)obj.Handle,
 			objectName: name

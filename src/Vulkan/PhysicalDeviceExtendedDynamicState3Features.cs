@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,7 +13,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceExtendedDynamicState3Features
+public readonly struct PhysicalDeviceExtendedDynamicState3Features : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceExtendedDynamicState3FeaturesEXT;
 	public readonly nint Next;
@@ -47,8 +49,14 @@ public readonly struct PhysicalDeviceExtendedDynamicState3Features
 	public readonly bool32 RepresentativeFragmentTestEnable;
 	public readonly bool32 ShadingRateImageEnable;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PhysicalDeviceExtendedDynamicState3Features(
-		nint next,
 		bool tessellationDomainOrigin,
 		bool depthClampEnable,
 		bool polygonMode,
@@ -82,7 +90,6 @@ public readonly struct PhysicalDeviceExtendedDynamicState3Features
 		bool shadingRateImageEnable
 	)
 	{
-		this.Next = next;
 		this.TessellationDomainOrigin = tessellationDomainOrigin;
 		this.DepthClampEnable = depthClampEnable;
 		this.PolygonMode = polygonMode;

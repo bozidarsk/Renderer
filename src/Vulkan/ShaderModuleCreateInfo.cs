@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct ShaderModuleCreateInfo : IDisposable
+public readonly struct ShaderModuleCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.ShaderModuleCreateInfo;
 	public readonly nint Next;
@@ -24,6 +25,13 @@ public readonly struct ShaderModuleCreateInfo : IDisposable
 	private readonly Box<byte> code;
 
 	public byte[] Code => code.ToArray((uint)codeSize)!;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Creates a new shader module object.
@@ -49,12 +57,11 @@ public readonly struct ShaderModuleCreateInfo : IDisposable
 		code.Dispose();
 	}
 
-	public ShaderModuleCreateInfo(nint next, ShaderModuleCreateFlags flags, byte[] code)
+	public ShaderModuleCreateInfo(ShaderModuleCreateFlags flags, byte[] code)
 	{
 		if (code == null)
 			throw new ArgumentNullException();
 
-		this.Next = next;
 		this.Flags = flags;
 
 		this.codeSize = (nuint)code.Length;

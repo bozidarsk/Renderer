@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct RenderingInfo : IDisposable
+public readonly struct RenderingInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.RenderingInfo;
 	public readonly nint Next;
@@ -34,6 +35,13 @@ public readonly struct RenderingInfo : IDisposable
 	public RenderingAttachmentInfo DepthAttachment => depthAttachment;
 	public RenderingAttachmentInfo StencilAttachment => stencilAttachment;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		colorAttachments.Dispose();
@@ -42,7 +50,6 @@ public readonly struct RenderingInfo : IDisposable
 	}
 
 	public RenderingInfo(
-		nint next,
 		RenderingFlags flags,
 		Rect2D renderArea,
 		uint layerCount,
@@ -52,7 +59,6 @@ public readonly struct RenderingInfo : IDisposable
 		RenderingAttachmentInfo? stencilAttachment
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.RenderArea = renderArea;
 		this.LayerCount = layerCount;

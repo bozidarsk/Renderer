@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineDynamicStateCreateInfo : IDisposable
+public readonly struct PipelineDynamicStateCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineDynamicStateCreateInfo;
 	public readonly nint Next;
@@ -23,18 +24,23 @@ public readonly struct PipelineDynamicStateCreateInfo : IDisposable
 
 	public DynamicState[]? DynamicStates => dynamicStates.ToArray(dynamicStateCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		dynamicStates.Dispose();
 	}
 
 	public PipelineDynamicStateCreateInfo(
-		nint next,
 		PipelineDynamicStateCreateFlags flags,
 		DynamicState[]? dynamicStates
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.dynamicStateCount = (uint)(dynamicStates?.Length ?? 0);

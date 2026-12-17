@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DescriptorSetAllocateInfo : IDisposable
+public readonly struct DescriptorSetAllocateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetAllocateInfo;
 	public readonly nint Next;
@@ -27,6 +28,13 @@ public readonly struct DescriptorSetAllocateInfo : IDisposable
 
 	public DescriptorPool DescriptorPool => throw new NotImplementedException(); // cannot get allocator and device params
 	public DescriptorSetLayout[]? SetLayouts => throw new NotImplementedException(); // cannot get allocator and device params
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Allocate one or more descriptor sets.
@@ -55,12 +63,10 @@ public readonly struct DescriptorSetAllocateInfo : IDisposable
 	}
 
 	public DescriptorSetAllocateInfo(
-		nint next,
 		DescriptorPool descriptorPool,
 		DescriptorSetLayout[]? setLayouts
 	)
 	{
-		this.Next = next;
 		this.descriptorPool = descriptorPool.Handle;
 
 		this.descriptorSetCount = (uint)(setLayouts?.Length ?? 0);

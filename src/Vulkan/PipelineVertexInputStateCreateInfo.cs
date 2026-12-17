@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineVertexInputStateCreateInfo : IDisposable
+public readonly struct PipelineVertexInputStateCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineVertexInputStateCreateInfo;
 	public readonly nint Next;
@@ -26,15 +27,21 @@ public readonly struct PipelineVertexInputStateCreateInfo : IDisposable
 	public VertexInputBindingDescription[]? VertexBindingDescriptions => vertexBindingDescriptions.ToArray(vertexBindingDescriptionCount);
 	public VertexInputAttributeDescription[]? VertexAttributeDescriptions => vertexAttributeDescriptions.ToArray(vertexAttributeDescriptionCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		vertexBindingDescriptions.Dispose();
 		vertexAttributeDescriptions.Dispose();
 	}
 
-	public PipelineVertexInputStateCreateInfo(nint next, PipelineVertexInputStateCreateFlags flags, VertexInputBindingDescription[]? vertexBindingDescriptions, VertexInputAttributeDescription[]? vertexAttributeDescriptions)
+	public PipelineVertexInputStateCreateInfo(PipelineVertexInputStateCreateFlags flags, VertexInputBindingDescription[]? vertexBindingDescriptions, VertexInputAttributeDescription[]? vertexAttributeDescriptions)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.vertexBindingDescriptionCount = (uint)(vertexBindingDescriptions?.Length ?? 0);

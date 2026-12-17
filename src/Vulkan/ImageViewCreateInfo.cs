@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct ImageViewCreateInfo
+public readonly struct ImageViewCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.ImageViewCreateInfo;
 	public readonly nint Next;
@@ -27,6 +28,13 @@ public readonly struct ImageViewCreateInfo
 	public readonly ImageSubresourceRange SubresourceRange;
 
 	public Image Image => throw new NotImplementedException(); // cannot get allocator and device params
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create an image view from an existing image.
@@ -48,7 +56,6 @@ public readonly struct ImageViewCreateInfo
 	}
 
 	public ImageViewCreateInfo(
-		nint next,
 		ImageViewCreateFlags flags,
 		Image image,
 		ImageViewType viewType,
@@ -57,7 +64,6 @@ public readonly struct ImageViewCreateInfo
 		ImageSubresourceRange subresourceRange
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.image = image.Handle;
 		this.ViewType = viewType;

@@ -53,7 +53,6 @@ public sealed class Semaphore : VulkanObject<Semaphore>
 	public void Wait(ulong value)
 	{
 		using var waitInfo = new SemaphoreWaitInfo(
-			next: default,
 			flags: SemaphoreWaitFlags.Any,
 			semaphores: [this],
 			values: [value]
