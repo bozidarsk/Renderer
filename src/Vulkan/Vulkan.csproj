@@ -8,14 +8,20 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <VulkanVersion Condition="'$(VulkanVersion)' == ''">1.0</VulkanVersion>
-    <VulkanExtensions Condition="'$(VulkanExtensions)' == ''"></VulkanExtensions>
+    <TargetOS Condition="$(RuntimeIdentifier.StartsWith('win'))">WINDOWS</TargetOS>
+    <TargetOS Condition="$(RuntimeIdentifier.StartsWith('linux'))">LINUX</TargetOS>
+    <TargetOS Condition="$(RuntimeIdentifier.StartsWith('osx'))">MAC</TargetOS>
+
+    <TargetOS Condition="'$(TargetOS)' == '' AND $([MSBuild]::IsOSPlatform('Windows'))">WINDOWS</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' AND $([MSBuild]::IsOSPlatform('Linux'))">LINUX</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' AND $([MSBuild]::IsOSPlatform('macOS'))">MAC</TargetOS>
+
+    <DefineConstants Condition="'$(TargetOS)' != ''">$(DefineConstants);$(TargetOS)</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup>
-    <DefineConstants Condition="$([MSBuild]::IsOSPlatform('Windows'))">$(DefineConstants);WINDOWS</DefineConstants>
-    <DefineConstants Condition="$([MSBuild]::IsOSPlatform('Linux'))">$(DefineConstants);LINUX</DefineConstants>
-    <DefineConstants Condition="$([MSBuild]::IsOSPlatform('macOS'))">$(DefineConstants);MAC</DefineConstants>
+    <VulkanVersion Condition="'$(VulkanVersion)' == ''">1.0</VulkanVersion>
+    <VulkanExtensions Condition="'$(VulkanExtensions)' == ''"></VulkanExtensions>
   </PropertyGroup>
 
   <PropertyGroup>
