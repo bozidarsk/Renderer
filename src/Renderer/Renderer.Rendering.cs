@@ -58,7 +58,6 @@ internal sealed partial class Renderer
 
 		VertexInputBindingDescription2[] bindingDescriptions2 = bindingDescriptions.Select(x =>
 			new VertexInputBindingDescription2(
-				next: default,
 				description: x,
 				divisor: 1
 			)
@@ -66,7 +65,6 @@ internal sealed partial class Renderer
 
 		VertexInputAttributeDescription2[] attributeDescriptions2 = attributeDescriptions.Select(x =>
 			new VertexInputAttributeDescription2(
-				next: default,
 				description: x
 			)
 		).ToArray();
@@ -74,24 +72,21 @@ internal sealed partial class Renderer
 		return (bindingDescriptions2, attributeDescriptions2);
 	}
 
-	private unsafe Pipeline CreateGraphicsPipeline(ShaderProgram shaderProgram, RenderTarget? target = null)
+	private Pipeline CreateGraphicsPipeline(ShaderProgram shaderProgram, RenderTarget? target = null)
 	{
 		var inputAssembly = new PipelineInputAssemblyStateCreateInfo(
-			next: default,
 			flags: default,
 			topology: PrimitiveTopology.TriangleList,
 			primitiveRestartEnable: false
 		);
 
 		using var viewport = new PipelineViewportStateCreateInfo(
-			next: default,
 			flags: default,
 			viewports: [default],
 			scissors: [default]
 		);
 
 		var rasterization = new PipelineRasterizationStateCreateInfo(
-			next: default,
 			flags: default,
 			depthClampEnable: false,
 			rasterizerDiscardEnable: false,
@@ -106,7 +101,6 @@ internal sealed partial class Renderer
 		);
 
 		using var multisample = new PipelineMultisampleStateCreateInfo(
-			next: default,
 			flags: default,
 			rasterizationSamples: 1,
 			sampleShadingEnable: false,
@@ -117,8 +111,6 @@ internal sealed partial class Renderer
 		);
 
 		var depthStencil = new PipelineDepthStencilStateCreateInfo(
-
-			next: default,
 			flags: default,
 			depthTestEnable: true,
 			depthWriteEnable: true,
@@ -143,7 +135,6 @@ internal sealed partial class Renderer
 		);
 
 		using var colorBlend = new PipelineColorBlendStateCreateInfo(
-			next: default,
 			flags: default,
 			logicOpEnable: false,
 			logicOp: LogicOp.Copy,
@@ -152,7 +143,6 @@ internal sealed partial class Renderer
 		);
 
 		using var dynamicState = new PipelineDynamicStateCreateInfo(
-			next: default,
 			flags: default,
 			dynamicStates:
 			[
@@ -163,7 +153,6 @@ internal sealed partial class Renderer
 		);
 
 		using var renderingInfo = new PipelineRenderingCreateInfo(
-			next: default,
 			viewMask: 0,
 			colorAttachmentFormats: (target != null) ? target.ColorAttachments.Select(x => x.Texture.Format).ToArray() : [this.swapchainImageFormat],
 			depthAttachmentFormat: (target != null) ? target.DepthAttachment?.Texture.Format ?? Format.Undefined : this.depthFormat,
@@ -171,7 +160,6 @@ internal sealed partial class Renderer
 		);
 
 		using var graphicsPipelineCreateInfo = new GraphicsPipelineCreateInfo(
-			next: (nint)(&renderingInfo),
 			flags: default,
 			stages: shaderProgram.Stages,
 			vertexInputState: default,
@@ -189,6 +177,8 @@ internal sealed partial class Renderer
 			basePipeline: null,
 			basePipelineIndex: -1
 		);
+
+		graphicsPipelineCreateInfo.Chain(in renderingInfo);
 
 		var pipeline = graphicsPipelineCreateInfo.CreateGraphicsPipeline(device, allocator);
 
@@ -228,7 +218,6 @@ internal sealed partial class Renderer
 		}
 
 		using var stagingBufferCreateInfo = new BufferCreateInfo(
-			next: default,
 			flags: default,
 			size: size,
 			usage: BufferUsage.TransferSrc,
@@ -241,7 +230,6 @@ internal sealed partial class Renderer
 		var stagingBufferMemoryRequirements = stagingBuffer.MemoryRequirements;
 
 		var stagingBufferAllocateInfo = new MemoryAllocateInfo(
-			next: default,
 			allocationSize: stagingBufferMemoryRequirements.Size,
 			memoryTypeIndex: FindMemoryType(stagingBufferMemoryRequirements.MemoryType, MemoryProperty.HostVisible | MemoryProperty.HostCoherent)
 		);
@@ -256,7 +244,6 @@ internal sealed partial class Renderer
 		}
 
 		using var bufferCreateInfo = new BufferCreateInfo(
-			next: default,
 			flags: default,
 			size: size,
 			usage: BufferUsage.TransferDst | BufferUsage.UniformBuffer,
@@ -269,7 +256,6 @@ internal sealed partial class Renderer
 		var bufferMemoryRequirements = buffer.MemoryRequirements;
 
 		var bufferAllocateInfo = new MemoryAllocateInfo(
-			next: default,
 			allocationSize: bufferMemoryRequirements.Size,
 			memoryTypeIndex: FindMemoryType(bufferMemoryRequirements.MemoryType, MemoryProperty.DeviceLocal)
 		);
@@ -284,13 +270,11 @@ internal sealed partial class Renderer
 		);
 
 		using var dependencyInfo = new DependencyInfo(
-			next: default,
 			dependencyFlags: default,
 			memoryBarriers: null,
 			bufferMemoryBarriers:
 			[
 				new(
-					next: default,
 					srcStage: PipelineStage2.Transfer,
 					srcAccess: Access2.TransferWrite,
 					dstStage: PipelineStage2.VertexShader | PipelineStage2.FragmentShader,
@@ -341,14 +325,12 @@ internal sealed partial class Renderer
 		var extent = (target != null) ? new Extent2D((uint)target.Width, (uint)target.Height) : this.swapchainExtent;
 
 		var dependencyInfoBegin = target?.BeginDependencyInfo ?? new DependencyInfo(
-			next: default,
 			dependencyFlags: default,
 			memoryBarriers: null,
 			bufferMemoryBarriers: null,
 			imageMemoryBarriers:
 			[
 				new ImageMemoryBarrier2(
-					next: default,
 					srcStage: PipelineStage2.None,
 					srcAccess: Access2.None,
 					dstStage: PipelineStage2.ColorAttachmentOutput,
@@ -361,7 +343,6 @@ internal sealed partial class Renderer
 					subresourceRange: new ImageSubresourceRange(ImageAspect.Color, 0, 1, 0, 1)
 				),
 				new ImageMemoryBarrier2(
-					next: default,
 					srcStage: PipelineStage2.None,
 					srcAccess: Access2.None,
 					dstStage: PipelineStage2.EarlyFragmentTests,
@@ -377,14 +358,12 @@ internal sealed partial class Renderer
 		);
 
 		var renderingInfo = target?.RenderingInfo ?? new RenderingInfo(
-			next: default,
 			flags: default,
 			renderArea: new(offset: new(0, 0), extent: this.swapchainExtent),
 			layerCount: 1,
 			viewMask: 0,
 			colorAttachments: [
 				new RenderingAttachmentInfo(
-					next: default,
 					imageView: swapchainImageViews[swapchainImageIndex],
 					imageLayout: ImageLayout.ColorAttachmentOptimal,
 					resolveMode: ResolveMode.None,
@@ -396,7 +375,6 @@ internal sealed partial class Renderer
 				)
 			],
 			depthAttachment: new RenderingAttachmentInfo(
-				next: default,
 				imageView: depthImageView,
 				imageLayout: ImageLayout.DepthAttachmentOptimal,
 				resolveMode: ResolveMode.None,
@@ -410,7 +388,6 @@ internal sealed partial class Renderer
 		);
 
 		using var globalDescriptorWrite = new WriteDescriptorSet(
-			next: default,
 			destinationSet: default,
 			destinationBinding: (uint)GLOBAL_UNIFORMS_BINDING,
 			destinationArrayElement: 0,
@@ -473,7 +450,6 @@ internal sealed partial class Renderer
 			if (objectUniformBuffers.TryGetValue(obj, out var objectUniforms))
 			{
 				using var objectDescriptorWrite = new WriteDescriptorSet(
-					next: default,
 					destinationSet: default,
 					destinationBinding: (uint)OBJECT_UNIFORMS_BINDING,
 					destinationArrayElement: 0,
@@ -490,7 +466,6 @@ internal sealed partial class Renderer
 				.OfType<Texture>()
 				.Index()
 				.Select(x => new WriteDescriptorSet(
-						next: default,
 						destinationSet: default,
 						destinationBinding: (uint)(TEXTURES_BINDING + x.Index),
 						destinationArrayElement: 0,
@@ -516,14 +491,12 @@ internal sealed partial class Renderer
 		}
 
 		var dependencyInfoEnd = target?.EndDependencyInfo ?? new DependencyInfo(
-			next: default,
 			dependencyFlags: default,
 			memoryBarriers: null,
 			bufferMemoryBarriers: null,
 			imageMemoryBarriers:
 			[
 				new ImageMemoryBarrier2(
-					next: default,
 					srcStage: PipelineStage2.ColorAttachmentOutput,
 					srcAccess: Access2.ColorAttachmentWrite,
 					dstStage: PipelineStage2.BottomOfPipe,

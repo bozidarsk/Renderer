@@ -72,7 +72,6 @@ public class Texture : Asset
 		(Access destinationAccess, PipelineStage destinationStage) = destinationTransitionParametes;
 
 		var barrier = new ImageMemoryBarrier(
-			next: default,
 			srcAccess: sourceAccess,
 			dstAccess: destinationAccess,
 			oldLayout: from,
@@ -187,7 +186,6 @@ public class Texture : Asset
 		this.Aspect = aspect;
 
 		using var imageCreateInfo = new ImageCreateInfo(
-			next: default,
 			flags: default,
 			imageType: type,
 			format: format,
@@ -206,7 +204,6 @@ public class Texture : Asset
 
 		var mem = this.Image.MemoryRequirements;
 		var imageMemoryAllocateInfo = new MemoryAllocateInfo(
-			next: default,
 			allocationSize: mem.Size,
 			memoryTypeIndex: renderer.FindMemoryType(mem.MemoryType, MemoryProperty.DeviceLocal)
 		);
@@ -215,7 +212,6 @@ public class Texture : Asset
 		this.ImageMemory.Bind(this.Image);
 
 		var imageViewCreateInfo = new ImageViewCreateInfo(
-			next: default,
 			flags: default,
 			image: this.Image,
 			viewType: this.Type switch
@@ -241,7 +237,6 @@ public class Texture : Asset
 		var filter = ((renderer.PhysicalDevice.GetFormatProperties(this.Format).OptimalTilingFeatures & FormatFeatures.SampledImageFilterLinear) != 0) ? Filter.Linear : Filter.Nearest;
 
 		var samplerCreateInfo = new SamplerCreateInfo(
-			next: default,
 			flags: default,
 			magFilter: filter,
 			minFilter: filter,
