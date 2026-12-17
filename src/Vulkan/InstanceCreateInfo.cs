@@ -3,10 +3,21 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created instance.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkInstanceCreateInfo.html">VkInstanceCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct InstanceCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.InstanceCreateInfo;
@@ -23,6 +34,17 @@ public readonly struct InstanceCreateInfo : IDisposable
 	public string?[]? EnabledLayerNames => enabledLayerNames.ToArray(enabledLayerCount)?.Select(x => (string?)x).ToArray();
 	public string?[]? EnabledExtensionNames => enabledExtensionNames.ToArray(enabledExtensionCount)?.Select(x => (string?)x).ToArray();
 
+	/// <summary>
+	/// Returns up to requested number of global layer properties.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumerateInstanceLayerProperties.html">vkEnumerateInstanceLayerProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public static unsafe LayerProperties[] GetLayerProperties()
 	{
 		Result result;
@@ -36,10 +58,19 @@ public readonly struct InstanceCreateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return properties;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateInstanceLayerProperties(out uint count, ref LayerProperties pProperties);
 	}
 
+	/// <summary>
+	/// Returns up to requested number of global extension properties.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumerateInstanceExtensionProperties.html">vkEnumerateInstanceExtensionProperties</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public static unsafe ExtensionProperties[] GetExtensionProperties(string? layerName)
 	{
 		Result result;
@@ -49,22 +80,29 @@ public readonly struct InstanceCreateInfo : IDisposable
 
 		var extensions = new ExtensionProperties[count];
 
-		result = result = vkEnumerateInstanceExtensionProperties(layerName, out count, ref MemoryMarshal.GetArrayDataReference(extensions));
+		result = vkEnumerateInstanceExtensionProperties(layerName, out count, ref MemoryMarshal.GetArrayDataReference(extensions));
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return extensions;
-
-		[DllImport(VK_LIB)] static extern Result vkEnumerateInstanceExtensionProperties(string? layerName, out uint count, ref ExtensionProperties pExtensions);
 	}
 
+	/// <summary>
+	/// Create a new Vulkan instance.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateInstance.html">vkCreateInstance</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Instance CreateInstance(AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateInstance(in this, allocator?.Handle ?? default, out InstanceHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
-		return new(handle, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateInstance(in InstanceCreateInfo info, AllocationCallbacksHandle allocator, out InstanceHandle instance);
+		return new(handle, allocator) { ApiVersion = ApplicationInfo.ApiVersion };
 	}
 
 	public void Dispose()

@@ -1,5 +1,16 @@
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying a color component mapping.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkComponentMapping.html">VkComponentMapping</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct ComponentMapping
 {
 	public readonly ComponentSwizzle r;

@@ -1,48 +1,67 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Sampler : IDisposable
+/// <summary>
+/// Opaque handle to a sampler object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSampler.html">VkSampler</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Sampler : VulkanObject<Sampler>
 {
 	private readonly SamplerHandle sampler;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SamplerHandle Handle => sampler;
+	internal override SamplerHandle Handle => sampler;
+	public override ObjectType Type => ObjectType.Sampler;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.Sampler,
-				objectHandle: (ulong)(nint)sampler,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Destroy a sampler object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySampler.html">vkDestroySampler</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkDestroySampler(device.Handle, sampler, allocator?.Handle ?? default);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkDestroySampler(DeviceHandle device, SamplerHandle sampler, AllocationCallbacksHandle allocator);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroySampler(device.Handle, sampler, allocator?.Handle ?? default);
 	}
 
-	public override string ToString() => sampler.ToString();
+	internal Sampler(SamplerHandle sampler, Device device, AllocationCallbacks? allocator)
+	{
+		this.sampler = sampler;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal Sampler(SamplerHandle sampler, Device device, AllocationCallbacks? allocator) =>
-		(this.sampler, this.device, this.allocator) = (sampler, device, allocator)
-	;
+		device.Register(this);
+	}
 }

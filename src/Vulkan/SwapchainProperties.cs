@@ -55,8 +55,8 @@ public sealed class SwapchainProperties
 
 	public SwapchainProperties(PhysicalDevice physicalDevice, Surface surface)
 	{
-		this.Capabilities = surface.GetSurfaceCapabilities(physicalDevice);
-		this.formats = surface.GetSurfaceFormats(physicalDevice);
-		this.presentModes = surface.GetSurfacePresentModes(physicalDevice);
+		this.Capabilities = physicalDevice.GetSurfaceCapabilities(surface);
+		this.formats = physicalDevice.GetSurfaceFormats(surface);
+		this.presentModes = physicalDevice.GetSurfacePresentModes(surface);
 	}
 }

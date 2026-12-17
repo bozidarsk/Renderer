@@ -1,48 +1,67 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class ImageView : IDisposable
+/// <summary>
+/// Opaque handle to an image view object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkImageView.html">VkImageView</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class ImageView : VulkanObject<ImageView>
 {
 	private readonly ImageViewHandle imageView;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal ImageViewHandle Handle => imageView;
+	internal override ImageViewHandle Handle => imageView;
+	public override ObjectType Type => ObjectType.ImageView;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.ImageView,
-				objectHandle: (ulong)(nint)imageView,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Destroy an image view object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyImageView.html">vkDestroyImageView</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkDestroyImageView(device.Handle, imageView, allocator?.Handle ?? default);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkDestroyImageView(DeviceHandle device, ImageViewHandle imageView, AllocationCallbacksHandle allocator);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroyImageView(device.Handle, imageView, allocator?.Handle ?? default);
 	}
 
-	public override string ToString() => imageView.ToString();
+	internal ImageView(ImageViewHandle imageView, Device device, AllocationCallbacks? allocator)
+	{
+		this.imageView = imageView;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal ImageView(ImageViewHandle imageView, Device device, AllocationCallbacks? allocator) =>
-		(this.imageView, this.device, this.allocator) = (imageView, device, allocator)
-	;
+		device.Register(this);
+	}
 }

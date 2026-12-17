@@ -1,5 +1,20 @@
 namespace Vulkan;
 
+/// <summary>
+/// Structure describing descriptor indexing features that can be supported by an implementation.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorIndexingFeatures.html">VkPhysicalDeviceDescriptorIndexingFeatures</see></term>
+/// <description>Provided by: VK_VERSION_1_2</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorIndexingFeaturesEXT.html">VkPhysicalDeviceDescriptorIndexingFeaturesEXT</see></term>
+/// <description>Provided by: VK_EXT_descriptor_indexing</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PhysicalDeviceDescriptorIndexingFeatures
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceDescriptorIndexingFeatures;

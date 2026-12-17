@@ -1,18 +1,55 @@
 using System;
-using System.Runtime.InteropServices;
 
 using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Semaphore : IDisposable
+/// <summary>
+/// Opaque handle to a semaphore object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphore.html">VkSemaphore</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Semaphore : VulkanObject<Semaphore>
 {
 	private readonly SemaphoreHandle semaphore;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal SemaphoreHandle Handle => semaphore;
+	internal override SemaphoreHandle Handle => semaphore;
+	public override ObjectType Type => ObjectType.Semaphore;
 
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
+
+	/// <summary>
+	/// Wait for timeline semaphores on the host.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitSemaphores.html">vkWaitSemaphores</see></term>
+	/// <description>Provided by: VK_VERSION_1_2</description>
+	/// </item>
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitSemaphoresKHR.html">vkWaitSemaphoresKHR</see></term>
+	/// <description>Provided by: VK_KHR_timeline_semaphore</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Wait(ulong value)
 	{
 		using var waitInfo = new SemaphoreWaitInfo(
@@ -22,52 +59,85 @@ public sealed class Semaphore : IDisposable
 			values: [value]
 		);
 
-		Result result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
-		if (result != Result.Success) throw new VulkanException(result);
+		Result result;
 
-		[DllImport(VK_LIB)] static extern Result vkWaitSemaphores(DeviceHandle device, in SemaphoreWaitInfo waitInfo, ulong timeout);
+#if VK_VERSION_1_2_OR_GREATER
+		result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
+#elif VK_KHR_timeline_semaphore
+		result = vkWaitSemaphoresKHR(device.Handle, in waitInfo, ulong.MaxValue);
+#else
+		if (device.ApiVersion >= VK_VERSION_1_2)
+			result = vkWaitSemaphores(device.Handle, in waitInfo, ulong.MaxValue);
+		else
+			result = vkWaitSemaphoresKHR(device.Handle, in waitInfo, ulong.MaxValue);
+#endif
+		if (result != Result.Success) throw new VulkanException(result);
 	}
 
+	/// <summary>
+	/// Query the current state of a timeline semaphore.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreCounterValue.html">vkGetSemaphoreCounterValue</see></term>
+	/// <description>Provided by: VK_VERSION_1_2</description>
+	/// </item>
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreCounterValueKHR.html">vkGetSemaphoreCounterValueKHR</see></term>
+	/// <description>Provided by: VK_KHR_timeline_semaphore</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public ulong GetCounterValue()
 	{
-		Result result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out ulong value);
+		Result result;
+		ulong value;
+
+#if VK_VERSION_1_2
+		result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out value);
+#elif VK_KHR_timeline_semaphore
+		result = vkGetSemaphoreCounterValueKHR(device.Handle, semaphore, out value);
+#else
+		if (device.ApiVersion >= VK_VERSION_1_2)
+			result = vkGetSemaphoreCounterValue(device.Handle, semaphore, out value);
+		else
+			result = vkGetSemaphoreCounterValueKHR(device.Handle, semaphore, out value);
+
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return value;
-
-		[DllImport(VK_LIB)] static extern Result vkGetSemaphoreCounterValue(DeviceHandle device, SemaphoreHandle semaphore, out ulong value);
+#endif
 	}
 
-	public string Name
+	/// <summary>
+	/// Destroy a semaphore object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySemaphore.html">vkDestroySemaphore</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
+		if (IsDisposed)
+			return;
 
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.Semaphore,
-				objectHandle: (ulong)(nint)semaphore,
-				objectName: value ?? throw new ArgumentNullException()
-			);
+		base.Dispose();
+		device.Unregister(this);
 
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
-	}
-
-	public void Dispose()
-	{
 		vkDestroySemaphore(device.Handle, semaphore, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroySemaphore(DeviceHandle device, SemaphoreHandle semaphore, AllocationCallbacksHandle allocator);
 	}
 
-	public override string ToString() => semaphore.ToString();
+	internal Semaphore(SemaphoreHandle semaphore, Device device, AllocationCallbacks? allocator)
+	{
+		this.semaphore = semaphore;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal Semaphore(SemaphoreHandle semaphore, Device device, AllocationCallbacks? allocator) =>
-		(this.semaphore, this.device, this.allocator) = (semaphore, device, allocator)
-	;
+		device.Register(this);
+	}
 }

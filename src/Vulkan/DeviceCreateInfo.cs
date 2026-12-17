@@ -1,11 +1,21 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created device.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceCreateInfo.html">VkDeviceCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DeviceCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DeviceCreateInfo;
@@ -25,14 +35,23 @@ public readonly struct DeviceCreateInfo : IDisposable
 	public DeviceQueueCreateInfo[]? QueueCreateInfos => queueCreateInfos.ToArray(queueCreateInfoCount);
 	public PhysicalDeviceFeatures EnabledFeatures => (PhysicalDeviceFeaturesStruct)enabledFeatures;
 
+	/// <summary>
+	/// Create a new device instance.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDevice.html">vkCreateDevice</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Device CreateDevice(PhysicalDevice physicalDevice, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateDevice(physicalDevice.Handle, in this, allocator?.Handle ?? default, out DeviceHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
-		return new(handle, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateDevice(PhysicalDeviceHandle physicalDevice, in DeviceCreateInfo createInfo, AllocationCallbacksHandle allocator, out DeviceHandle device);
+		return new(handle, allocator) { ApiVersion = physicalDevice.ApiVersion };
 	}
 
 	public void Dispose()

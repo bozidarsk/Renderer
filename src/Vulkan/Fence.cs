@@ -2,85 +2,141 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Fence : IDisposable
+/// <summary>
+/// Opaque handle to a fence object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFence.html">VkFence</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Fence : VulkanObject<Fence>
 {
 	private readonly FenceHandle fence;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal FenceHandle Handle => fence;
+	internal override FenceHandle Handle => fence;
+	public override ObjectType Type => ObjectType.Fence;
 
-	public void Wait()
-	{
-		vkWaitForFences(device.Handle, 1, in fence, true, ulong.MaxValue);
-
-		[DllImport(VK_LIB)] static extern void vkWaitForFences(DeviceHandle device, uint fenceCount, in FenceHandle pFences, bool32 waitAll, ulong timeout);
-	}
-
-	public void Reset()
-	{
-		vkResetFences(device.Handle, 1, in fence);
-
-		[DllImport(VK_LIB)] static extern void vkResetFences(DeviceHandle device, uint fenceCount, in FenceHandle pFences);
-	}
-
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.Fence,
-				objectHandle: (ulong)(nint)fence,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Wait for one or more fences to become signaled.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitForFences.html">vkWaitForFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public void Wait()
 	{
-		vkDestroyFence(device.Handle, fence, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroyFence(DeviceHandle device, FenceHandle fence, AllocationCallbacksHandle allocator);
+		vkWaitForFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]), true, ulong.MaxValue);
 	}
 
-	public override string ToString() => fence.ToString();
+	/// <summary>
+	/// Resets one or more fence objects.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkResetFences.html">vkResetFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public void Reset()
+	{
+		vkResetFences(device.Handle, 1, ref MemoryMarshal.GetArrayDataReference([fence]));
+	}
 
-	internal Fence(FenceHandle fence, Device device, AllocationCallbacks? allocator) =>
-		(this.fence, this.device, this.allocator) = (fence, device, allocator)
-	;
+	/// <summary>
+	/// Destroy a fence object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyFence.html">vkDestroyFence</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
+	{
+		if (IsDisposed)
+			return;
+
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroyFence(device.Handle, fence, allocator?.Handle ?? default);
+	}
+
+	internal Fence(FenceHandle fence, Device device, AllocationCallbacks? allocator)
+	{
+		this.fence = fence;
+		this.device = device;
+		this.allocator = allocator;
+
+		device.Register(this);
+	}
 }
 
 public static class FenceExtensions
 {
+	/// <summary>
+	/// Wait for one or more fences to become signaled.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitForFences.html">vkWaitForFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public static void WaitAll(this Fence[] fences, Device device)
 	{
 		if (fences == null)
 			throw new ArgumentNullException();
 
 		vkWaitForFences(device.Handle, (uint)fences.Length, ref MemoryMarshal.GetArrayDataReference(fences.Select(x => x.Handle).ToArray()), true, ulong.MaxValue);
-
-		[DllImport(VK_LIB)] static extern void vkWaitForFences(DeviceHandle device, uint fenceCount, ref FenceHandle pFences, bool32 waitAll, ulong timeout);
 	}
 
+	/// <summary>
+	/// Resets one or more fence objects.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkResetFences.html">vkResetFences</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public static void ResetAll(this Fence[] fences, Device device)
 	{
 		if (fences == null)
 			throw new ArgumentNullException();
 
 		vkResetFences(device.Handle, (uint)fences.Length, ref MemoryMarshal.GetArrayDataReference(fences.Select(x => x.Handle).ToArray()));
-
-		[DllImport(VK_LIB)] static extern void vkResetFences(DeviceHandle device, uint fenceCount, ref FenceHandle pFences);
 	}
 }

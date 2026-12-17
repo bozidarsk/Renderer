@@ -2,6 +2,17 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created pipeline viewport state.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineViewportStateCreateInfo.html">VkPipelineViewportStateCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineViewportStateCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.PipelineViewportStateCreateInfo;

@@ -1,48 +1,67 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class BufferView : IDisposable
+/// <summary>
+/// Opaque handle to a buffer view object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferView.html">VkBufferView</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class BufferView : VulkanObject<BufferView>
 {
 	private readonly BufferViewHandle bufferView;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal BufferViewHandle Handle => bufferView;
+	internal override BufferViewHandle Handle => bufferView;
+	public override ObjectType Type => ObjectType.BufferView;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.BufferView,
-				objectHandle: (ulong)(nint)bufferView,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Destroy a buffer view object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyBufferView.html">vkDestroyBufferView</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkDestroyBufferView(device.Handle, bufferView, allocator?.Handle ?? default);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkDestroyBufferView(DeviceHandle device, BufferViewHandle bufferView, AllocationCallbacksHandle allocator);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroyBufferView(device.Handle, bufferView, allocator?.Handle ?? default);
 	}
 
-	public override string ToString() => bufferView.ToString();
+	internal BufferView(BufferViewHandle bufferView, Device device, AllocationCallbacks? allocator)
+	{
+		this.bufferView = bufferView;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal BufferView(BufferViewHandle bufferView, Device device, AllocationCallbacks? allocator) =>
-		(this.bufferView, this.device, this.allocator) = (bufferView, device, allocator)
-	;
+		device.Register(this);
+	}
 }

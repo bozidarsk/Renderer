@@ -2,58 +2,87 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class CommandPool : IDisposable
+/// <summary>
+/// Opaque handle to a command pool object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandPool.html">VkCommandPool</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class CommandPool : VulkanObject<CommandPool>
 {
 	private readonly CommandPoolHandle commandPool;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal CommandPoolHandle Handle => commandPool;
+	internal override CommandPoolHandle Handle => commandPool;
+	public override ObjectType Type => ObjectType.CommandPool;
 
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
+
+	/// <summary>
+	/// Free command buffers.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeCommandBuffers.html">vkFreeCommandBuffers</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void FreeCommandBuffers(params CommandBuffer[] buffers)
 	{
 		if (buffers == null)
 			throw new ArgumentNullException();
 
 		vkFreeCommandBuffers(device.Handle, commandPool, (uint)buffers.Length, ref MemoryMarshal.GetArrayDataReference(buffers.Select(x => x.Handle).ToArray()));
-
-		[DllImport(VK_LIB)] static extern void vkFreeCommandBuffers(DeviceHandle device, CommandPoolHandle commandPool, uint bufferCount, ref CommandBufferHandle pBuffers);
 	}
 
-	public string Name
+	/// <summary>
+	/// Destroy a command pool object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyCommandPool.html">vkDestroyCommandPool</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
+		if (IsDisposed)
+			return;
 
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.CommandPool,
-				objectHandle: (ulong)(nint)commandPool,
-				objectName: value ?? throw new ArgumentNullException()
-			);
+		base.Dispose();
+		device.Unregister(this);
 
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
-	}
-
-	public void Dispose()
-	{
 		vkDestroyCommandPool(device.Handle, commandPool, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroyCommandPool(DeviceHandle device, CommandPoolHandle commandPool, AllocationCallbacksHandle allocator);
 	}
 
-	public override string ToString() => commandPool.ToString();
+	internal CommandPool(CommandPoolHandle commandPool, Device device, AllocationCallbacks? allocator)
+	{
+		this.commandPool = commandPool;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal CommandPool(CommandPoolHandle commandPool, Device device, AllocationCallbacks? allocator) =>
-		(this.commandPool, this.device, this.allocator) = (commandPool, device, allocator)
-	;
+		device.Register(this);
+	}
 }

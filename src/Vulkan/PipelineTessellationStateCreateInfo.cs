@@ -1,5 +1,16 @@
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created pipeline tessellation state.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineTessellationStateCreateInfo.html">VkPipelineTessellationStateCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineTessellationStateCreateInfo
 {
 	public readonly StructureType Type = StructureType.PipelineTessellationStateCreateInfo;

@@ -1,82 +1,136 @@
 using System;
-using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class DeviceMemory : IDisposable
+/// <summary>
+/// Opaque handle to a device memory object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceMemory.html">VkDeviceMemory</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class DeviceMemory : VulkanObject<DeviceMemory>
 {
 	private readonly DeviceMemoryHandle deviceMemory;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal DeviceMemoryHandle Handle => deviceMemory;
+	internal override DeviceMemoryHandle Handle => deviceMemory;
+	public override ObjectType Type => ObjectType.DeviceMemory;
 
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
+
+	/// <summary>
+	/// Bind device memory to a buffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkBindBufferMemory.html">vkBindBufferMemory</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Bind(Buffer buffer, DeviceSize offset = default)
 	{
 		Result result = vkBindBufferMemory(device.Handle, buffer.Handle, deviceMemory, offset);
 		if (result != Result.Success) throw new VulkanException(result);
-
-		[DllImport(VK_LIB)] static extern Result vkBindBufferMemory(DeviceHandle device, BufferHandle buffer, DeviceMemoryHandle memory, DeviceSize offset);
 	}
 
+	/// <summary>
+	/// Bind device memory to an image object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkBindImageMemory.html">vkBindImageMemory</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Bind(Image image, DeviceSize offset = default)
 	{
 		Result result = vkBindImageMemory(device.Handle, image.Handle, deviceMemory, offset);
 		if (result != Result.Success) throw new VulkanException(result);
-
-		[DllImport(VK_LIB)] static extern Result vkBindImageMemory(DeviceHandle device, ImageHandle image, DeviceMemoryHandle memory, DeviceSize offset);
 	}
 
+	/// <summary>
+	/// Map a memory object into application address space.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkMapMemory.html">vkMapMemory</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public nint Map(DeviceSize size, DeviceSize offset, MemoryMapFlags flags)
 	{
 		Result result = vkMapMemory(device.Handle, deviceMemory, offset, size, flags, out nint pointer);
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return pointer;
-
-		[DllImport(VK_LIB)] static extern Result vkMapMemory(DeviceHandle device, DeviceMemoryHandle deviceMemory, DeviceSize offset, DeviceSize size, MemoryMapFlags flags, out nint pDest);
 	}
 
+	/// <summary>
+	/// Unmap a previously mapped memory object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkUnmapMemory.html">vkUnmapMemory</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public void Unmap()
 	{
 		vkUnmapMemory(device.Handle, deviceMemory);
-
-		[DllImport(VK_LIB)] static extern Result vkUnmapMemory(DeviceHandle device, DeviceMemoryHandle deviceMemory);
 	}
 
-	public string Name
+	/// <summary>
+	/// Free device memory.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeMemory.html">vkFreeMemory</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
+		if (IsDisposed)
+			return;
 
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.DeviceMemory,
-				objectHandle: (ulong)(nint)deviceMemory,
-				objectName: value ?? throw new ArgumentNullException()
-			);
+		base.Dispose();
+		device.Unregister(this);
 
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
-	}
-
-	public void Dispose()
-	{
 		vkFreeMemory(device.Handle, deviceMemory, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkFreeMemory(DeviceHandle device, DeviceMemoryHandle deviceMemory, AllocationCallbacksHandle allocator);
 	}
 
-	public override string ToString() => deviceMemory.ToString();
+	internal DeviceMemory(DeviceMemoryHandle deviceMemory, Device device, AllocationCallbacks? allocator)
+	{
+		this.deviceMemory = deviceMemory;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal DeviceMemory(DeviceMemoryHandle deviceMemory, Device device, AllocationCallbacks? allocator) =>
-		(this.deviceMemory, this.device, this.allocator) = (deviceMemory, device, allocator)
-	;
+		device.Register(this);
+	}
 }

@@ -1,48 +1,67 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Framebuffer : IDisposable
+/// <summary>
+/// Opaque handle to a framebuffer object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebuffer.html">VkFramebuffer</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Framebuffer : VulkanObject<Framebuffer>
 {
 	private readonly FramebufferHandle framebuffer;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal FramebufferHandle Handle => framebuffer;
+	internal override FramebufferHandle Handle => framebuffer;
+	public override ObjectType Type => ObjectType.Framebuffer;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.Framebuffer,
-				objectHandle: (ulong)(nint)framebuffer,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Destroy a framebuffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyFramebuffer.html">vkDestroyFramebuffer</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkDestroyFramebuffer(device.Handle, framebuffer, allocator?.Handle ?? default);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkDestroyFramebuffer(DeviceHandle device, FramebufferHandle framebuffer, AllocationCallbacksHandle allocator);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroyFramebuffer(device.Handle, framebuffer, allocator?.Handle ?? default);
 	}
 
-	public override string ToString() => framebuffer.ToString();
+	internal Framebuffer(FramebufferHandle framebuffer, Device device, AllocationCallbacks? allocator)
+	{
+		this.framebuffer = framebuffer;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal Framebuffer(FramebufferHandle framebuffer, Device device, AllocationCallbacks? allocator) =>
-		(this.framebuffer, this.device, this.allocator) = (framebuffer, device, allocator)
-	;
+		device.Register(this);
+	}
 }

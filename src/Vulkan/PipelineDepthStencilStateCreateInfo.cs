@@ -1,5 +1,16 @@
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created pipeline depth stencil state.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineDepthStencilStateCreateInfo.html">VkPipelineDepthStencilStateCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct PipelineDepthStencilStateCreateInfo
 {
 	public readonly StructureType Type = StructureType.PipelineDepthStencilStateCreateInfo;

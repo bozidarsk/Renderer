@@ -1,48 +1,67 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class PipelineLayout : IDisposable
+/// <summary>
+/// Opaque handle to a pipeline layout object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineLayout.html">VkPipelineLayout</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class PipelineLayout : VulkanObject<PipelineLayout>
 {
 	private readonly PipelineLayoutHandle pipelineLayout;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal PipelineLayoutHandle Handle => pipelineLayout;
+	internal override PipelineLayoutHandle Handle => pipelineLayout;
+	public override ObjectType Type => ObjectType.PipelineLayout;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.PipelineLayout,
-				objectHandle: (ulong)(nint)pipelineLayout,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Destroy a pipeline layout object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipelineLayout.html">vkDestroyPipelineLayout</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkDestroyPipelineLayout(device.Handle, pipelineLayout, allocator?.Handle ?? default);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkDestroyPipelineLayout(DeviceHandle device, PipelineLayoutHandle pipelineLayout, AllocationCallbacksHandle allocator);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroyPipelineLayout(device.Handle, pipelineLayout, allocator?.Handle ?? default);
 	}
 
-	public override string ToString() => pipelineLayout.ToString();
+	internal PipelineLayout(PipelineLayoutHandle pipelineLayout, Device device, AllocationCallbacks? allocator)
+	{
+		this.pipelineLayout = pipelineLayout;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal PipelineLayout(PipelineLayoutHandle pipelineLayout, Device device, AllocationCallbacks? allocator) =>
-		(this.pipelineLayout, this.device, this.allocator) = (pipelineLayout, device, allocator)
-	;
+		device.Register(this);
+	}
 }
