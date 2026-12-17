@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -18,7 +19,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SemaphoreWaitInfo : IDisposable
+public readonly struct SemaphoreWaitInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.SemaphoreWaitInfo;
 	public readonly nint Next;
@@ -30,15 +31,21 @@ public readonly struct SemaphoreWaitInfo : IDisposable
 	public Semaphore[]? Semaphores => throw new NotImplementedException(); // cannot get device and allocator params
 	public ulong[]? Values => values.ToArray(semaphoreCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		semaphores.Dispose();
 		values.Dispose();
 	}
 
-	public SemaphoreWaitInfo(nint next, SemaphoreWaitFlags flags, Semaphore[]? semaphores, ulong[]? values)
+	public SemaphoreWaitInfo(SemaphoreWaitFlags flags, Semaphore[]? semaphores, ulong[]? values)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.semaphoreCount = (uint)(semaphores?.Length ?? 0);

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DescriptorSetLayoutBindingFlagsCreateInfo : IDisposable
+public readonly struct DescriptorSetLayoutBindingFlagsCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetLayoutBindingFlagsCreateInfo;
 	public readonly nint Next;
@@ -26,17 +27,22 @@ public readonly struct DescriptorSetLayoutBindingFlagsCreateInfo : IDisposable
 
 	public DescriptorBindingFlags[]? BindingFlags => bindingFlags.ToArray(bindingCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		bindingFlags.Dispose();
 	}
 
 	public DescriptorSetLayoutBindingFlagsCreateInfo(
-		nint next,
 		DescriptorBindingFlags[]? bindingFlags
 	)
 	{
-		this.Next = next;
 		this.bindingCount = (uint)(bindingFlags?.Length ?? 0);
 		this.bindingFlags = new(bindingFlags);
 	}

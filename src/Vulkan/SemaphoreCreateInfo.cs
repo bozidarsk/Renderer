@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -13,11 +15,18 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SemaphoreCreateInfo
+public readonly struct SemaphoreCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.SemaphoreCreateInfo;
 	public readonly nint Next;
 	public readonly SemaphoreCreateFlags Flags;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new queue semaphore object.
@@ -38,5 +47,8 @@ public readonly struct SemaphoreCreateInfo
 		return new(handle, device, allocator);
 	}
 
-	public SemaphoreCreateInfo(nint next, SemaphoreCreateFlags flags) => (this.Next, this.Flags) = (next, flags);
+	public SemaphoreCreateInfo(SemaphoreCreateFlags flags)
+	{
+		this.Flags = flags;
+	}
 }

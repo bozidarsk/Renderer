@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -14,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PresentInfo : IDisposable
+public readonly struct PresentInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PresentInfoKHR;
 	public readonly nint Next;
@@ -30,6 +31,13 @@ public readonly struct PresentInfo : IDisposable
 	public uint[]? ImageIndices => imageIndices.ToArray(swapchainCount);
 	public Result[]? Results => results.ToArray(swapchainCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		waitSemaphores.Dispose();
@@ -39,7 +47,6 @@ public readonly struct PresentInfo : IDisposable
 	}
 
 	public PresentInfo(
-		nint next,
 		Semaphore[]? waitSemaphores,
 		Swapchain[]? swapchains,
 		uint[]? imageIndices,
@@ -48,8 +55,6 @@ public readonly struct PresentInfo : IDisposable
 	{
 		if (swapchains?.Length != imageIndices?.Length)
 			throw new ArgumentOutOfRangeException();
-
-		this.Next = next;
 
 		this.waitSemaphoreCount = (uint)(waitSemaphores?.Length ?? 0);
 		this.waitSemaphores = new(waitSemaphores?.Select(x => x.Handle).ToArray());

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public unsafe struct DebugUtilsLabel : IDisposable
+public unsafe struct DebugUtilsLabel : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsLabelEXT;
 	public readonly nint Next;
@@ -23,6 +24,13 @@ public unsafe struct DebugUtilsLabel : IDisposable
 	public string? LabelName => labelName;
 	public (float r, float g, float b, float a) Color => (color[0], color[1], color[2], color[3]);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public override string? ToString() => LabelName;
 
 	public void Dispose()
@@ -30,9 +38,8 @@ public unsafe struct DebugUtilsLabel : IDisposable
 		labelName.Dispose();
 	}
 
-	public DebugUtilsLabel(nint next, string? labelName, (float r, float g, float b, float a) color)
+	public DebugUtilsLabel(string? labelName, (float r, float g, float b, float a) color)
 	{
-		this.Next = next;
 		this.labelName = labelName;
 
 		(this.color[0], this.color[1], this.color[2], this.color[3]) = color;

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable
+public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineColorBlendStateCreateInfo;
 	public readonly nint Next;
@@ -27,13 +28,19 @@ public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable
 	public PipelineColorBlendAttachmentState[]? Attachments => attachments.ToArray(attachmentCount);
 	public (float r, float g, float b, float a) BlendConstants => (blendConstants[0], blendConstants[1], blendConstants[2], blendConstants[3]);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		attachments.Dispose();
 	}
 
 	public PipelineColorBlendStateCreateInfo(
-		nint next,
 		PipelineColorBlendStateCreateFlags flags,
 		bool logicOpEnable,
 		LogicOp logicOp,
@@ -41,7 +48,6 @@ public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable
 		(float r, float g, float b, float a) blendConstants
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.LogicOpEnable = logicOpEnable;
 		this.LogicOp = logicOp;

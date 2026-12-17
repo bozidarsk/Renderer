@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -16,7 +17,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DeviceCreateInfo : IDisposable
+public readonly struct DeviceCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DeviceCreateInfo;
 	public readonly nint Next;
@@ -34,6 +35,13 @@ public readonly struct DeviceCreateInfo : IDisposable
 
 	public DeviceQueueCreateInfo[]? QueueCreateInfos => queueCreateInfos.ToArray(queueCreateInfoCount);
 	public PhysicalDeviceFeatures EnabledFeatures => (PhysicalDeviceFeaturesStruct)enabledFeatures;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new device instance.
@@ -68,9 +76,8 @@ public readonly struct DeviceCreateInfo : IDisposable
 		queueCreateInfos.Dispose();
 	}
 
-	public DeviceCreateInfo(nint next, DeviceCreateFlags flags, DeviceQueueCreateInfo[]? queueCreateInfos, string?[]? enabledLayerNames, string?[]? enabledExtensionNames, PhysicalDeviceFeatures enabledFeatures)
+	public DeviceCreateInfo(DeviceCreateFlags flags, DeviceQueueCreateInfo[]? queueCreateInfos, string?[]? enabledLayerNames, string?[]? enabledExtensionNames, PhysicalDeviceFeatures enabledFeatures)
 	{
-		this.Next = next;
 		this.Flags = flags;
 
 		this.queueCreateInfoCount = (uint)(queueCreateInfos?.Length ?? 0);

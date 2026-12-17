@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,7 +13,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineDepthStencilStateCreateInfo
+public readonly struct PipelineDepthStencilStateCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineDepthStencilStateCreateInfo;
 	public readonly nint Next;
@@ -26,8 +28,14 @@ public readonly struct PipelineDepthStencilStateCreateInfo
 	public readonly float MinDepthBounds;
 	public readonly float MaxDepthBounds;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PipelineDepthStencilStateCreateInfo(
-		nint next,
 		PipelineDepthStencilStateCreateFlags flags,
 		bool depthTestEnable,
 		bool depthWriteEnable,
@@ -40,7 +48,6 @@ public readonly struct PipelineDepthStencilStateCreateInfo
 		float maxDepthBounds
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.DepthTestEnable = depthTestEnable;
 		this.DepthWriteEnable = depthWriteEnable;

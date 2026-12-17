@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,16 +13,26 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct VertexInputBindingDescription2
+public readonly struct VertexInputBindingDescription2 : IChainable
 {
 	public readonly StructureType Type = StructureType.VertexInputBindingDescription2EXT;
 	public readonly nint Next;
 	public readonly VertexInputBindingDescription Description;
 	public readonly uint Divisor;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public VertexInputBindingDescription2(
-		nint next,
 		VertexInputBindingDescription description,
 		uint divisor
-	) => (this.Next, this.Description, this.Divisor) = (next, description, divisor);
+	)
+	{
+		this.Description = description;
+		this.Divisor = divisor;
+	}
 }

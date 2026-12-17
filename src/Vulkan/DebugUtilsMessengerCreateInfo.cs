@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -13,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DebugUtilsMessengerCreateInfo
+public readonly struct DebugUtilsMessengerCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.DebugUtilsMessengerCreateInfoEXT;
 	public readonly nint Next;
@@ -22,6 +24,13 @@ public readonly struct DebugUtilsMessengerCreateInfo
 	public readonly DebugUtilsMessageType MessageType;
 	public readonly DebugUtilsMessengerCallbackEXT UserCallback;
 	public readonly nint UserData;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a debug messenger object.
@@ -43,7 +52,6 @@ public readonly struct DebugUtilsMessengerCreateInfo
 	}
 
 	public DebugUtilsMessengerCreateInfo(
-		nint next,
 		DebugUtilsMessengerCreateFlags flags,
 		DebugUtilsMessageSeverity messageSeverity,
 		DebugUtilsMessageType messageType,
@@ -51,7 +59,6 @@ public readonly struct DebugUtilsMessengerCreateInfo
 		nint userData
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.MessageSeverity = messageSeverity;
 		this.MessageType = messageType;

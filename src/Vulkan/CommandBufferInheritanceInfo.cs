@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -13,7 +14,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct CommandBufferInheritanceInfo
+public readonly struct CommandBufferInheritanceInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.CommandBufferInheritanceInfo;
 	public readonly nint Next;
@@ -27,8 +28,14 @@ public readonly struct CommandBufferInheritanceInfo
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public Framebuffer Framebuffer => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public CommandBufferInheritanceInfo(
-		nint next,
 		RenderPass renderPass,
 		uint subpass,
 		Framebuffer framebuffer,
@@ -37,7 +44,6 @@ public readonly struct CommandBufferInheritanceInfo
 		QueryPipelineStatisticFlags pipelineStatistics
 	)
 	{
-		this.Next = next;
 		this.renderPass = renderPass.Handle;
 		this.Subpass = subpass;
 		this.framebuffer = framebuffer.Handle;

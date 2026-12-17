@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -15,16 +17,22 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SemaphoreTypeCreateInfo
+public readonly struct SemaphoreTypeCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.SemaphoreTypeCreateInfo;
 	public readonly nint Next;
 	public readonly SemaphoreType SemaphoreType;
 	public readonly ulong InitialValue;
 
-	public SemaphoreTypeCreateInfo(nint next, SemaphoreType semaphoreType, ulong initialValue)
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
 	{
-		this.Next = next;
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public SemaphoreTypeCreateInfo(SemaphoreType semaphoreType, ulong initialValue)
+	{
 		this.SemaphoreType = semaphoreType;
 		this.InitialValue = initialValue;
 	}

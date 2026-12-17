@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 using static Vulkan.Functions;
 
@@ -15,7 +16,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct BufferCreateInfo : IDisposable
+public readonly struct BufferCreateInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.BufferCreateInfo;
 	public readonly nint Next;
@@ -27,6 +28,13 @@ public readonly struct BufferCreateInfo : IDisposable
 	private readonly Box<uint> queueFamilyIndices;
 
 	public uint[]? QueueFamilyIndices => queueFamilyIndices.ToArray(queueFamilyIndexCount);
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new buffer object.
@@ -53,7 +61,6 @@ public readonly struct BufferCreateInfo : IDisposable
 	}
 
 	public BufferCreateInfo(
-		nint next,
 		BufferCreateFlags flags,
 		DeviceSize size,
 		BufferUsage usage,
@@ -61,7 +68,6 @@ public readonly struct BufferCreateInfo : IDisposable
 		uint[]? queueFamilyIndices
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.Size = size;
 		this.Usage = usage;

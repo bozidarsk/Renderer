@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct DependencyInfo : IDisposable
+public readonly struct DependencyInfo : IDisposable, IChainable
 {
 	public readonly StructureType Type = StructureType.DependencyInfo;
 	public readonly nint Next;
@@ -33,6 +34,13 @@ public readonly struct DependencyInfo : IDisposable
 	public BufferMemoryBarrier2[]? BufferMemoryBarriers => bufferMemoryBarriers.ToArray(bufferMemoryBarrierCount);
 	public ImageMemoryBarrier2[]? ImageMemoryBarriers => imageMemoryBarriers.ToArray(imageMemoryBarrierCount);
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public void Dispose()
 	{
 		memoryBarriers.Dispose();
@@ -41,14 +49,12 @@ public readonly struct DependencyInfo : IDisposable
 	}
 
 	public DependencyInfo(
-		nint next,
 		DependencyFlags dependencyFlags,
 		MemoryBarrier2[]? memoryBarriers,
 		BufferMemoryBarrier2[]? bufferMemoryBarriers,
 		ImageMemoryBarrier2[]? imageMemoryBarriers
 	)
 	{
-		this.Next = next;
 		this.DependencyFlags = dependencyFlags;
 
 		this.memoryBarrierCount = (uint)(memoryBarriers?.Length ?? 0);

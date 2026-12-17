@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace Vulkan;
 
@@ -17,7 +18,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct RenderingAttachmentInfo
+public readonly struct RenderingAttachmentInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.RenderingAttachmentInfo;
 	public readonly nint Next;
@@ -33,8 +34,14 @@ public readonly struct RenderingAttachmentInfo
 	public ImageView ImageView => throw new NotImplementedException(); // cannot get allocator and device params
 	public ImageView ResolveImageView => throw new NotImplementedException(); // cannot get allocator and device params
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public RenderingAttachmentInfo(
-		nint next,
 		ImageView imageView,
 		ImageLayout imageLayout,
 		ResolveMode resolveMode,
@@ -45,7 +52,6 @@ public readonly struct RenderingAttachmentInfo
 		ClearValue clearValue
 	)
 	{
-		this.Next = next;
 		this.imageView = imageView.Handle;
 		this.ImageLayout = imageLayout;
 		this.ResolveMode = resolveMode;

@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -15,15 +17,21 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PhysicalDeviceDynamicRenderingFeatures
+public readonly struct PhysicalDeviceDynamicRenderingFeatures : IChainable
 {
 	public readonly StructureType Type = StructureType.PhysicalDeviceDynamicRenderingFeatures;
 	public readonly nint Next;
 	public readonly bool32 DynamicRendering;
 
-	public PhysicalDeviceDynamicRenderingFeatures(nint next, bool dynamicRendering)
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
 	{
-		this.Next = next;
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
+	public PhysicalDeviceDynamicRenderingFeatures(bool dynamicRendering)
+	{
 		this.DynamicRendering = dynamicRendering;
 	}
 }

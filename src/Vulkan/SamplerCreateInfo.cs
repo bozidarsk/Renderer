@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -13,7 +15,7 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct SamplerCreateInfo
+public readonly struct SamplerCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.SamplerCreateInfo;
 	public readonly nint Next;
@@ -33,6 +35,13 @@ public readonly struct SamplerCreateInfo
 	public readonly float MaxLod;
 	public readonly BorderColor BorderColor;
 	public readonly bool32 UnnormalizedCoordinates;
+
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
 
 	/// <summary>
 	/// Create a new sampler object.
@@ -54,7 +63,6 @@ public readonly struct SamplerCreateInfo
 	}
 
 	public SamplerCreateInfo(
-		nint next,
 		SamplerCreateFlags flags,
 		Filter magFilter,
 		Filter minFilter,
@@ -73,7 +81,6 @@ public readonly struct SamplerCreateInfo
 		bool unnormalizedCoordinates
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.MagFilter = magFilter;
 		this.MinFilter = minFilter;

@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vulkan;
 
 /// <summary>
@@ -11,20 +13,25 @@ namespace Vulkan;
 /// </item>
 /// </list>
 /// </remarks>
-public readonly struct PipelineTessellationStateCreateInfo
+public readonly struct PipelineTessellationStateCreateInfo : IChainable
 {
 	public readonly StructureType Type = StructureType.PipelineTessellationStateCreateInfo;
 	public readonly nint Next;
 	public readonly PipelineTessellationStateCreateFlags Flags;
 	public readonly uint PatchControlPoints;
 
+	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	{
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+
+		return ref next;
+	}
+
 	public PipelineTessellationStateCreateInfo(
-		nint next,
 		PipelineTessellationStateCreateFlags flags,
 		uint patchControlPoints
 	)
 	{
-		this.Next = next;
 		this.Flags = flags;
 		this.PatchControlPoints = patchControlPoints;
 	}
