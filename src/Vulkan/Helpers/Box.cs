@@ -5,6 +5,8 @@ using System.Runtime.InteropServices;
 
 namespace Vulkan.Helpers;
 
+#pragma warning disable CS8500
+
 internal unsafe readonly struct Box<T> : IDisposable where T : struct
 {
 	private readonly T* pointer;

@@ -1,59 +1,94 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class Buffer : IDisposable
+/// <summary>
+/// Opaque handle to a buffer object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBuffer.html">VkBuffer</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class Buffer : VulkanObject<Buffer>
 {
 	private readonly BufferHandle buffer;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal BufferHandle Handle => buffer;
+	internal override BufferHandle Handle => buffer;
+	public override ObjectType Type => ObjectType.Buffer;
 
+	private MemoryRequirements? memoryRequirements = null;
+
+	public override string? Name
+	{
+		set
+		{
+			device.SetObjectName(this, value);
+			field = value;
+		}
+		get;
+	}
+
+	/// <summary>
+	/// Returns the memory requirements for specified Vulkan object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferMemoryRequirements.html">vkGetBufferMemoryRequirements</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public MemoryRequirements MemoryRequirements
 	{
 		get
 		{
-			vkGetBufferMemoryRequirements(device.Handle, buffer, out MemoryRequirements requirements);
-			return requirements;
+			if (this.memoryRequirements != null)
+				return this.memoryRequirements.Value;
 
-			[DllImport(VK_LIB)] static extern void vkGetBufferMemoryRequirements(DeviceHandle device, BufferHandle buffer, out MemoryRequirements requirements);
+			vkGetBufferMemoryRequirements(device.Handle, buffer, out MemoryRequirements memoryRequirements);
+			this.memoryRequirements = memoryRequirements;
+
+			return memoryRequirements;
 		}
 	}
 
-	public string Name
+	/// <summary>
+	/// Destroy a buffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyBuffer.html">vkDestroyBuffer</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		set
-		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
+		if (IsDisposed)
+			return;
 
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.Buffer,
-				objectHandle: (ulong)(nint)buffer,
-				objectName: value ?? throw new ArgumentNullException()
-			);
+		base.Dispose();
+		device.Unregister(this);
 
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
-		}
-	}
-
-	public void Dispose()
-	{
 		vkDestroyBuffer(device.Handle, buffer, allocator?.Handle ?? default);
-
-		[DllImport(VK_LIB)] static extern void vkDestroyBuffer(DeviceHandle device, BufferHandle buffer, AllocationCallbacksHandle allocator);
 	}
 
-	public override string ToString() => buffer.ToString();
+	internal Buffer(BufferHandle buffer, Device device, AllocationCallbacks? allocator)
+	{
+		this.buffer = buffer;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal Buffer(BufferHandle buffer, Device device, AllocationCallbacks? allocator) =>
-		(this.buffer, this.device, this.allocator) = (buffer, device, allocator)
-	;
+		device.Register(this);
+	}
 }

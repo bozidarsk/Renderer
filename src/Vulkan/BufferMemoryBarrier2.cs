@@ -2,6 +2,21 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying a buffer memory barrier.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferMemoryBarrier2.html">VkBufferMemoryBarrier2</see></term>
+/// <description>Provided by: VK_VERSION_1_3</description>
+/// </item>
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferMemoryBarrier2KHR.html">VkBufferMemoryBarrier2KHR</see></term>
+/// <description>Provided by: VK_KHR_synchronization2</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct BufferMemoryBarrier2
 {
 	public readonly StructureType Type = StructureType.BufferMemoryBarrier2;

@@ -1,13 +1,22 @@
-#pragma warning disable CS0649
-
 using System;
 using System.Linq;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters returned to the callback.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDebugUtilsMessengerCallbackDataEXT.html">VkDebugUtilsMessengerCallbackDataEXT</see></term>
+/// <description>Provided by: VK_EXT_debug_utils</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DebugUtilsMessengerCallbackData : IDisposable
 {
-	public readonly StructureType Type = StructureType.DebugUtilsMessengerCallbackDataExt;
+	public readonly StructureType Type = StructureType.DebugUtilsMessengerCallbackDataEXT;
 	public readonly nint Next;
 	public readonly DebugUtilsMessengerCallbackDataFlags Flags;
 	private readonly cstring messageIdName;

@@ -2,6 +2,17 @@ using System;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying specialization information.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSpecializationInfo.html">VkSpecializationInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SpecializationInfo : IDisposable
 {
 	private readonly uint mapEntryCount;

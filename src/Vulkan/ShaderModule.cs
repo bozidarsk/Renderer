@@ -1,48 +1,67 @@
 using System;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class ShaderModule : IDisposable
+/// <summary>
+/// Opaque handle to a shader module object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderModule.html">VkShaderModule</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class ShaderModule : VulkanObject<ShaderModule>
 {
 	private readonly ShaderModuleHandle shaderModule;
 	private readonly Device device;
 	private readonly AllocationCallbacks? allocator;
 
-	internal ShaderModuleHandle Handle => shaderModule;
+	internal override ShaderModuleHandle Handle => shaderModule;
+	public override ObjectType Type => ObjectType.ShaderModule;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.ShaderModule,
-				objectHandle: (ulong)(nint)shaderModule,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Destroy a shader module.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyShaderModule.html">vkDestroyShaderModule</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkDestroyShaderModule(device.Handle, shaderModule, allocator?.Handle ?? default);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkDestroyShaderModule(DeviceHandle device, ShaderModuleHandle shaderModule, AllocationCallbacksHandle allocator);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkDestroyShaderModule(device.Handle, shaderModule, allocator?.Handle ?? default);
 	}
 
-	public override string ToString() => shaderModule.ToString();
+	internal ShaderModule(ShaderModuleHandle shaderModule, Device device, AllocationCallbacks? allocator)
+	{
+		this.shaderModule = shaderModule;
+		this.device = device;
+		this.allocator = allocator;
 
-	internal ShaderModule(ShaderModuleHandle shaderModule, Device device, AllocationCallbacks? allocator) =>
-		(this.shaderModule, this.device, this.allocator) = (shaderModule, device, allocator)
-	;
+		device.Register(this);
+	}
 }

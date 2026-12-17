@@ -1,9 +1,18 @@
-using System.Runtime.InteropServices;
-
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created sampler.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerCreateInfo.html">VkSamplerCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct SamplerCreateInfo
 {
 	public readonly StructureType Type = StructureType.SamplerCreateInfo;
@@ -25,14 +34,23 @@ public readonly struct SamplerCreateInfo
 	public readonly BorderColor BorderColor;
 	public readonly bool32 UnnormalizedCoordinates;
 
+	/// <summary>
+	/// Create a new sampler object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSampler.html">vkCreateSampler</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Sampler CreateSampler(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateSampler(device.Handle, in this, allocator?.Handle ?? default, out SamplerHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateSampler(DeviceHandle device, in SamplerCreateInfo createInfo, AllocationCallbacksHandle allocator, out SamplerHandle sampler);
 	}
 
 	public SamplerCreateInfo(

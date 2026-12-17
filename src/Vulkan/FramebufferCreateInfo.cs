@@ -1,11 +1,21 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created framebuffer.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebufferCreateInfo.html">VkFramebufferCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct FramebufferCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.FramebufferCreateInfo;
@@ -21,14 +31,23 @@ public readonly struct FramebufferCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public ImageView[]? Attachments => throw new NotImplementedException(); // cannot get allocator and device params
 
+	/// <summary>
+	/// Create a new framebuffer object.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateFramebuffer.html">vkCreateFramebuffer</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Framebuffer CreateFramebuffer(Device device, AllocationCallbacks? allocator)
 	{
 		Result result = vkCreateFramebuffer(device.Handle, in this, allocator?.Handle ?? default, out FramebufferHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateFramebuffer(DeviceHandle device, in FramebufferCreateInfo createInfo, AllocationCallbacksHandle allocator, out FramebufferHandle framebuffer);
 	}
 
 	public void Dispose()

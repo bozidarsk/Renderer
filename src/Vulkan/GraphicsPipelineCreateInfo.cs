@@ -1,10 +1,21 @@
 using System;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying parameters of a newly created graphics pipeline.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkGraphicsPipelineCreateInfo.html">VkGraphicsPipelineCreateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct GraphicsPipelineCreateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.GraphicsPipelineCreateInfo;
@@ -41,14 +52,23 @@ public readonly struct GraphicsPipelineCreateInfo : IDisposable
 	public RenderPass RenderPass => throw new NotImplementedException(); // cannot get allocator and device params
 	public Pipeline BasePipeline => throw new NotImplementedException(); // cannot get allocator and device params
 
+	/// <summary>
+	/// Create graphics pipelines.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateGraphicsPipelines.html">vkCreateGraphicsPipelines</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public Pipeline CreateGraphicsPipeline(Device device, AllocationCallbacks? allocator)
 	{
-		Result result = vkCreateGraphicsPipelines(device.Handle, default, 1, in this, allocator?.Handle ?? default, out PipelineHandle handle);
+		Result result = vkCreateGraphicsPipelines(device.Handle, default, 1, ref MemoryMarshal.GetArrayDataReference([this]), allocator?.Handle ?? default, out PipelineHandle handle);
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return new(handle, device, allocator);
-
-		[DllImport(VK_LIB)] static extern Result vkCreateGraphicsPipelines(DeviceHandle device, PipelineCacheHandle cache, uint count, in GraphicsPipelineCreateInfo createInfos, AllocationCallbacksHandle allocator, out PipelineHandle graphicsPipeline);
 	}
 
 	public void Dispose()

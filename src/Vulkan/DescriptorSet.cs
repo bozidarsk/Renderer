@@ -1,48 +1,68 @@
 using System;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
-public sealed class DescriptorSet : IDisposable
+/// <summary>
+/// Opaque handle to a descriptor set object.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSet.html">VkDescriptorSet</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
+public sealed class DescriptorSet : VulkanObject<DescriptorSet>
 {
 	private readonly DescriptorSetHandle descriptorSet;
 	private readonly Device device;
 	private readonly DescriptorPool descriptorPool;
 
-	internal DescriptorSetHandle Handle => descriptorSet;
+	internal override DescriptorSetHandle Handle => descriptorSet;
+	public override ObjectType Type => ObjectType.DescriptorSet;
 
-	public string Name
+	public override string? Name
 	{
 		set
 		{
-			var vkSetDebugUtilsObjectNameEXT = Marshal.GetDelegateForFunctionPointer<SetDebugUtilsObjectNameDelegate>(vkGetDeviceProcAddr(device.Handle, "vkSetDebugUtilsObjectNameEXT"));
-
-			using var nameInfo = new DebugUtilsObjectNameInfo(
-				next: default,
-				objectType: ObjectType.DescriptorSet,
-				objectHandle: (ulong)(nint)descriptorSet,
-				objectName: value ?? throw new ArgumentNullException()
-			);
-
-			Result result = vkSetDebugUtilsObjectNameEXT(device.Handle, in nameInfo);
-			if (result != Result.Success) throw new VulkanException(result);
-
-			[DllImport(VK_LIB)] static extern nint vkGetDeviceProcAddr(DeviceHandle device, string name);
+			device.SetObjectName(this, value);
+			field = value;
 		}
+		get;
 	}
 
-	public void Dispose()
+	/// <summary>
+	/// Free one or more descriptor sets.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeDescriptorSets.html">vkFreeDescriptorSets</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public override void Dispose()
 	{
-		vkFreeDescriptorSets(device.Handle, descriptorPool.Handle, 1, in descriptorSet);
+		if (IsDisposed)
+			return;
 
-		[DllImport(VK_LIB)] static extern void vkFreeDescriptorSets(DeviceHandle device, DescriptorPoolHandle descriptorPool, uint count, in DescriptorSetHandle pDescriptorSets);
+		base.Dispose();
+		device.Unregister(this);
+
+		vkFreeDescriptorSets(device.Handle, descriptorPool.Handle, 1, ref MemoryMarshal.GetArrayDataReference([descriptorSet]));
 	}
 
-	public override string ToString() => descriptorSet.ToString();
+	internal DescriptorSet(DescriptorSetHandle descriptorSet, Device device, DescriptorPool descriptorPool)
+	{
+		this.descriptorSet = descriptorSet;
+		this.device = device;
+		this.descriptorPool = descriptorPool;
 
-	internal DescriptorSet(DescriptorSetHandle descriptorSet, Device device, DescriptorPool descriptorPool) =>
-		(this.descriptorSet, this.device, this.descriptorPool) = (descriptorSet, device, descriptorPool)
-	;
+		device.Register(this);
+	}
 }

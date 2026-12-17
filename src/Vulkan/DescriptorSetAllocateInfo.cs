@@ -2,10 +2,21 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-using static Vulkan.Constants;
+using static Vulkan.Functions;
 
 namespace Vulkan;
 
+/// <summary>
+/// Structure specifying the allocation parameters for descriptor sets.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item>
+/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetAllocateInfo.html">VkDescriptorSetAllocateInfo</see></term>
+/// <description>Provided by: VK_VERSION_1_0</description>
+/// </item>
+/// </list>
+/// </remarks>
 public readonly struct DescriptorSetAllocateInfo : IDisposable
 {
 	public readonly StructureType Type = StructureType.DescriptorSetAllocateInfo;
@@ -17,6 +28,17 @@ public readonly struct DescriptorSetAllocateInfo : IDisposable
 	public DescriptorPool DescriptorPool => throw new NotImplementedException(); // cannot get allocator and device params
 	public DescriptorSetLayout[]? SetLayouts => throw new NotImplementedException(); // cannot get allocator and device params
 
+	/// <summary>
+	/// Allocate one or more descriptor sets.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkAllocateDescriptorSets.html">vkAllocateDescriptorSets</see></term>
+	/// <description>Provided by: VK_VERSION_1_0</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
 	public DescriptorSet[] CreateDescriptorSets(Device device, DescriptorPool descriptorPool)
 	{
 		var descriptorSetHandles = new DescriptorSetHandle[descriptorSetCount];
@@ -25,8 +47,6 @@ public readonly struct DescriptorSetAllocateInfo : IDisposable
 		if (result != Result.Success) throw new VulkanException(result);
 
 		return descriptorSetHandles.Select(x => new DescriptorSet(x, device, descriptorPool)).ToArray();
-
-		[DllImport(VK_LIB)] static extern Result vkAllocateDescriptorSets(DeviceHandle device, in DescriptorSetAllocateInfo createInfo, ref DescriptorSetHandle pDescriptorSets);
 	}
 
 	public void Dispose()
