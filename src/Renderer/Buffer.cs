@@ -111,7 +111,13 @@ public class Buffer : Asset
 		return deviceBuffer;
 	}
 
-	private Buffer(ulong size, BufferUsage usage, MemoryProperty memoryProperty)
+	internal Buffer(
+		ulong size,
+		BufferUsage usage,
+		MemoryProperty memoryProperty,
+		Vulkan.Buffer? buffer = null,
+		DeviceMemory? memory = null
+	)
 	{
 		if (size == 0)
 			throw new ArgumentOutOfRangeException(nameof(size), "Cannot create a zero-sized buffer.");
@@ -120,24 +126,38 @@ public class Buffer : Asset
 		this.Usage = usage;
 		this.MemoryProperty = memoryProperty;
 
-		using var createInfo = new BufferCreateInfo(
-			flags: default,
-			size: size,
-			usage: usage,
-			sharingMode: SharingMode.Concurrent,
-			queueFamilyIndices: renderer.QueueFamilyIndices
-		);
+		if (buffer == null)
+		{
+			using var createInfo = new BufferCreateInfo(
+				flags: default,
+				size: size,
+				usage: usage,
+				sharingMode: SharingMode.Concurrent,
+				queueFamilyIndices: renderer.QueueFamilyIndices
+			);
 
-		this.VkBuffer = createInfo.CreateBuffer(renderer.Device, renderer.Allocator);
+			this.VkBuffer = createInfo.CreateBuffer(renderer.Device, renderer.Allocator);
+		}
+		else
+		{
+			this.VkBuffer = buffer;
+		}
 
-		var memoryRequirements = this.VkBuffer.MemoryRequirements;
+		if (memory == null)
+		{
+			var memoryRequirements = this.VkBuffer.MemoryRequirements;
 
-		var allocateInfo = new MemoryAllocateInfo(
-			allocationSize: memoryRequirements.Size,
-			memoryTypeIndex: renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
-		);
+			var allocateInfo = new MemoryAllocateInfo(
+				allocationSize: memoryRequirements.Size,
+				memoryTypeIndex: renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
+			);
 
-		this.Memory = allocateInfo.CreateDeviceMemory(renderer.Device, renderer.Allocator);
-		this.Memory.Bind(this.VkBuffer);
+			this.Memory = allocateInfo.CreateDeviceMemory(renderer.Device, renderer.Allocator);
+			this.Memory.Bind(this.VkBuffer);
+		}
+		else
+		{
+			this.Memory = memory;
+	 	}
 	}
 }

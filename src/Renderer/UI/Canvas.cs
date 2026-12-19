@@ -55,21 +55,24 @@ public class Canvas : Panel
 			far: 1
 		);
 
+		var colorTexture = Texture.Create(Width, Height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc | ImageUsage.Sampled, aspect: ImageAspect.Color);
+		var maskTexture = Texture.Create(Width, Height, format: Format.R8G8B8A8UInt, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc, aspect: ImageAspect.Color);
+
 		camera.Projection = projection;
-		camera.Target = new(
+		camera.Target = RenderTarget.Create(
 			Width,
 			Height,
 			colorAttachments:
 			[
 				new(
-					Texture.Create(Width, Height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc | ImageUsage.Sampled, aspect: ImageAspect.Color),
+					colorTexture,
 					AttachmentLoadOp.Clear,
 					AttachmentStoreOp.Store,
 					new ClearValue(new ClearColorValue(0f, 0f, 0f, 0f)),
 					null
 				),
 				new(
-					Texture.Create(Width, Height, format: Format.R8G8B8A8UInt, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc, aspect: ImageAspect.Color),
+					maskTexture,
 					AttachmentLoadOp.Clear,
 					AttachmentStoreOp.Store,
 					new ClearValue(new ClearColorValue(0u, 0u, 0u, 0u)),
@@ -88,43 +91,43 @@ public class Canvas : Panel
 			depthAttachment: null,
 			stencilAttachment: null,
 			beginDependencies: [
-				new(
-					0,
-					PipelineStage2.None,
-					Access2.None,
-					PipelineStage2.ColorAttachmentOutput,
-					Access2.ColorAttachmentWrite,
+				new RenderTarget.TextureDependency(
+					colorTexture,
 					ImageLayout.ShaderReadOnlyOptimal,
-					ImageLayout.ColorAttachmentOptimal
-				),
-				new(
-					1,
+					ImageLayout.ColorAttachmentOptimal,
 					PipelineStage2.None,
 					Access2.None,
 					PipelineStage2.ColorAttachmentOutput,
-					Access2.ColorAttachmentWrite,
+					Access2.ColorAttachmentWrite
+				),
+				new RenderTarget.TextureDependency(
+					maskTexture,
 					ImageLayout.TransferSrcOptimal,
-					ImageLayout.ColorAttachmentOptimal
+					ImageLayout.ColorAttachmentOptimal,
+					PipelineStage2.None,
+					Access2.None,
+					PipelineStage2.ColorAttachmentOutput,
+					Access2.ColorAttachmentWrite
 				)
 			],
 			endDependencies: [
-				new(
-					0,
+				new RenderTarget.TextureDependency(
+					colorTexture,
+					ImageLayout.ColorAttachmentOptimal,
+					ImageLayout.ShaderReadOnlyOptimal,
 					PipelineStage2.ColorAttachmentOutput,
 					Access2.ColorAttachmentWrite,
 					PipelineStage2.BottomOfPipe,
-					Access2.None,
-					ImageLayout.ColorAttachmentOptimal,
-					ImageLayout.ShaderReadOnlyOptimal
+					Access2.None
 				),
-				new(
-					1,
+				new RenderTarget.TextureDependency(
+					maskTexture,
+					ImageLayout.ColorAttachmentOptimal,
+					ImageLayout.TransferSrcOptimal,
 					PipelineStage2.ColorAttachmentOutput,
 					Access2.ColorAttachmentWrite,
 					PipelineStage2.BottomOfPipe,
-					Access2.None,
-					ImageLayout.ColorAttachmentOptimal,
-					ImageLayout.TransferSrcOptimal
+					Access2.None
 				)
 			]
 		);
@@ -173,7 +176,7 @@ public class Canvas : Panel
 		canvasTexture = new SceneObject(this.Scene,
 			new Transform(),
 			new MeshFilter(Mesh.CreateAsync<CanvasVertex>(vertices, indices).Result),
-			new MeshRenderer(new Material(shaders: ["Shaders/canvas.vert.hlsl", "Shaders/canvas.frag.hlsl"], uniforms: [new("texture0", typeof(Texture))]))
+			new MeshRenderer(Material.Create(shaders: ["Shaders/canvas.vert.hlsl", "Shaders/canvas.frag.hlsl"], uniforms: [new("texture0", typeof(Texture))]))
 		)
 		{ Layer = this.TextureLayer };
 

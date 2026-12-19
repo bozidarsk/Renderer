@@ -57,20 +57,29 @@ public class ShaderProgram : Asset
 			renderer.ToBeDisposed(x);
 	}
 
-	public ShaderProgram(params string[] filenames)
+	public static ShaderProgram Create(params string[] filenames)
 	{
 		if (filenames == null)
 			throw new ArgumentNullException();
 
+		if (filenames.FirstOrDefault(x => !File.Exists(x)) is string notFound)
+			throw new FileNotFoundException($"Shader file '{notFound}' does not exist.");
+
+		return new(filenames);
+	}
+
+	internal ShaderProgram(
+		string[] filenames,
+		ShaderModule[]? modules = null,
+		PipelineShaderStageCreateInfo[]? stages = null
+	)
+	{
 		this.Shaders = new Shader[filenames.Length];
-		this.Modules = new ShaderModule[filenames.Length];
-		this.Stages = new PipelineShaderStageCreateInfo[filenames.Length];
+		this.Modules = modules ?? new ShaderModule[filenames.Length];
+		this.Stages = stages ?? new PipelineShaderStageCreateInfo[filenames.Length];
 
 		for (int i = 0; i < filenames.Length; i++)
 		{
-			if (!File.Exists(filenames[i]))
-				throw new FileNotFoundException($"Shader file '{filenames[i]}' does not exist.");
-
 			string filename = Path.GetFullPath(filenames[i]);
 
 			var query = compiledShaders.Where(x => x.File == filename);
@@ -87,22 +96,26 @@ public class ShaderProgram : Asset
 				this.Shaders[i] = query.First();
 			}
 
-			using var shaderModuleCreateInfo = new ShaderModuleCreateInfo(
-				flags: default,
-				code: this.Shaders[i].Code
-			);
+			if (modules == null)
+			{
+				using var shaderModuleCreateInfo = new ShaderModuleCreateInfo(
+					flags: default,
+					code: this.Shaders[i].Code
+				);
 
-			var module = shaderModuleCreateInfo.CreateShaderModule(renderer.Device, renderer.Allocator);
-			var stage = new PipelineShaderStageCreateInfo(
-				flags: default,
-				stage: this.Shaders[i].Stage,
-				module: module,
-				name: this.Shaders[i].EntryPoint,
-				specializationInfo: null
-			);
+				this.Modules[i] = shaderModuleCreateInfo.CreateShaderModule(renderer.Device, renderer.Allocator);
+			}
 
-			this.Modules[i] = module;
-			this.Stages[i] = stage;
+			if (stages == null)
+			{
+				var stage = new PipelineShaderStageCreateInfo(
+					flags: default,
+					stage: this.Shaders[i].Stage,
+					module: this.Modules[i],
+					name: this.Shaders[i].EntryPoint,
+					specializationInfo: null
+				);
+			}
 		}
 	}
 }

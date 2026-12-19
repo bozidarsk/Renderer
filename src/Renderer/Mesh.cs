@@ -97,7 +97,14 @@ public class Mesh : Asset
 		return await FromArraysAsync(vertices, indices);
 	}
 
-	private Mesh(Buffer vertexBuffer, int vertexCount, Type vertexType, Buffer indexBuffer, int indexCount, Type indexType)
+	internal Mesh(
+		Buffer vertexBuffer,
+		int vertexCount,
+		Type vertexType,
+		Buffer indexBuffer,
+		int indexCount,
+		Type indexType
+	)
 	{
 		this.VertexBuffer = vertexBuffer;
 		this.IndexBuffer = indexBuffer;

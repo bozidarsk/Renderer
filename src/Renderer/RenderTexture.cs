@@ -1,59 +1,91 @@
+using System;
+using System.Threading.Tasks;
+
 using Vulkan;
 
 namespace Renderer;
 
-public class RenderTexture : RenderTarget
+public class RenderTexture : Asset
 {
-	public Texture ColorTexture => ColorAttachments[0].Texture;
-	public Texture DepthTexture => DepthAttachment!.Texture;
+	public RenderTarget Target { get; }
+	public Texture ColorTexture { get; }
+	public Texture DepthTexture { get; }
 
-	public RenderTexture(int width, int height) : base(
-		width,
-		height,
-		colorAttachments: [
-			new(
-				Texture.Create(width, height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.Sampled, aspect: ImageAspect.Color),
+	protected override void Free()
+	{
+		renderer.ToBeDisposed(Target);
+		renderer.ToBeDisposed(ColorTexture);
+		renderer.ToBeDisposed(DepthTexture);
+	}
+
+	public static async Task<RenderTexture> CreateAsync(int width, int height)
+	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		var colorTexture = Texture.Create(width, height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.Sampled, aspect: ImageAspect.Color);
+		var depthTexture = Texture.Create(width, height, format: Format.D32SFloat, usage: ImageUsage.DepthStencilAttachment, aspect: ImageAspect.Depth);
+
+		var target = RenderTarget.Create(
+			width,
+			height,
+			colorAttachments: [
+				new(
+					colorTexture,
+					AttachmentLoadOp.Clear,
+					AttachmentStoreOp.Store,
+					new ClearValue(new ClearColorValue(0f, 0f, 0f, 0f)),
+					null
+				)
+			],
+			depthAttachment: new(
+				depthTexture,
 				AttachmentLoadOp.Clear,
-				AttachmentStoreOp.Store,
-				new ClearValue(new ClearColorValue(0f, 0f, 0f, 0f)),
+				AttachmentStoreOp.DontCare,
+				new ClearValue(new ClearDepthStencilValue(depth: 0, stencil: 0)),
 				null
-			)
-		],
-		depthAttachment: new(
-			Texture.Create(width, height, format: Format.D32SFloat, usage: ImageUsage.DepthStencilAttachment, aspect: ImageAspect.Depth),
-			AttachmentLoadOp.Clear,
-			AttachmentStoreOp.DontCare,
-			new(new ClearDepthStencilValue(depth: 0, stencil: 0)),
-			null
-		),
-		stencilAttachment: null,
-		beginDependencies:
-		[
-			new(
-				0,
-				PipelineStage2.None,
-				Access2.None,
-				PipelineStage2.ColorAttachmentOutput,
-				Access2.ColorAttachmentWrite,
-				ImageLayout.ShaderReadOnlyOptimal,
-				ImageLayout.ColorAttachmentOptimal
-			)
-		],
-		endDependencies:
-		[
-			new(
-				0,
-				PipelineStage2.ColorAttachmentOutput,
-				Access2.ColorAttachmentWrite,
-				PipelineStage2.BottomOfPipe,
-				Access2.None,
-				ImageLayout.ColorAttachmentOptimal,
-				ImageLayout.ShaderReadOnlyOptimal
-			)
-		]
+			),
+			stencilAttachment: null,
+			beginDependencies:
+			[
+				new RenderTarget.TextureDependency(
+					colorTexture,
+					ImageLayout.ShaderReadOnlyOptimal,
+					ImageLayout.ColorAttachmentOptimal,
+					PipelineStage2.None,
+					Access2.None,
+					PipelineStage2.ColorAttachmentOutput,
+					Access2.ColorAttachmentWrite
+				)
+			],
+			endDependencies:
+			[
+				new RenderTarget.TextureDependency(
+					colorTexture,
+					ImageLayout.ColorAttachmentOptimal,
+					ImageLayout.ShaderReadOnlyOptimal,
+					PipelineStage2.ColorAttachmentOutput,
+					Access2.ColorAttachmentWrite,
+					PipelineStage2.BottomOfPipe,
+					Access2.None
+				)
+			]
+		);
+
+		await colorTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.ShaderReadOnlyOptimal);
+		await depthTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.DepthAttachmentOptimal);
+
+		return new(target, colorTexture, depthTexture);
+	}
+
+	internal RenderTexture(
+		RenderTarget target,
+		Texture colorTexture,
+		Texture depthTexture
 	)
 	{
-		ColorTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.ShaderReadOnlyOptimal).Wait();
-		DepthTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.DepthAttachmentOptimal).Wait();
+		this.Target = target;
+		this.ColorTexture = colorTexture;
+		this.DepthTexture = depthTexture;
 	}
 }
