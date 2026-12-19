@@ -108,7 +108,7 @@ public class ShaderProgram : Asset
 
 			if (stages == null)
 			{
-				var stage = new PipelineShaderStageCreateInfo(
+				this.Stages[i] = new PipelineShaderStageCreateInfo(
 					flags: default,
 					stage: this.Shaders[i].Stage,
 					module: this.Modules[i],
