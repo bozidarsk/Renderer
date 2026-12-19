@@ -42,12 +42,12 @@ public class Material : Asset
 			if (x.DefaultValue != null && x.DefaultValue.GetType() != x.Type)
 				throw new ArgumentException("The type of the default value must be the same as the type of the uniform.");
 
-			if (!x.Type.IsValueType)
-				uniformsMap[x.Name] = null;
-			else if (x.DefaultValue != null)
+			if (x.DefaultValue != null)
 				uniformsMap[x.Name] = x.DefaultValue;
-			else
+			else if (x.Type.IsValueType)
 				uniformsMap[x.Name] = Activator.CreateInstance(x.Type);
+			else if (!x.Type.IsValueType)
+				uniformsMap[x.Name] = null;
 		}
 
 		return new(shaderProgram, uniformsMap);
