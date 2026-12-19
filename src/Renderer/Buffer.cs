@@ -86,12 +86,21 @@ public class Buffer : Asset
 		mapped = false;
 	}
 
-	public static Buffer Create(ulong size, BufferUsage usage, MemoryProperty memoryProperty) => new(size, usage, memoryProperty);
+	public static Buffer Create(ulong size, BufferUsage usage, MemoryProperty memoryProperty)
+	{
+		if (size == 0)
+			throw new ArgumentException("Cannot create a zero-sized buffer.");
+
+		return new(size, usage, memoryProperty);
+	}
 
 	public static async Task<Buffer> CreateAsync<T>(T[] data, BufferUsage usage) where T : struct
 	{
 		if (data == null)
 			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Cannot create a zero-sized buffer.");
 
 		DeviceSize size = (ulong)Marshal.SizeOf(typeof(T)) * (ulong)data.LongLength;
 
@@ -119,9 +128,6 @@ public class Buffer : Asset
 		DeviceMemory? memory = null
 	)
 	{
-		if (size == 0)
-			throw new ArgumentOutOfRangeException(nameof(size), "Cannot create a zero-sized buffer.");
-
 		this.Size = size;
 		this.Usage = usage;
 		this.MemoryProperty = memoryProperty;

@@ -100,11 +100,33 @@ public class Texture : Asset
 		);
 	}
 
-	public static Texture Create(int width, int height, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, 1, format, ImageType.TwoDimensional, usage, aspect);
-	public static Texture Create(int width, int height, int depth, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, depth, format, ImageType.ThreeDimensional, usage, aspect);
+	public static Texture Create(int width, int height, Format format, ImageUsage usage, ImageAspect aspect)
+	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		return new(width, height, 1, format, ImageType.TwoDimensional, usage, aspect);
+	}
+
+	public static Texture Create(int width, int height, int depth, Format format, ImageUsage usage, ImageAspect aspect)
+	{
+		if (width <= 0 || height <= 0 || depth <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		return new(width, height, depth, format, ImageType.ThreeDimensional, usage, aspect);
+	}
 
 	public static async Task<Texture> CreateAsync(int width, int height, uint[] data)
 	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, 1, Format.B8G8R8A8UNorm, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
@@ -118,6 +140,15 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, int depth, uint[] data)
 	{
+		if (width <= 0 || height <= 0 || depth <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, depth, Format.B8G8R8A8UNorm, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
@@ -131,6 +162,15 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, Color[] data)
 	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, 1, Format.R32G32B32A32SFloat, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
@@ -144,6 +184,15 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, int depth, Color[] data)
 	{
+		if (width <= 0 || height <= 0 || depth <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, depth, Format.R32G32B32A32SFloat, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
@@ -159,6 +208,9 @@ public class Texture : Asset
 	{
 		if (filename == null)
 			throw new ArgumentNullException();
+
+		if (!File.Exists(filename))
+			throw new FileNotFoundException($"Texture file '{filename}' does not exist.");
 
 		var extension = Path.GetExtension(filename).ToLower();
 
@@ -186,9 +238,6 @@ public class Texture : Asset
 		Sampler? sampler = null
 	)
 	{
-		if (width <= 0 || height <= 0 || depth <= 0)
-			throw new ArgumentOutOfRangeException();
-
 		this.Width = width;
 		this.Height = height;
 		this.Depth = depth;
