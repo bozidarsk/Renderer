@@ -5,20 +5,20 @@ using Vulkan;
 
 namespace Renderer;
 
-public class RenderTexture : Asset
+public class TextureRenderTarget : RenderTarget
 {
-	public RenderTarget Target { get; }
 	public Texture ColorTexture { get; }
 	public Texture DepthTexture { get; }
 
 	protected override void Free()
 	{
-		renderer.ToBeDisposed(Target);
+		base.Free();
+
 		renderer.ToBeDisposed(ColorTexture);
 		renderer.ToBeDisposed(DepthTexture);
 	}
 
-	public static async Task<RenderTexture> CreateAsync(int width, int height)
+	public static async Task<TextureRenderTarget> CreateAsync(int width, int height)
 	{
 		if (width <= 0 || height <= 0)
 			throw new ArgumentOutOfRangeException();
@@ -26,7 +26,7 @@ public class RenderTexture : Asset
 		var colorTexture = Texture.Create(width, height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.Sampled, aspect: ImageAspect.Color);
 		var depthTexture = Texture.Create(width, height, format: Format.D32SFloat, usage: ImageUsage.DepthStencilAttachment, aspect: ImageAspect.Depth);
 
-		var target = RenderTarget.Create(
+		var frame = new Frame(
 			width,
 			height,
 			colorAttachments: [
@@ -48,7 +48,7 @@ public class RenderTexture : Asset
 			stencilAttachment: null,
 			beginDependencies:
 			[
-				new RenderTarget.TextureDependency(
+				new TextureDependency(
 					colorTexture,
 					ImageLayout.ShaderReadOnlyOptimal,
 					ImageLayout.ColorAttachmentOptimal,
@@ -60,7 +60,7 @@ public class RenderTexture : Asset
 			],
 			endDependencies:
 			[
-				new RenderTarget.TextureDependency(
+				new TextureDependency(
 					colorTexture,
 					ImageLayout.ColorAttachmentOptimal,
 					ImageLayout.ShaderReadOnlyOptimal,
@@ -75,16 +75,15 @@ public class RenderTexture : Asset
 		await colorTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.ShaderReadOnlyOptimal);
 		await depthTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.DepthAttachmentOptimal);
 
-		return new(target, colorTexture, depthTexture);
+		return new(frame, colorTexture, depthTexture);
 	}
 
-	internal RenderTexture(
-		RenderTarget target,
+	internal TextureRenderTarget(
+		Frame frame,
 		Texture colorTexture,
 		Texture depthTexture
-	)
+	) : base([frame])
 	{
-		this.Target = target;
 		this.ColorTexture = colorTexture;
 		this.DepthTexture = depthTexture;
 	}

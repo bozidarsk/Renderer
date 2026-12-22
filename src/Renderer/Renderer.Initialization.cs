@@ -13,32 +13,32 @@ namespace Renderer;
 
 internal sealed partial class Renderer : IDisposable
 {
-	private readonly GLFW.Window window;
+	// private readonly GLFW.Window window;
 	private readonly AllocationCallbacks? allocator;
 
 	private List<IDisposable>[] toBeDisposed;
-	private Format swapchainImageFormat, depthFormat;
-	private Extent2D swapchainExtent;
+	// private Format swapchainImageFormat, depthFormat;
+	// private Extent2D swapchainExtent;
 
 	private uint currentFrame = 0;
-	private uint maxFrames => (uint)swapchainImageViews.Length;
+	private uint maxFrames => 5;//(uint)swapchainImageViews.Length;
 
 	private Instance instance;
 	private DebugUtilsMessenger debugUtilsMessenger;
-	private Surface surface;
+	// private Surface surface;
 	private PhysicalDevice physicalDevice;
 	private Device device;
-	private Swapchain swapchain;
-	private Image[] swapchainImages;
-	private ImageView[] swapchainImageViews;
+	// private Swapchain swapchain;
+	// private Image[] swapchainImages;
+	// private ImageView[] swapchainImageViews;
 	private PipelineLayout pipelineLayout;
 	private DescriptorSetLayout descriptorSetLayout;
 	private Buffer[] globalUniformBuffers;
-	private Image depthImage;
-	private ImageView depthImageView;
-	private DeviceMemory depthImageMemory;
+	// private Image depthImage;
+	// private ImageView depthImageView;
+	// private DeviceMemory depthImageMemory;
 
-	private Fence[] imageAvailableFence;
+	// private Fence[] imageAvailableFence;
 
 	private QueueContext graphicsQueueContext, presentationQueueContext, computeQueueContext, transferQueueContext;
 
@@ -48,7 +48,7 @@ internal sealed partial class Renderer : IDisposable
 	public Instance Instance => instance ?? throw new NullReferenceException("Instance has not been initialized.");
 	public PhysicalDevice PhysicalDevice => physicalDevice ?? throw new NullReferenceException("PhysicalDevice has not been initialized.");
 	public Device Device => device ?? throw new NullReferenceException("Device has not been initialized.");
-	public Extent2D SwapchainExtent => swapchainExtent;
+	// public Extent2D SwapchainExtent => swapchainExtent;
 
 	public uint[] QueueFamilyIndices { private set; get; }
 	public QueueContext GraphicsQueueContext => graphicsQueueContext ?? throw new NullReferenceException("GraphicsQueueContext has not been initialized.");
@@ -170,10 +170,10 @@ internal sealed partial class Renderer : IDisposable
 		debugUtilsMessenger = debugUtilsMessengerCreateInfo.CreateDebugUtilsMessanger(instance, allocator);
 	}
 
-	private void InitializeSurface()
-	{
-		surface = instance.CreateSurface(window);
-	}
+	// private void InitializeSurface()
+	// {
+	// 	surface = instance.CreateSurface(window);
+	// }
 
 	private void InitializePhysicalDevice()
 	{
@@ -221,7 +221,8 @@ internal sealed partial class Renderer : IDisposable
 		}
 
 		{
-			presentationQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => physicalDevice.IsSupported(surface, (uint)i));
+			// presentationQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => physicalDevice.IsSupported(surface, (uint)i));
+			presentationQueueFamilyIndex = graphicsQueueFamilyIndex;
 		}
 
 		{
@@ -402,70 +403,70 @@ internal sealed partial class Renderer : IDisposable
 		;
 	}
 
-	private void InitializeSwapchain()
-	{
-		(int framebufferWidth, int framebufferHeight) = window.FramebufferSize;
-
-		SwapchainProperties swapchainProperties = new(physicalDevice, surface);
-		SurfaceFormat surfaceFormat = swapchainProperties.GetSurfaceFormat(Format.R8G8B8A8SRGB, ColorSpace.SRGBNonlinearKHR);
-		PresentMode presentMode = swapchainProperties.GetPresentMode(PresentMode.MailboxKHR);
-		uint imageCount = swapchainProperties.Capabilities.MinImageCount + 1;
-
-		/*Extent2D*/
-		swapchainExtent = swapchainProperties.GetExtent(framebufferWidth, framebufferHeight);
-		swapchainImageFormat = surfaceFormat.Format;
-
-		if (swapchainProperties.Capabilities.MaxImageCount > 0 && imageCount > swapchainProperties.Capabilities.MaxImageCount)
-			imageCount = swapchainProperties.Capabilities.MaxImageCount;
-
-		using var swapchainCreateInfo = new SwapchainCreateInfo(
-			flags: default,
-			surface: surface,
-			minImageCount: imageCount,
-			imageFormat: swapchainImageFormat,
-			imageColorSpace: surfaceFormat.ColorSpace,
-			imageExtent: swapchainExtent,
-			imageArrayLayers: 1,
-			imageUsage: ImageUsage.ColorAttachment,
-			imageSharingMode: SharingMode.Concurrent,
-			queueFamilyIndices: new[] { graphicsQueueContext, presentationQueueContext, computeQueueContext, transferQueueContext }.DistinctBy(x => x.FamilyIndex).Select(x => x.FamilyIndex).ToArray(),
-			preTransform: swapchainProperties.Capabilities.CurrentTransform,
-			compositeAlpha: CompositeAlphaFlags.OpaqueKHR,
-			presentMode: presentMode,
-			clipped: true,
-			oldSwapchain: default
-		);
-
-		swapchain = swapchainCreateInfo.CreateSwapchain(device, allocator);
-	}
-
-	private void InitializeImageViews()
-	{
-		swapchainImages = swapchain.GetImages();
-		swapchainImageViews = swapchainImages
-			.Select(x =>
-				{
-					var imageViewCreateInfo = new ImageViewCreateInfo(
-						flags: default,
-						image: x,
-						viewType: ImageViewType.TwoDimensional,
-						format: swapchainImageFormat,
-						components: new(r: ComponentSwizzle.Identity, g: ComponentSwizzle.Identity, b: ComponentSwizzle.Identity, a: ComponentSwizzle.Identity),
-						subresourceRange: new(
-							aspect: ImageAspect.Color,
-							baseMipLevel: 0,
-							levelCount: 1,
-							baseArrayLayer: 0,
-							layerCount: 1
-						)
-					);
-
-					return imageViewCreateInfo.CreateImageView(device, allocator);
-				}
-			)
-			.ToArray()
-		;
-	}
+// 	private void InitializeSwapchain()
+// 	{
+// 		(int framebufferWidth, int framebufferHeight) = window.FramebufferSize;
+//
+// 		SwapchainProperties swapchainProperties = new(physicalDevice, surface);
+// 		SurfaceFormat surfaceFormat = swapchainProperties.GetSurfaceFormat(Format.R8G8B8A8SRGB, ColorSpace.SRGBNonlinearKHR);
+// 		PresentMode presentMode = swapchainProperties.GetPresentMode(PresentMode.MailboxKHR);
+// 		uint imageCount = swapchainProperties.Capabilities.MinImageCount + 1;
+//
+// 		/*Extent2D*/
+// 		swapchainExtent = swapchainProperties.GetExtent(framebufferWidth, framebufferHeight);
+// 		swapchainImageFormat = surfaceFormat.Format;
+//
+// 		if (swapchainProperties.Capabilities.MaxImageCount > 0 && imageCount > swapchainProperties.Capabilities.MaxImageCount)
+// 			imageCount = swapchainProperties.Capabilities.MaxImageCount;
+//
+// 		using var swapchainCreateInfo = new SwapchainCreateInfo(
+// 			flags: default,
+// 			surface: surface,
+// 			minImageCount: imageCount,
+// 			imageFormat: swapchainImageFormat,
+// 			imageColorSpace: surfaceFormat.ColorSpace,
+// 			imageExtent: swapchainExtent,
+// 			imageArrayLayers: 1,
+// 			imageUsage: ImageUsage.ColorAttachment,
+// 			imageSharingMode: SharingMode.Concurrent,
+// 			queueFamilyIndices: new[] { graphicsQueueContext, presentationQueueContext, computeQueueContext, transferQueueContext }.DistinctBy(x => x.FamilyIndex).Select(x => x.FamilyIndex).ToArray(),
+// 			preTransform: swapchainProperties.Capabilities.CurrentTransform,
+// 			compositeAlpha: CompositeAlphaFlags.OpaqueKHR,
+// 			presentMode: presentMode,
+// 			clipped: true,
+// 			oldSwapchain: default
+// 		);
+//
+// 		swapchain = swapchainCreateInfo.CreateSwapchain(device, allocator);
+// 	}
+//
+// 	private void InitializeImageViews()
+// 	{
+// 		swapchainImages = swapchain.GetImages();
+// 		swapchainImageViews = swapchainImages
+// 			.Select(x =>
+// 				{
+// 					var imageViewCreateInfo = new ImageViewCreateInfo(
+// 						flags: default,
+// 						image: x,
+// 						viewType: ImageViewType.TwoDimensional,
+// 						format: swapchainImageFormat,
+// 						components: new(r: ComponentSwizzle.Identity, g: ComponentSwizzle.Identity, b: ComponentSwizzle.Identity, a: ComponentSwizzle.Identity),
+// 						subresourceRange: new(
+// 							aspect: ImageAspect.Color,
+// 							baseMipLevel: 0,
+// 							levelCount: 1,
+// 							baseArrayLayer: 0,
+// 							layerCount: 1
+// 						)
+// 					);
+//
+// 					return imageViewCreateInfo.CreateImageView(device, allocator);
+// 				}
+// 			)
+// 			.ToArray()
+// 		;
+// 	}
 
 	private void InitializeDescriptorSetLayout()
 	{
@@ -536,69 +537,69 @@ internal sealed partial class Renderer : IDisposable
 		pipelineLayout = pipelineLayoutCreateInfo.CreatePipelineLayout(device, allocator);
 	}
 
-	private void InitializeDepthImage()
-	{
-		depthFormat = FindSupportedFormat(
-			[Format.D32SFloat, Format.D32SFloatS8UInt, Format.D24UNormS8UInt],
-			ImageTiling.Optimal,
-			FormatFeatures.DepthStencilAttachment
-		);
+// 	private void InitializeDepthImage()
+// 	{
+// 		depthFormat = FindSupportedFormat(
+// 			[Format.D32SFloat, Format.D32SFloatS8UInt, Format.D24UNormS8UInt],
+// 			ImageTiling.Optimal,
+// 			FormatFeatures.DepthStencilAttachment
+// 		);
+//
+// 		using var imageCreateInfo = new ImageCreateInfo(
+// 			flags: default,
+// 			imageType: ImageType.TwoDimensional,
+// 			format: depthFormat,
+// 			extent: new(swapchainExtent.Width, swapchainExtent.Height, 1),
+// 			mipLevels: 1,
+// 			arrayLayers: 1,
+// 			samples: 1,
+// 			tiling: ImageTiling.Optimal,
+// 			usage: ImageUsage.DepthStencilAttachment | ImageUsage.Sampled,
+// 			sharingMode: SharingMode.Exclusive,
+// 			queueFamilyIndices: null,
+// 			initialLayout: ImageLayout.Undefined
+// 		);
+//
+// 		depthImage = imageCreateInfo.CreateImage(device, allocator);
+//
+// 		var memoryRequirements = depthImage.MemoryRequirements;
+// 		var allocateInfo = new MemoryAllocateInfo(
+// 			allocationSize: memoryRequirements.Size,
+// 			memoryTypeIndex: FindMemoryType(memoryRequirements.MemoryType, MemoryProperty.DeviceLocal)
+// 		);
+//
+// 		depthImageMemory = allocateInfo.CreateDeviceMemory(device, allocator);
+// 		depthImageMemory.Bind(depthImage);
+//
+// 		var imageViewCreateInfo = new ImageViewCreateInfo(
+// 			flags: default,
+// 			image: depthImage,
+// 			viewType: ImageViewType.TwoDimensional,
+// 			format: depthFormat,
+// 			components: default,
+// 			subresourceRange: new(
+// 				aspect: ImageAspect.Depth,
+// 				baseMipLevel: 0,
+// 				levelCount: 1,
+// 				baseArrayLayer: 0,
+// 				layerCount: 1
+// 			)
+// 		);
+//
+// 		depthImageView = imageViewCreateInfo.CreateImageView(device, allocator);
+// 	}
 
-		using var imageCreateInfo = new ImageCreateInfo(
-			flags: default,
-			imageType: ImageType.TwoDimensional,
-			format: depthFormat,
-			extent: new(swapchainExtent.Width, swapchainExtent.Height, 1),
-			mipLevels: 1,
-			arrayLayers: 1,
-			samples: 1,
-			tiling: ImageTiling.Optimal,
-			usage: ImageUsage.DepthStencilAttachment | ImageUsage.Sampled,
-			sharingMode: SharingMode.Exclusive,
-			queueFamilyIndices: null,
-			initialLayout: ImageLayout.Undefined
-		);
-
-		depthImage = imageCreateInfo.CreateImage(device, allocator);
-
-		var memoryRequirements = depthImage.MemoryRequirements;
-		var allocateInfo = new MemoryAllocateInfo(
-			allocationSize: memoryRequirements.Size,
-			memoryTypeIndex: FindMemoryType(memoryRequirements.MemoryType, MemoryProperty.DeviceLocal)
-		);
-
-		depthImageMemory = allocateInfo.CreateDeviceMemory(device, allocator);
-		depthImageMemory.Bind(depthImage);
-
-		var imageViewCreateInfo = new ImageViewCreateInfo(
-			flags: default,
-			image: depthImage,
-			viewType: ImageViewType.TwoDimensional,
-			format: depthFormat,
-			components: default,
-			subresourceRange: new(
-				aspect: ImageAspect.Depth,
-				baseMipLevel: 0,
-				levelCount: 1,
-				baseArrayLayer: 0,
-				layerCount: 1
-			)
-		);
-
-		depthImageView = imageViewCreateInfo.CreateImageView(device, allocator);
-	}
-
-	private void InitializeSyncObjects()
-	{
-		var fenceCreateInfo = new FenceCreateInfo(
-			flags: default
-		);
-
-		imageAvailableFence = new Fence[maxFrames];
-
-		for (int i = 0; i < maxFrames; i++)
-			imageAvailableFence[i] = fenceCreateInfo.CreateFence(device, allocator);
-	}
+// 	private void InitializeSyncObjects()
+// 	{
+// 		var fenceCreateInfo = new FenceCreateInfo(
+// 			flags: default
+// 		);
+//
+// 		imageAvailableFence = new Fence[maxFrames];
+//
+// 		for (int i = 0; i < maxFrames; i++)
+// 			imageAvailableFence[i] = fenceCreateInfo.CreateFence(device, allocator);
+// 	}
 
 	public void DeviceWaitIdle() => device.WaitIdle();
 
@@ -606,33 +607,33 @@ internal sealed partial class Renderer : IDisposable
 	{
 		DeviceWaitIdle();
 
-		foreach (var x in swapchainImageViews)
-			x.Dispose();
+// 		foreach (var x in swapchainImageViews)
+// 			x.Dispose();
+//
+// 		swapchain.Dispose();
+// 		depthImageView.Dispose();
+// 		depthImageMemory.Dispose();
+// 		depthImage.Dispose();
 
-		swapchain.Dispose();
-		depthImageView.Dispose();
-		depthImageMemory.Dispose();
-		depthImage.Dispose();
-
-		InitializeSwapchain();
-		InitializeImageViews();
-		InitializeDepthImage();
+		// InitializeSwapchain();
+		// InitializeImageViews();
+		// InitializeDepthImage();
 	}
 
 	public void Initialize()
 	{
 		InitializeInstance();
 		InitializeDebugUtilsMessenger();
-		InitializeSurface();
+		// InitializeSurface();
 		InitializePhysicalDevice();
 		InitializeDevice();
-		InitializeSwapchain();
-		InitializeImageViews();
+		// InitializeSwapchain();
+		// InitializeImageViews();
 		InitializeDescriptorSetLayout();
 		InitializeGlobalUniforms();
 		InitializePipelineLayout();
-		InitializeDepthImage();
-		InitializeSyncObjects();
+		// InitializeDepthImage();
+		// InitializeSyncObjects();
 
 		toBeDisposed = new List<IDisposable>[maxFrames];
 		for (int i = 0; i < maxFrames; i++)
@@ -664,35 +665,35 @@ internal sealed partial class Renderer : IDisposable
 			list.Clear();
 		}
 
-		depthImageView.Dispose();
-		depthImage.Dispose();
-		depthImageMemory.Dispose();
+		// depthImageView.Dispose();
+		// depthImage.Dispose();
+		// depthImageMemory.Dispose();
 
-		foreach (var x in imageAvailableFence)
-			x.Dispose();
+		// foreach (var x in imageAvailableFence)
+		// 	x.Dispose();
 
 		pipelineLayout.Dispose();
 
 		foreach (var x in graphicsPipelines.Values)
 			x.Dispose();
 
-		foreach (var x in swapchainImageViews)
-			x.Dispose();
-
-		swapchain.Dispose();
+// 		foreach (var x in swapchainImageViews)
+// 			x.Dispose();
+//
+// 		swapchain.Dispose();
 
 		descriptorSetLayout.Dispose();
 
 		device.Dispose();
-		surface.Dispose();
+		// surface.Dispose();
 		debugUtilsMessenger.Dispose();
 		instance.Dispose();
 	}
 
 #pragma warning disable CS8618
-	public Renderer(GLFW.Window window, AllocationCallbacks? allocator = null)
+	public Renderer(/*GLFW.Window window, */AllocationCallbacks? allocator = null)
 	{
-		this.window = window;
+		// this.window = window;
 		this.allocator = allocator;
 
 		this.debugUtilsMessengerCallback = (DebugUtilsMessageSeverity severity, DebugUtilsMessageType type, in DebugUtilsMessengerCallbackData data, nint userData) =>

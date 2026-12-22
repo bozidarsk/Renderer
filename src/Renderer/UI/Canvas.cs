@@ -37,10 +37,12 @@ public class Canvas : Panel
 
 	private readonly Buffer maskBuffer;
 
-	public void Resize(int width, int height, float scale)
+	private Texture colorTexture, maskTexture;
+
+	public void Resize(Extent2D extent, float scale)
 	{
-		this.Width = width;
-		this.Height = height;
+		this.Width = (int)extent.Width;
+		this.Height = (int)extent.Height;
 		this.Scale = scale;
 
 		float w = Scale * (Width / 2f);
@@ -55,87 +57,89 @@ public class Canvas : Panel
 			far: 1
 		);
 
-		var colorTexture = Texture.Create(Width, Height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc | ImageUsage.Sampled, aspect: ImageAspect.Color);
-		var maskTexture = Texture.Create(Width, Height, format: Format.R8G8B8A8UInt, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc, aspect: ImageAspect.Color);
+		colorTexture = Texture.Create(Width, Height, format: Format.R8G8B8A8UNorm, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc | ImageUsage.Sampled, aspect: ImageAspect.Color);
+		maskTexture = Texture.Create(Width, Height, format: Format.R8G8B8A8UInt, usage: ImageUsage.ColorAttachment | ImageUsage.TransferSrc, aspect: ImageAspect.Color);
 
 		camera.Projection = projection;
 		camera.Target = RenderTarget.Create(
-			Width,
-			Height,
-			colorAttachments:
-			[
-				new(
-					colorTexture,
-					AttachmentLoadOp.Clear,
-					AttachmentStoreOp.Store,
-					new ClearValue(new ClearColorValue(0f, 0f, 0f, 0f)),
-					null
-				),
-				new(
-					maskTexture,
-					AttachmentLoadOp.Clear,
-					AttachmentStoreOp.Store,
-					new ClearValue(new ClearColorValue(0u, 0u, 0u, 0u)),
+			new RenderTarget.Frame(
+				Width,
+				Height,
+				colorAttachments:
+				[
 					new(
-						blendEnable: false,
-						srcColorBlendFactor: default,
-						dstColorBlendFactor: default,
-						colorBlendOp: default,
-						srcAlphaBlendFactor: default,
-						dstAlphaBlendFactor: default,
-						alphaBlendOp: default,
-						colorWriteMask: ColorComponent.R | ColorComponent.G | ColorComponent.B | ColorComponent.A
+						colorTexture,
+						AttachmentLoadOp.Clear,
+						AttachmentStoreOp.Store,
+						new ClearValue(new ClearColorValue(0f, 0f, 0f, 0f)),
+						null
+					),
+					new(
+						maskTexture,
+						AttachmentLoadOp.Clear,
+						AttachmentStoreOp.Store,
+						new ClearValue(new ClearColorValue(0u, 0u, 0u, 0u)),
+						new(
+							blendEnable: false,
+							srcColorBlendFactor: default,
+							dstColorBlendFactor: default,
+							colorBlendOp: default,
+							srcAlphaBlendFactor: default,
+							dstAlphaBlendFactor: default,
+							alphaBlendOp: default,
+							colorWriteMask: ColorComponent.R | ColorComponent.G | ColorComponent.B | ColorComponent.A
+						)
 					)
-				)
-			],
-			depthAttachment: null,
-			stencilAttachment: null,
-			beginDependencies: [
-				new RenderTarget.TextureDependency(
-					colorTexture,
-					ImageLayout.ShaderReadOnlyOptimal,
-					ImageLayout.ColorAttachmentOptimal,
-					PipelineStage2.None,
-					Access2.None,
-					PipelineStage2.ColorAttachmentOutput,
-					Access2.ColorAttachmentWrite
-				),
-				new RenderTarget.TextureDependency(
-					maskTexture,
-					ImageLayout.TransferSrcOptimal,
-					ImageLayout.ColorAttachmentOptimal,
-					PipelineStage2.None,
-					Access2.None,
-					PipelineStage2.ColorAttachmentOutput,
-					Access2.ColorAttachmentWrite
-				)
-			],
-			endDependencies: [
-				new RenderTarget.TextureDependency(
-					colorTexture,
-					ImageLayout.ColorAttachmentOptimal,
-					ImageLayout.ShaderReadOnlyOptimal,
-					PipelineStage2.ColorAttachmentOutput,
-					Access2.ColorAttachmentWrite,
-					PipelineStage2.BottomOfPipe,
-					Access2.None
-				),
-				new RenderTarget.TextureDependency(
-					maskTexture,
-					ImageLayout.ColorAttachmentOptimal,
-					ImageLayout.TransferSrcOptimal,
-					PipelineStage2.ColorAttachmentOutput,
-					Access2.ColorAttachmentWrite,
-					PipelineStage2.BottomOfPipe,
-					Access2.None
-				)
-			]
+				],
+				depthAttachment: null,
+				stencilAttachment: null,
+				beginDependencies: [
+					new RenderTarget.TextureDependency(
+						colorTexture,
+						ImageLayout.ShaderReadOnlyOptimal,
+						ImageLayout.ColorAttachmentOptimal,
+						PipelineStage2.None,
+						Access2.None,
+						PipelineStage2.ColorAttachmentOutput,
+						Access2.ColorAttachmentWrite
+					),
+					new RenderTarget.TextureDependency(
+						maskTexture,
+						ImageLayout.TransferSrcOptimal,
+						ImageLayout.ColorAttachmentOptimal,
+						PipelineStage2.None,
+						Access2.None,
+						PipelineStage2.ColorAttachmentOutput,
+						Access2.ColorAttachmentWrite
+					)
+				],
+				endDependencies: [
+					new RenderTarget.TextureDependency(
+						colorTexture,
+						ImageLayout.ColorAttachmentOptimal,
+						ImageLayout.ShaderReadOnlyOptimal,
+						PipelineStage2.ColorAttachmentOutput,
+						Access2.ColorAttachmentWrite,
+						PipelineStage2.BottomOfPipe,
+						Access2.None
+					),
+					new RenderTarget.TextureDependency(
+						maskTexture,
+						ImageLayout.ColorAttachmentOptimal,
+						ImageLayout.TransferSrcOptimal,
+						PipelineStage2.ColorAttachmentOutput,
+						Access2.ColorAttachmentWrite,
+						PipelineStage2.BottomOfPipe,
+						Access2.None
+					)
+				]
+			)
 		);
 
-		camera.Target.ColorAttachments[0].Texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.ShaderReadOnlyOptimal).Wait();
-		camera.Target.ColorAttachments[1].Texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferSrcOptimal).Wait();
+		colorTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.ShaderReadOnlyOptimal).Wait();
+		maskTexture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferSrcOptimal).Wait();
 
-		canvasTexture.GetComponent<MeshRenderer>().Material["texture0"] = camera.Target.ColorAttachments[0].Texture;
+		canvasTexture.GetComponent<MeshRenderer>().Material["texture0"] = colorTexture;
 
 		rectTransform.Rect = new(x: -(Width * Scale) / 2f, y: (Height * Scale) / 2f, width: (Width * Scale), height: (Height * Scale));
 		ComputeLayout();
@@ -145,9 +149,7 @@ public class Canvas : Panel
 	private uint SampleId((int x, int y) position) => SampleId(position.x, position.y);
 	private uint SampleId(int x, int y)
 	{
-		var texture = camera.Target!.ColorAttachments[1].Texture;
-
-		texture.CopyToAsync(maskBuffer, imageOffset: new(x: x, y: y, z: 0), imageExtent: new(width: 1, height: 1, depth: 1)).Wait();
+		maskTexture.CopyToAsync(maskBuffer, imageOffset: new(x: x, y: y, z: 0), imageExtent: new(width: 1, height: 1, depth: 1)).Wait();
 
 		var map = maskBuffer.Map<uint>();
 		var id = map[0];
@@ -163,6 +165,8 @@ public class Canvas : Panel
 		rectTransform = GetComponent<RectTransform>();
 
 		camera = new Camera(base.Scene) { Layer = this.CameraLayer };
+		colorTexture = null!;
+		maskTexture = null!;
 
 		CanvasVertex[] vertices = [
 			new() { Position = new(-1, 1, 0), UV = new(0, 0) },
@@ -180,8 +184,7 @@ public class Canvas : Panel
 		)
 		{ Layer = this.TextureLayer };
 
-		var extent = scene.Renderer.SwapchainExtent;
-		Resize((int)extent.Width, (int)extent.Height, this.Scale);
+		Resize(scene.Size, this.Scale);
 
 		this.maskBuffer = Buffer.Create(sizeof(uint), BufferUsage.TransferDst, MemoryProperty.HostVisible | MemoryProperty.HostCoherent);
 
@@ -200,7 +203,7 @@ public class Canvas : Panel
 			RaiseEvent(new(EventType.MouseButton, EventPropagationType.Tunnel, s, e, id));
 		};
 
-		this.Scene.Window.OnFramebufferSize += (s, e) => Resize(scene.Size.x, scene.Size.y, this.Scale);
+		this.Scene.Window.OnFramebufferSize += (s, e) => Resize(scene.Size, this.Scale);
 
 		AddChild(canvasTexture);
 		AddChild(camera);
