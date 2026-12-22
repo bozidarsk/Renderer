@@ -89,7 +89,7 @@ public sealed class Queue : VulkanObject<Queue>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkQueuePresentKHRKHR.html">vkQueuePresentKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkQueuePresentKHR.html">vkQueuePresentKHR</see></term>
 	/// <description>Provided by: VK_KHR_swapchain</description>
 	/// </item>
 	/// </list>

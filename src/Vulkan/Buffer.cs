@@ -24,8 +24,6 @@ public sealed class Buffer : VulkanObject<Buffer>
 	internal override BufferHandle Handle => buffer;
 	public override ObjectType Type => ObjectType.Buffer;
 
-	private MemoryRequirements? memoryRequirements = null;
-
 	public override string? Name
 	{
 		set
@@ -47,18 +45,11 @@ public sealed class Buffer : VulkanObject<Buffer>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public MemoryRequirements MemoryRequirements
+	public MemoryRequirements GetMemoryRequirements()
 	{
-		get
-		{
-			if (this.memoryRequirements != null)
-				return this.memoryRequirements.Value;
+		vkGetBufferMemoryRequirements(device.Handle, buffer, out MemoryRequirements memoryRequirements);
 
-			vkGetBufferMemoryRequirements(device.Handle, buffer, out MemoryRequirements memoryRequirements);
-			this.memoryRequirements = memoryRequirements;
-
-			return memoryRequirements;
-		}
+		return memoryRequirements;
 	}
 
 	/// <summary>
