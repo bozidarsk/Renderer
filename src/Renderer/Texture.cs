@@ -88,7 +88,7 @@ public class Texture : Asset
 			)
 		);
 
-		await Renderer.TransferQueueContext.SubmitAsync(cmd =>
+		await Renderer.GraphicsQueueContext.SubmitAsync(cmd =>
 			cmd.PipelineBarrier(
 				srcStage: sourceStage,
 				dstStage: destinationStage,
