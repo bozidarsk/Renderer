@@ -45,8 +45,6 @@ public class Scene : IDisposable
 		Renderer.DeviceWaitIdle();
 	}
 
-	public void Resize() => Renderer.Resize();
-
 	public void Dispose()
 	{
 		Renderer.Dispose();
@@ -78,8 +76,6 @@ public class Scene : IDisposable
 		Renderer.Initialize();
 
 		this.Window = new(width, height);
-		this.Window.OnFramebufferSize += (s, e) => Resize();
-
 		this.WindowRenderTarget = SurfaceRenderTarget.Create(this.Window);
 	}
 }
