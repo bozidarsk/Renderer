@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
+using static Vulkan.Constants;
 using static Vulkan.Functions;
 
 namespace Vulkan;
@@ -79,6 +80,35 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 
 			return properties;
 		}
+	}
+
+	/// <summary>
+	/// Returns properties of a physical device.
+	/// </summary>
+	/// <remarks>
+	/// <list type="bullet">
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceProperties2.html">vkGetPhysicalDeviceProperties2</see></term>
+	/// <description>Provided by: VK_VERSION_1_1</description>
+	/// </item>
+	/// <item>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceProperties2KHR.html">vkGetPhysicalDeviceProperties2KHR</see></term>
+	/// <description>Provided by: VK_KHR_get_physical_device_properties2</description>
+	/// </item>
+	/// </list>
+	/// </remarks>
+	public void GetProperties2(ref PhysicalDeviceProperties2 properties)
+	{
+#if VK_VERSION_1_1
+		vkGetPhysicalDeviceProperties2(physicalDevice, ref properties);
+#elif VK_KHR_get_physical_device_properties2
+		vkGetPhysicalDeviceProperties2KHR(physicalDevice, ref properties);
+#else
+		if (instance.ApiVersion >= VK_VERSION_1_1)
+			vkGetPhysicalDeviceProperties2(physicalDevice, ref properties);
+		else
+			vkGetPhysicalDeviceProperties2KHR(physicalDevice, ref properties);
+#endif
 	}
 
 	/// <summary>
