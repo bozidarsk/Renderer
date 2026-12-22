@@ -138,7 +138,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceSupportKHRKHR.html">vkGetPhysicalDeviceSurfaceSupportKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceSupportKHR.html">vkGetPhysicalDeviceSurfaceSupportKHR</see></term>
 	/// <description>Provided by: VK_KHR_surface</description>
 	/// </item>
 	/// </list>
@@ -157,7 +157,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfacePresentModesKHRKHR.html">vkGetPhysicalDeviceSurfacePresentModesKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfacePresentModesKHR.html">vkGetPhysicalDeviceSurfacePresentModesKHR</see></term>
 	/// <description>Provided by: VK_KHR_surface</description>
 	/// </item>
 	/// </list>
@@ -183,7 +183,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormatsKHRKHR.html">vkGetPhysicalDeviceSurfaceFormatsKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormatsKHR.html">vkGetPhysicalDeviceSurfaceFormatsKHR</see></term>
 	/// <description>Provided by: VK_KHR_surface</description>
 	/// </item>
 	/// </list>
@@ -209,7 +209,7 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilitiesKHRKHR.html">vkGetPhysicalDeviceSurfaceCapabilitiesKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilitiesKHR.html">vkGetPhysicalDeviceSurfaceCapabilitiesKHR</see></term>
 	/// <description>Provided by: VK_KHR_surface</description>
 	/// </item>
 	/// </list>

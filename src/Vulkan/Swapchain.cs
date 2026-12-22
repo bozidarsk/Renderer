@@ -43,7 +43,7 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireNextImageKHRKHR.html">vkAcquireNextImageKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireNextImageKHR.html">vkAcquireNextImageKHR</see></term>
 	/// <description>Provided by: VK_KHR_swapchain</description>
 	/// </item>
 	/// </list>
@@ -62,7 +62,7 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainImagesKHRKHR.html">vkGetSwapchainImagesKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainImagesKHR.html">vkGetSwapchainImagesKHR</see></term>
 	/// <description>Provided by: VK_KHR_swapchain</description>
 	/// </item>
 	/// </list>
@@ -84,7 +84,7 @@ public sealed class Swapchain : VulkanObject<Swapchain>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySwapchainKHRKHR.html">vkDestroySwapchainKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySwapchainKHR.html">vkDestroySwapchainKHR</see></term>
 	/// <description>Provided by: VK_KHR_swapchain</description>
 	/// </item>
 	/// </list>

@@ -55,7 +55,7 @@ public readonly struct SwapchainCreateInfo : IDisposable, IChainable
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSwapchainKHRKHR.html">vkCreateSwapchainKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSwapchainKHR.html">vkCreateSwapchainKHR</see></term>
 	/// <description>Provided by: VK_KHR_swapchain</description>
 	/// </item>
 	/// </list>
