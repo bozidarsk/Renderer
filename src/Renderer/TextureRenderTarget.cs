@@ -10,14 +10,6 @@ public class TextureRenderTarget : RenderTarget
 	public Texture ColorTexture { get; }
 	public Texture DepthTexture { get; }
 
-	protected override void Free()
-	{
-		base.Free();
-
-		Renderer.ToBeDisposed(ColorTexture);
-		Renderer.ToBeDisposed(DepthTexture);
-	}
-
 	public static async Task<TextureRenderTarget> CreateAsync(int width, int height)
 	{
 		if (width <= 0 || height <= 0)

@@ -48,7 +48,7 @@ public class ShaderProgram : Asset
 		.SelectMany(x => x).ToArray()
 	};
 
-	protected override void Free()
+	public override void Free()
 	{
 		foreach (var x in Stages)
 			Renderer.ToBeDisposed(x);

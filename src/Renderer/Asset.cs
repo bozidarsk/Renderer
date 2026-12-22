@@ -1,30 +1,22 @@
 using System;
-using System.Threading;
 
 namespace Renderer;
 
-public abstract class Asset : IDisposable
+public abstract class Asset
 {
-	private bool disposed = false;
+	private readonly WeakReference reference;
 
-	public void Dispose()
+	public abstract void Free();
+
+	protected Asset()
 	{
-		if (Interlocked.Exchange(ref disposed, true))
-			return;
-
-		Free();
-		GC.SuppressFinalize(this);
+		reference = new(this, trackResurrection: false);
+		Renderer.RegisterAsset(reference);
 	}
-
-	protected abstract void Free();
-
-	protected Asset() => Renderer.Assets.Add(new WeakReference(this, trackResurrection: true));
 
 	~Asset()
 	{
-		if (Interlocked.Exchange(ref disposed, true))
-	        return;
-
 		Free();
+		Renderer.UnregisterAsset(reference);
 	}
 }

@@ -33,10 +33,11 @@ internal static partial class Renderer
 	private static uint[] queueFamilyIndices;
 	private static QueueContext graphicsQueueContext, presentationQueueContext, computeQueueContext, transferQueueContext;
 
-	private static readonly Lock disposingLock = new();
-	private static List<IDisposable>[] toBeDisposed;
+	private static readonly Lock toBeDisposedLock = new();
+	private static HashSet<IDisposable>[] toBeDisposed;
 
-	public static readonly List<WeakReference> Assets = [];
+	private static readonly Lock assetsLock = new();
+	private static readonly HashSet<WeakReference> assets = [];
 
 	public static AllocationCallbacks? Allocator => allocator;
 	public static Instance Instance => instance ?? throw new NullReferenceException("Instance has not been initialized.");
@@ -68,8 +69,20 @@ internal static partial class Renderer
 
 	public static void ToBeDisposed(IDisposable disposable)
 	{
-		lock (disposingLock)
+		lock (toBeDisposedLock)
 			toBeDisposed[currentFrame].Add(disposable);
+	}
+
+	public static void RegisterAsset(WeakReference assetReference)
+	{
+		lock (assetsLock)
+			assets.Add(assetReference);
+	}
+
+	public static void UnregisterAsset(WeakReference assetReference)
+	{
+		lock (assetsLock)
+			assets.Remove(assetReference);
 	}
 
 	public static uint FindMemoryType(uint typeFilter, MemoryProperty properties)
@@ -465,7 +478,7 @@ internal static partial class Renderer
 		InitializeGlobalUniforms();
 		InitializePipelineLayout();
 
-		toBeDisposed = new List<IDisposable>[maxFrames];
+		toBeDisposed = new HashSet<IDisposable>[maxFrames];
 		for (int i = 0; i < maxFrames; i++)
 			toBeDisposed[i] = [];
 
@@ -475,36 +488,40 @@ internal static partial class Renderer
 	public static void Dispose()
 	{
 		if (!Interlocked.Exchange(ref isInitialized, false))
-			throw new ObjectDisposedException(null);
+			throw new InvalidOperationException("Renderer instance is not initialized.");
+
+		device.WaitIdle();
 
 		foreach (var x in new[] { graphicsQueueContext, presentationQueueContext, computeQueueContext, transferQueueContext }.DistinctBy(x => x.FamilyIndex))
 			x.Dispose();
 
-		foreach (var x in globalUniformBuffers)
-			x.Dispose();
+		lock (assetsLock)
+		{
+			foreach (var x in assets)
+				(x.Target as Asset)?.Free();
 
-		foreach (var x in Assets)
-			(x.Target as IDisposable)?.Dispose();
+			assets.Clear();
+		}
 
 		GC.Collect();
 		GC.WaitForPendingFinalizers();
-		GC.Collect();
 
-		foreach (var list in toBeDisposed)
+		lock (toBeDisposedLock)
 		{
-			foreach (var x in list)
-				x.Dispose();
+			foreach (var set in toBeDisposed)
+			{
+				foreach (var x in set)
+					x.Dispose();
 
-			list.Clear();
+				set.Clear();
+			}
 		}
-
-		pipelineLayout.Dispose();
 
 		foreach (var x in graphicsPipelines.Values)
 			x.Dispose();
 
+		pipelineLayout.Dispose();
 		descriptorSetLayout.Dispose();
-
 		device.Dispose();
 		debugUtilsMessenger.Dispose();
 		instance.Dispose();

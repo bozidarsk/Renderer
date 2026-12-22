@@ -18,7 +18,7 @@ public class Buffer : Asset
 	internal Vulkan.Buffer VkBuffer { get; }
 	internal DeviceMemory Memory { get; }
 
-	protected override void Free()
+	public override void Free()
 	{
 		if (mapped)
 			Memory.Unmap();
@@ -104,7 +104,7 @@ public class Buffer : Asset
 
 		DeviceSize size = (ulong)Marshal.SizeOf(typeof(T)) * (ulong)data.LongLength;
 
-		using var hostBuffer = new Buffer(size, BufferUsage.TransferSrc, MemoryProperty.HostVisible | MemoryProperty.HostCoherent);
+		var hostBuffer = new Buffer(size, BufferUsage.TransferSrc, MemoryProperty.HostVisible | MemoryProperty.HostCoherent);
 
 		var map = hostBuffer.Map<T>();
 		data.CopyTo(map);

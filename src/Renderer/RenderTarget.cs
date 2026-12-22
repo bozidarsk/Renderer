@@ -24,7 +24,7 @@ public class RenderTarget : Asset
 		return frame;
 	}
 
-	protected override void Free()
+	public override void Free()
 	{
 		foreach (var x in Frames)
 			Renderer.ToBeDisposed(x);

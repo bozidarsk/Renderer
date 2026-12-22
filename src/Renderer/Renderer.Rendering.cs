@@ -292,7 +292,7 @@ internal static partial class Renderer
 		cmd.CopyBuffer(stagingBuffer, buffer, [copyRegion]);
 		cmd.PipelineBarrier2(dependencyInfo);
 
-		lock (disposingLock)
+		lock (toBeDisposedLock)
 		{
 			toBeDisposed[frameIndex].Add(stagingBufferMemory);
 			toBeDisposed[frameIndex].Add(stagingBuffer);
@@ -341,7 +341,7 @@ internal static partial class Renderer
 
 			if (CreateUniformBuffer(cmd, frameIndex, material.Uniforms, out var uniformBuffer, out var uniformBufferMemory, out var uniformBufferSize))
 			{
-				lock (disposingLock)
+				lock (toBeDisposedLock)
 				{
 					toBeDisposed[frameIndex].Add(uniformBufferMemory!);
 					toBeDisposed[frameIndex].Add(uniformBuffer!);
@@ -417,7 +417,7 @@ internal static partial class Renderer
 			{
 				cmd.PushDescriptorSet(PipelineBindPoint.Graphics, pipelineLayout, textures);
 
-				lock (disposingLock)
+				lock (toBeDisposedLock)
 					foreach (var x in textures)
 						toBeDisposed[frameIndex].Add(x);
 			}
@@ -436,7 +436,7 @@ internal static partial class Renderer
 
 		uint frameIndex = currentFrame;
 
-		lock (disposingLock)
+		lock (toBeDisposedLock)
 		{
 			foreach (var x in toBeDisposed[frameIndex])
 				x.Dispose();

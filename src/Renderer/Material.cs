@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Renderer;
 
-public class Material : Asset
+public class Material
 {
 	public ShaderProgram ShaderProgram { get; }
 	public IEnumerable<object?> Uniforms => uniforms.Values;
@@ -19,11 +19,6 @@ public class Material : Asset
 
 			uniforms[name] = uniforms.ContainsKey(name) ? value : throw new ArgumentException($"Material does not have a property named '{name}'.");
 		}
-	}
-
-	protected override void Free()
-	{
-		Renderer.ToBeDisposed(ShaderProgram);
 	}
 
 	public static Material Create(string[] shaders, UniformDescription[] uniforms)

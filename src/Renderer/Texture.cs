@@ -33,7 +33,7 @@ public class Texture : Asset
 		{ ImageLayout.Undefined, (0, PipelineStage.TopOfPipe) },
 	};
 
-	protected override void Free()
+	public override void Free()
 	{
 		Renderer.ToBeDisposed(Sampler);
 		Renderer.ToBeDisposed(ImageView);
@@ -130,7 +130,7 @@ public class Texture : Asset
 		var texture = new Texture(width, height, 1, Format.B8G8R8A8UNorm, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -152,7 +152,7 @@ public class Texture : Asset
 		var texture = new Texture(width, height, depth, Format.B8G8R8A8UNorm, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -174,7 +174,7 @@ public class Texture : Asset
 		var texture = new Texture(width, height, 1, Format.R32G32B32A32SFloat, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -196,7 +196,7 @@ public class Texture : Asset
 		var texture = new Texture(width, height, depth, Format.R32G32B32A32SFloat, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);

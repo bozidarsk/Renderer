@@ -42,14 +42,11 @@ public class SurfaceRenderTarget : RenderTarget
 		return Frames[imageIndex];
 	}
 
-	protected override void Free()
+	public override void Free()
 	{
 		base.Free();
 
 		foreach (var x in imageAvailableFences)
-			Renderer.ToBeDisposed(x);
-
-		foreach (var x in depthTextures)
 			Renderer.ToBeDisposed(x);
 
 		foreach ((var _, var imageView) in swapchainImages)
