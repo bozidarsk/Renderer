@@ -34,9 +34,9 @@ public readonly struct RenderingAttachmentInfo : IChainable
 	public ImageView ImageView => throw new NotImplementedException(); // cannot get allocator and device params
 	public ImageView ResolveImageView => throw new NotImplementedException(); // cannot get allocator and device params
 
-	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	public unsafe ref T Chain<T>(ref T next) where T : struct, IChainable
 	{
-		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref next);
 
 		return ref next;
 	}

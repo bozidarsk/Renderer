@@ -31,9 +31,9 @@ public readonly struct SemaphoreWaitInfo : IDisposable, IChainable
 	public Semaphore[]? Semaphores => throw new NotImplementedException(); // cannot get device and allocator params
 	public ulong[]? Values => values.ToArray(semaphoreCount);
 
-	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	public unsafe ref T Chain<T>(ref T next) where T : struct, IChainable
 	{
-		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref next);
 
 		return ref next;
 	}

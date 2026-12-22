@@ -23,9 +23,9 @@ public readonly struct PhysicalDevicePushDescriptorProperties : IChainable
 	public readonly nint Next;
 	public readonly uint MaxPushDescriptors;
 
-	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	public unsafe ref T Chain<T>(ref T next) where T : struct, IChainable
 	{
-		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref next);
 
 		return ref next;
 	}
