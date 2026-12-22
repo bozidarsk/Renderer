@@ -135,7 +135,7 @@ public sealed class CommandBuffer : VulkanObject<CommandBuffer>
 			0,
 			(uint)buffers.Length,
 			ref MemoryMarshal.GetArrayDataReference(buffers.Select(x => x.Handle).ToArray()),
-			ref MemoryMarshal.GetArrayDataReference(buffers.Skip(1).Select(x => x.MemoryRequirements.Size).Prepend(default).ToArray())
+			ref MemoryMarshal.GetArrayDataReference(buffers.Skip(1).Select(x => x.GetMemoryRequirements().Size).Prepend(default).ToArray())
 		);
 	}
 

@@ -34,7 +34,6 @@ public sealed class Image : VulkanObject<Image>
 		get;
 	}
 
-	private MemoryRequirements? memoryRequirements = null;
 	/// <summary>
 	/// Returns the memory requirements for specified Vulkan object.
 	/// </summary>
@@ -46,18 +45,11 @@ public sealed class Image : VulkanObject<Image>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public MemoryRequirements MemoryRequirements
+	public MemoryRequirements GetMemoryRequirements()
 	{
-		get
-		{
-			if (this.memoryRequirements != null)
-				return this.memoryRequirements.Value;
+		vkGetImageMemoryRequirements(device.Handle, image, out MemoryRequirements memoryRequirements);
 
-			vkGetImageMemoryRequirements(device.Handle, image, out MemoryRequirements memoryRequirements);
-			this.memoryRequirements = memoryRequirements;
-
-			return memoryRequirements;
-		}
+		return memoryRequirements;
 	}
 
 	/// <summary>

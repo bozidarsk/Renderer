@@ -27,11 +27,6 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 
 	internal uint ApiVersion => instance.ApiVersion;
 
-	private PhysicalDeviceMemoryProperties? memoryProperties = null;
-	private PhysicalDeviceProperties? properties = null;
-	private PhysicalDeviceFeatures? features = null;
-	private QueueFamilyProperties[]? queueFamilyProperties = null;
-
 	/// <summary>
 	/// Reports memory information for the specified physical device.
 	/// </summary>
@@ -43,18 +38,11 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public PhysicalDeviceMemoryProperties MemoryProperties
+	public PhysicalDeviceMemoryProperties GetMemoryProperties()
 	{
-		get
-		{
-			if (this.memoryProperties != null)
-				return this.memoryProperties.Value;
+		vkGetPhysicalDeviceMemoryProperties(physicalDevice, out PhysicalDeviceMemoryProperties memoryProperties);
 
-			vkGetPhysicalDeviceMemoryProperties(physicalDevice, out PhysicalDeviceMemoryProperties memoryProperties);
-			this.memoryProperties = memoryProperties;
-
-			return memoryProperties;
-		}
+		return memoryProperties;
 	}
 
 	/// <summary>
@@ -68,18 +56,11 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public PhysicalDeviceProperties Properties
+	public PhysicalDeviceProperties GetProperties()
 	{
-		get
-		{
-			if (this.properties != null)
-				return this.properties.Value;
+		vkGetPhysicalDeviceProperties(physicalDevice, out PhysicalDeviceProperties properties);
 
-			vkGetPhysicalDeviceProperties(physicalDevice, out PhysicalDeviceProperties properties);
-			this.properties = properties;
-
-			return properties;
-		}
+		return properties;
 	}
 
 	/// <summary>
@@ -122,18 +103,11 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public PhysicalDeviceFeatures Features
+	public PhysicalDeviceFeatures GetFeatures()
 	{
-		get
-		{
-			if (this.features != null)
-				return this.features.Value;
+		vkGetPhysicalDeviceFeatures(physicalDevice, out PhysicalDeviceFeaturesStruct features);
 
-			vkGetPhysicalDeviceFeatures(physicalDevice, out PhysicalDeviceFeaturesStruct features);
-			this.features = features;
-
-			return features;
-		}
+		return features;
 	}
 
 	/// <summary>
@@ -147,23 +121,15 @@ public sealed class PhysicalDevice : VulkanObject<PhysicalDevice>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public unsafe QueueFamilyProperties[] QueueFamilyProperties
+	public unsafe QueueFamilyProperties[] GetQueueFamilyProperties()
 	{
-		get
-		{
-			if (this.queueFamilyProperties != null)
-				return this.queueFamilyProperties;
+		vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out uint count, ref Unsafe.AsRef<QueueFamilyProperties>(default));
 
-			vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out uint count, ref Unsafe.AsRef<QueueFamilyProperties>(default));
+		var queueFamilyProperties = new QueueFamilyProperties[count];
 
-			var queueFamilyProperties = new QueueFamilyProperties[count];
+		vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out count, ref MemoryMarshal.GetArrayDataReference(queueFamilyProperties));
 
-			vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, out count, ref MemoryMarshal.GetArrayDataReference(queueFamilyProperties));
-
-			this.queueFamilyProperties = queueFamilyProperties;
-
-			return queueFamilyProperties;
-		}
+		return queueFamilyProperties;
 	}
 
 	/// <summary>
