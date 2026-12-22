@@ -17,7 +17,7 @@ public class Scene : IDisposable
 
 	public Extent2D Size => WindowRenderTarget.Extent;
 
-	public event EventHandler<DebugUtilsMessengerEventArgs>? DebugUtilsMessageReceived;
+	public static event EventHandler<DebugUtilsMessengerEventArgs>? DebugUtilsMessageReceived;
 
 	public void Run()
 	{
@@ -72,7 +72,7 @@ public class Scene : IDisposable
 
 		Window.SetHint(Hint.ClientApi, 0);
 
-		Renderer.DebugUtilsMessageReceived += (s, e) => this.DebugUtilsMessageReceived?.Invoke(s, e);
+		Renderer.DebugUtilsMessageReceived += static (s, e) => DebugUtilsMessageReceived?.Invoke(s, e);
 		Renderer.Initialize();
 
 		this.Window = new(width, height);
