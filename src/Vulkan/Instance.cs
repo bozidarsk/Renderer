@@ -29,8 +29,6 @@ public sealed class Instance : VulkanObject<Instance>
 
 	public required uint ApiVersion { get; init; }
 
-	private PhysicalDevice[]? physicalDevices = null;
-
 	/// <summary>
 	/// Enumerates the physical devices accessible to a Vulkan instance.
 	/// </summary>
@@ -42,27 +40,19 @@ public sealed class Instance : VulkanObject<Instance>
 	/// </item>
 	/// </list>
 	/// </remarks>
-	public unsafe PhysicalDevice[] PhysicalDevices
+	public unsafe PhysicalDevice[] GetPhysicalDevices()
 	{
-		get
-		{
-			if (this.physicalDevices != null)
-				return this.physicalDevices;
+		Result result;
 
-			Result result;
+		result = vkEnumeratePhysicalDevices(instance, out uint count, ref Unsafe.AsRef<PhysicalDeviceHandle>(default));
+		if (result != Result.Success) throw new VulkanException(result);
 
-			result = vkEnumeratePhysicalDevices(instance, out uint count, ref Unsafe.AsRef<PhysicalDeviceHandle>(default));
-			if (result != Result.Success) throw new VulkanException(result);
+		var physicalDevices = new PhysicalDeviceHandle[count];
 
-			var physicalDevices = new PhysicalDeviceHandle[count];
+		result = vkEnumeratePhysicalDevices(instance, out count, ref MemoryMarshal.GetArrayDataReference(physicalDevices));
+		if (result != Result.Success) throw new VulkanException(result);
 
-			result = vkEnumeratePhysicalDevices(instance, out count, ref MemoryMarshal.GetArrayDataReference(physicalDevices));
-			if (result != Result.Success) throw new VulkanException(result);
-
-			this.physicalDevices = physicalDevices.Select(x => new PhysicalDevice(x, this)).ToArray();
-
-			return this.physicalDevices;
-		}
+		return physicalDevices.Select(x => new PhysicalDevice(x, this)).ToArray();
 	}
 
 	public Surface CreateSurface(GLFW.Window window)
