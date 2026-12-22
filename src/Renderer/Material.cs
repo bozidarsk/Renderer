@@ -23,7 +23,7 @@ public class Material : Asset
 
 	protected override void Free()
 	{
-		renderer.ToBeDisposed(ShaderProgram);
+		Renderer.ToBeDisposed(ShaderProgram);
 	}
 
 	public static Material Create(string[] shaders, UniformDescription[] uniforms)

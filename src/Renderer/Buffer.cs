@@ -23,8 +23,8 @@ public class Buffer : Asset
 		if (mapped)
 			Memory.Unmap();
 
-		renderer.ToBeDisposed(VkBuffer);
-		renderer.ToBeDisposed(Memory);
+		Renderer.ToBeDisposed(VkBuffer);
+		Renderer.ToBeDisposed(Memory);
 	}
 
 	public async Task CopyToAsync(Buffer destination, ulong? sourceOffset = null, ulong? destinationOffset = null, ulong? size = null)
@@ -38,7 +38,7 @@ public class Buffer : Asset
 			size: size ?? this.Size
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBuffer(this.VkBuffer, destination.VkBuffer, region));
+		await Renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBuffer(this.VkBuffer, destination.VkBuffer, region));
 	}
 
 	public async Task CopyToAsync(Texture destination, ulong? bufferOffset = null, Offset3D? imageOffset = null, Extent3D? imageExtent = null)
@@ -60,7 +60,7 @@ public class Buffer : Asset
 			imageExtent: imageExtent ?? new(width: (uint)destination.Width, height: (uint)destination.Height, depth: (uint)destination.Depth)
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBufferToImage(this.VkBuffer, destination.Image, ImageLayout.TransferDstOptimal, region));
+		await Renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBufferToImage(this.VkBuffer, destination.Image, ImageLayout.TransferDstOptimal, region));
 	}
 
 	public unsafe Span<T> Map<T>() where T : struct
@@ -112,9 +112,6 @@ public class Buffer : Asset
 
 		var deviceBuffer = new Buffer(size, BufferUsage.TransferDst | usage, MemoryProperty.DeviceLocal);
 
-		if (hostBuffer.renderer != deviceBuffer.renderer)
-			throw new InvalidOperationException();
-
 		await hostBuffer.CopyToAsync(deviceBuffer);
 
 		return deviceBuffer;
@@ -139,10 +136,10 @@ public class Buffer : Asset
 				size: size,
 				usage: usage,
 				sharingMode: SharingMode.Concurrent,
-				queueFamilyIndices: renderer.QueueFamilyIndices
+				queueFamilyIndices: Renderer.QueueFamilyIndices
 			);
 
-			this.VkBuffer = createInfo.CreateBuffer(renderer.Device, renderer.Allocator);
+			this.VkBuffer = createInfo.CreateBuffer(Renderer.Device, Renderer.Allocator);
 		}
 		else
 		{
@@ -155,10 +152,10 @@ public class Buffer : Asset
 
 			var allocateInfo = new MemoryAllocateInfo(
 				allocationSize: memoryRequirements.Size,
-				memoryTypeIndex: renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
+				memoryTypeIndex: Renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
 			);
 
-			this.Memory = allocateInfo.CreateDeviceMemory(renderer.Device, renderer.Allocator);
+			this.Memory = allocateInfo.CreateDeviceMemory(Renderer.Device, Renderer.Allocator);
 			this.Memory.Bind(this.VkBuffer);
 		}
 		else

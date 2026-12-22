@@ -21,7 +21,7 @@ public class SurfaceRenderTarget : RenderTarget
 
 	private static readonly Dictionary<GLFW.Window, SurfaceRenderTarget> glfwWindows = [];
 
-	internal override void Present() => renderer.PresentationQueueContext.Present(swapchains: [swapchain], imageIndices: [imageIndex]);
+	internal override void Present() => Renderer.PresentationQueueContext.Present(swapchains: [swapchain], imageIndices: [imageIndex]);
 
 	internal override async Task<Frame> GetNextFrameAsync()
 	{
@@ -47,34 +47,34 @@ public class SurfaceRenderTarget : RenderTarget
 		base.Free();
 
 		foreach (var x in imageAvailableFences)
-			renderer.ToBeDisposed(x);
+			Renderer.ToBeDisposed(x);
 
 		foreach (var x in depthTextures)
-			renderer.ToBeDisposed(x);
+			Renderer.ToBeDisposed(x);
 
 		foreach ((var _, var imageView) in swapchainImages)
-			renderer.ToBeDisposed(imageView);
+			Renderer.ToBeDisposed(imageView);
 
-		renderer.ToBeDisposed(swapchain);
-		renderer.ToBeDisposed(surface);
+		Renderer.ToBeDisposed(swapchain);
+		Renderer.ToBeDisposed(surface);
 	}
 
 	private void Resize(int width, int height)
 	{
 		foreach (var x in Frames)
-			renderer.ToBeDisposed(x);
+			Renderer.ToBeDisposed(x);
 
 		if (imageAvailableFences != null)
 			foreach (var x in imageAvailableFences)
-				renderer.ToBeDisposed(x);
+				Renderer.ToBeDisposed(x);
 
 		if (swapchainImages != null)
 			foreach ((var _, var imageView) in swapchainImages)
-				renderer.ToBeDisposed(imageView);
+				Renderer.ToBeDisposed(imageView);
 
 		swapchain?.Dispose();
 
-		SwapchainProperties swapchainProperties = new(renderer.PhysicalDevice, surface);
+		SwapchainProperties swapchainProperties = new(Renderer.PhysicalDevice, surface);
 		SurfaceFormat surfaceFormat = swapchainProperties.GetSurfaceFormat(Format.R8G8B8A8SRGB, ColorSpace.SRGBNonlinearKHR);
 		var swapchainImageExtent = swapchainProperties.GetExtent(width, height);
 		var swapchainImageFormat = surfaceFormat.Format;
@@ -97,7 +97,7 @@ public class SurfaceRenderTarget : RenderTarget
 			imageArrayLayers: 1,
 			imageUsage: ImageUsage.ColorAttachment,
 			imageSharingMode: SharingMode.Concurrent,
-			queueFamilyIndices: renderer.QueueFamilyIndices,
+			queueFamilyIndices: Renderer.QueueFamilyIndices,
 			preTransform: swapchainProperties.Capabilities.CurrentTransform,
 			compositeAlpha: CompositeAlphaFlags.OpaqueKHR,
 			presentMode: presentMode,
@@ -105,7 +105,7 @@ public class SurfaceRenderTarget : RenderTarget
 			oldSwapchain: default
 		);
 
-		swapchain = swapchainCreateInfo.CreateSwapchain(renderer.Device, renderer.Allocator);
+		swapchain = swapchainCreateInfo.CreateSwapchain(Renderer.Device, Renderer.Allocator);
 
 		var images = swapchain.GetImages();
 		var imageViews = images
@@ -126,7 +126,7 @@ public class SurfaceRenderTarget : RenderTarget
 						)
 					);
 
-					return imageViewCreateInfo.CreateImageView(renderer.Device, renderer.Allocator);
+					return imageViewCreateInfo.CreateImageView(Renderer.Device, Renderer.Allocator);
 				}
 			)
 			.ToArray()
@@ -138,7 +138,7 @@ public class SurfaceRenderTarget : RenderTarget
 			.ToArray()
 		;
 
-		var depthFormat = renderer.FindSupportedFormat(
+		var depthFormat = Renderer.FindSupportedFormat(
 			[Format.D32SFloat, Format.D32SFloatS8UInt, Format.D24UNormS8UInt],
 			ImageTiling.Optimal,
 			FormatFeatures.DepthStencilAttachment
@@ -222,7 +222,7 @@ public class SurfaceRenderTarget : RenderTarget
 		imageAvailableFences = new Fence[Frames.Length];
 
 		for (int i = 0; i < Frames.Length; i++)
-			imageAvailableFences[i] = fenceCreateInfo.CreateFence(renderer.Device, renderer.Allocator);
+			imageAvailableFences[i] = fenceCreateInfo.CreateFence(Renderer.Device, Renderer.Allocator);
 	}
 
 	// overloads here for other surface types (wayland, x11, sdl, ...)
@@ -232,7 +232,7 @@ public class SurfaceRenderTarget : RenderTarget
 		{
 			(int width, int height) = window.FramebufferSize;
 
-			target = new(renderer => renderer.Instance.CreateSurface(window));
+			target = new(Renderer.Instance.CreateSurface(window));
 			target.Resize(width, height);
 
 			window.OnFramebufferSize += (s, e) => target.Resize(e.Width, e.Height);
@@ -241,9 +241,9 @@ public class SurfaceRenderTarget : RenderTarget
 		return target;
 	}
 
-	internal SurfaceRenderTarget(Func<Renderer, Surface> createSurface) : base([])
+	internal SurfaceRenderTarget(Surface surface) : base([])
 	{
-		this.surface = createSurface(renderer);
+		this.surface = surface;
 
 		this.swapchain = null!;
 		this.swapchainImages = null!;

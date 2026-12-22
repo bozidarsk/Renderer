@@ -13,8 +13,6 @@ public class Scene : IDisposable
 	public GLFW.Window Window { get; }
 	public SurfaceRenderTarget WindowRenderTarget { get; }
 
-	internal Renderer Renderer { get; }
-
 	public SceneObject? Root { set; get; } = null;
 
 	public Extent2D Size => WindowRenderTarget.Extent;
@@ -44,14 +42,14 @@ public class Scene : IDisposable
 				camera.Render(renderable.Where(x => (x.Layer & camera.Layer) != 0));
 		}
 
-		this.Renderer.DeviceWaitIdle();
+		Renderer.DeviceWaitIdle();
 	}
 
 	public void Resize() => Renderer.Resize();
 
 	public void Dispose()
 	{
-		this.Renderer.Dispose();
+		Renderer.Dispose();
 		this.Window.Dispose();
 		GLFW.Program.Terminate();
 	}
@@ -76,9 +74,8 @@ public class Scene : IDisposable
 
 		Window.SetHint(Hint.ClientApi, 0);
 
-		this.Renderer = new();
-		this.Renderer.DebugUtilsMessageReceived += (s, e) => this.DebugUtilsMessageReceived?.Invoke(s, e);
-		this.Renderer.Initialize();
+		Renderer.DebugUtilsMessageReceived += (s, e) => this.DebugUtilsMessageReceived?.Invoke(s, e);
+		Renderer.Initialize();
 
 		this.Window = new(width, height);
 		this.Window.OnFramebufferSize += (s, e) => Resize();

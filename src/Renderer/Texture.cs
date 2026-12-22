@@ -35,10 +35,10 @@ public class Texture : Asset
 
 	protected override void Free()
 	{
-		renderer.ToBeDisposed(Sampler);
-		renderer.ToBeDisposed(ImageView);
-		renderer.ToBeDisposed(Image);
-		renderer.ToBeDisposed(ImageMemory);
+		Renderer.ToBeDisposed(Sampler);
+		Renderer.ToBeDisposed(ImageView);
+		Renderer.ToBeDisposed(Image);
+		Renderer.ToBeDisposed(ImageMemory);
 	}
 
 	public async Task CopyToAsync(Buffer destination, ulong? bufferOffset = null, Offset3D? imageOffset = null, Extent3D? imageExtent = null)
@@ -60,7 +60,7 @@ public class Texture : Asset
 			imageExtent: imageExtent ?? new(width: (uint)this.Width, height: (uint)this.Height, depth: (uint)this.Depth)
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyImageToBuffer(this.Image, destination.VkBuffer, ImageLayout.TransferSrcOptimal, region));
+		await Renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyImageToBuffer(this.Image, destination.VkBuffer, ImageLayout.TransferSrcOptimal, region));
 	}
 
 	public async Task TransitionLayout(ImageLayout from, ImageLayout to)
@@ -88,7 +88,7 @@ public class Texture : Asset
 			)
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd =>
+		await Renderer.TransferQueueContext.SubmitAsync(cmd =>
 			cmd.PipelineBarrier(
 				srcStage: sourceStage,
 				dstStage: destinationStage,
@@ -259,11 +259,11 @@ public class Texture : Asset
 				tiling: ImageTiling.Optimal,
 				usage: usage,
 				sharingMode: SharingMode.Concurrent,
-				queueFamilyIndices: renderer.QueueFamilyIndices,
+				queueFamilyIndices: Renderer.QueueFamilyIndices,
 				initialLayout: ImageLayout.Undefined
 			);
 
-			this.Image = imageCreateInfo.CreateImage(renderer.Device, renderer.Allocator);
+			this.Image = imageCreateInfo.CreateImage(Renderer.Device, Renderer.Allocator);
 		}
 		else
 		{
@@ -275,10 +275,10 @@ public class Texture : Asset
 			var mem = this.Image.MemoryRequirements;
 			var imageMemoryAllocateInfo = new MemoryAllocateInfo(
 				allocationSize: mem.Size,
-				memoryTypeIndex: renderer.FindMemoryType(mem.MemoryType, MemoryProperty.DeviceLocal)
+				memoryTypeIndex: Renderer.FindMemoryType(mem.MemoryType, MemoryProperty.DeviceLocal)
 			);
 
-			this.ImageMemory = imageMemoryAllocateInfo.CreateDeviceMemory(renderer.Device, renderer.Allocator);
+			this.ImageMemory = imageMemoryAllocateInfo.CreateDeviceMemory(Renderer.Device, Renderer.Allocator);
 			this.ImageMemory.Bind(this.Image);
 		}
 		else
@@ -309,7 +309,7 @@ public class Texture : Asset
 				)
 			);
 
-			this.ImageView = imageViewCreateInfo.CreateImageView(renderer.Device, renderer.Allocator);
+			this.ImageView = imageViewCreateInfo.CreateImageView(Renderer.Device, Renderer.Allocator);
 		}
 		else
 		{
@@ -318,7 +318,7 @@ public class Texture : Asset
 
 		if (sampler == null)
 		{
-			var filter = ((renderer.PhysicalDevice.GetFormatProperties(this.Format).OptimalTilingFeatures & FormatFeatures.SampledImageFilterLinear) != 0) ? Filter.Linear : Filter.Nearest;
+			var filter = ((Renderer.PhysicalDevice.GetFormatProperties(this.Format).OptimalTilingFeatures & FormatFeatures.SampledImageFilterLinear) != 0) ? Filter.Linear : Filter.Nearest;
 
 			var samplerCreateInfo = new SamplerCreateInfo(
 				flags: default,
@@ -339,7 +339,7 @@ public class Texture : Asset
 				unnormalizedCoordinates: false
 			);
 
-			this.Sampler = samplerCreateInfo.CreateSampler(renderer.Device, renderer.Allocator);
+			this.Sampler = samplerCreateInfo.CreateSampler(Renderer.Device, Renderer.Allocator);
 		}
 		else
 		{

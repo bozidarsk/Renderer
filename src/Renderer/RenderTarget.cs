@@ -27,7 +27,7 @@ public class RenderTarget : Asset
 	protected override void Free()
 	{
 		foreach (var x in Frames)
-			renderer.ToBeDisposed(x);
+			Renderer.ToBeDisposed(x);
 	}
 
 	public static RenderTarget Create(params Frame[] frames)

@@ -51,10 +51,10 @@ public class ShaderProgram : Asset
 	protected override void Free()
 	{
 		foreach (var x in Stages)
-			renderer.ToBeDisposed(x);
+			Renderer.ToBeDisposed(x);
 
 		foreach (var x in Modules)
-			renderer.ToBeDisposed(x);
+			Renderer.ToBeDisposed(x);
 	}
 
 	public static ShaderProgram Create(params string[] filenames)
@@ -103,7 +103,7 @@ public class ShaderProgram : Asset
 					code: this.Shaders[i].Code
 				);
 
-				this.Modules[i] = shaderModuleCreateInfo.CreateShaderModule(renderer.Device, renderer.Allocator);
+				this.Modules[i] = shaderModuleCreateInfo.CreateShaderModule(Renderer.Device, Renderer.Allocator);
 			}
 
 			if (stages == null)

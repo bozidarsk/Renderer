@@ -24,8 +24,8 @@ public class Mesh : Asset
 
 	protected override void Free()
 	{
-		renderer.ToBeDisposed(VertexBuffer);
-		renderer.ToBeDisposed(IndexBuffer);
+		Renderer.ToBeDisposed(VertexBuffer);
+		Renderer.ToBeDisposed(IndexBuffer);
 	}
 
 	private static async Task<Mesh> FromArraysAsync<TVertex, TIndex>(TVertex[] vertices, TIndex[] indices)

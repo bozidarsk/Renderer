@@ -14,7 +14,7 @@ public class Camera : SceneObject
 		if (objects == null)
 			throw new ArgumentNullException();
 
-		this.Scene.Renderer.DrawFrame(
+		Renderer.DrawFrame(
 			projection: this.Projection,
 			view: TryGetComponent<Transform>(out Transform transform) ? (Matrix4x4)transform : Matrix4x4.Identity,
 			objects: objects,

@@ -5,8 +5,6 @@ namespace Renderer;
 
 public abstract class Asset : IDisposable
 {
-	private protected readonly Renderer renderer = Renderer.Require();
-
 	private bool disposed = false;
 
 	public void Dispose()
@@ -20,7 +18,7 @@ public abstract class Asset : IDisposable
 
 	protected abstract void Free();
 
-	protected Asset() => renderer.Assets.Add(new WeakReference(this, trackResurrection: true));
+	protected Asset() => Renderer.Assets.Add(new WeakReference(this, trackResurrection: true));
 
 	~Asset()
 	{

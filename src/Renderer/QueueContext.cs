@@ -12,8 +12,6 @@ namespace Renderer;
 
 internal sealed class QueueContext : IDisposable
 {
-	private readonly Renderer renderer;
-
 	private readonly Queue queue;
 	private readonly CommandPool commandPool;
 	private readonly Vulkan.Semaphore timelineSemaphore;
@@ -64,7 +62,7 @@ internal sealed class QueueContext : IDisposable
 
 			if (job is RecordJob recordJob)
 			{
-				var cmd = (freeBuffers.Count > 0) ? freeBuffers.Pop() : allocateInfo.CreateCommandBuffers(renderer.Device, commandPool)[0];
+				var cmd = (freeBuffers.Count > 0) ? freeBuffers.Pop() : allocateInfo.CreateCommandBuffers(Renderer.Device, commandPool)[0];
 
 				cmd.Begin(beginInfo);
 				recordJob.Action(cmd);
@@ -154,9 +152,8 @@ internal sealed class QueueContext : IDisposable
 		timelineSemaphore.Dispose();
 	}
 
-	public QueueContext(Renderer renderer, uint familyIndex)
+	public QueueContext(uint familyIndex)
 	{
-		this.renderer = renderer;
 		this.FamilyIndex = familyIndex;
 
 		var commandPoolCreateInfo = new CommandPoolCreateInfo(
@@ -164,9 +161,9 @@ internal sealed class QueueContext : IDisposable
 			queueFamilyIndex: familyIndex
 		);
 
-		this.queue = renderer.Device.GetQueue(familyIndex, 0);
-		this.commandPool = commandPoolCreateInfo.CreateCommandPool(renderer.Device, renderer.Allocator);
-		this.timelineSemaphore = semaphoreCreateInfo.CreateSemaphore(renderer.Device, renderer.Allocator);
+		this.queue = Renderer.Device.GetQueue(familyIndex, 0);
+		this.commandPool = commandPoolCreateInfo.CreateCommandPool(Renderer.Device, Renderer.Allocator);
+		this.timelineSemaphore = semaphoreCreateInfo.CreateSemaphore(Renderer.Device, Renderer.Allocator);
 
 		thread = new Thread(Run) { IsBackground = true, Name = $"QueueFamily{familyIndex}" };
 		thread.Start();

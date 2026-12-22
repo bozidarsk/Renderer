@@ -14,8 +14,8 @@ public class TextureRenderTarget : RenderTarget
 	{
 		base.Free();
 
-		renderer.ToBeDisposed(ColorTexture);
-		renderer.ToBeDisposed(DepthTexture);
+		Renderer.ToBeDisposed(ColorTexture);
+		Renderer.ToBeDisposed(DepthTexture);
 	}
 
 	public static async Task<TextureRenderTarget> CreateAsync(int width, int height)

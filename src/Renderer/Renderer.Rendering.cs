@@ -11,12 +11,12 @@ using Renderer.UI;
 
 namespace Renderer;
 
-internal sealed partial class Renderer
+internal static partial class Renderer
 {
-	private readonly Dictionary<Type, (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes)> vertexInputDescriptions = new();
-	private readonly Dictionary<(ShaderProgram, RenderTarget.Frame?), Pipeline> graphicsPipelines = new();
+	private static readonly Dictionary<Type, (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes)> vertexInputDescriptions = new();
+	private static readonly Dictionary<(ShaderProgram, RenderTarget.Frame?), Pipeline> graphicsPipelines = new();
 
-	private (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes) CreateVertexInputDescriptions(Type vertexType)
+	private static (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes) CreateVertexInputDescriptions(Type vertexType)
 	{
 		if (vertexType == null)
 			throw new ArgumentNullException();
@@ -72,7 +72,7 @@ internal sealed partial class Renderer
 		return (bindingDescriptions2, attributeDescriptions2);
 	}
 
-	private Pipeline CreateGraphicsPipeline(ShaderProgram shaderProgram, RenderTarget.Frame frame)
+	private static Pipeline CreateGraphicsPipeline(ShaderProgram shaderProgram, RenderTarget.Frame frame)
 	{
 		var inputAssembly = new PipelineInputAssemblyStateCreateInfo(
 			flags: default,
@@ -185,7 +185,7 @@ internal sealed partial class Renderer
 		return pipeline;
 	}
 
-	private bool CreateUniformBuffer(CommandBuffer cmd, uint frameIndex, IEnumerable<object?> data, out Vulkan.Buffer? buffer, out DeviceMemory? bufferMemory, out DeviceSize size)
+	private static bool CreateUniformBuffer(CommandBuffer cmd, uint frameIndex, IEnumerable<object?> data, out Vulkan.Buffer? buffer, out DeviceMemory? bufferMemory, out DeviceSize size)
 	{
 		var bytes = new List<byte>();
 
@@ -320,7 +320,7 @@ internal sealed partial class Renderer
 		};
 	}
 
-	private void StartRendering(CommandBuffer cmd, RenderTarget.Frame frame, uint frameIndex, IEnumerable<SceneObject> objects)
+	private static void StartRendering(CommandBuffer cmd, RenderTarget.Frame frame, uint frameIndex, IEnumerable<SceneObject> objects)
 	{
 		using var globalDescriptorWrite = new WriteDescriptorSet(
 			destinationSet: default,
@@ -429,7 +429,7 @@ internal sealed partial class Renderer
 		cmd.PipelineBarrier2(frame.EndDependencyInfo);
 	}
 
-	public async Task DrawFrame(RenderTarget target, Matrix4x4 projection, Matrix4x4 view, IEnumerable<SceneObject> objects)
+	public static async Task DrawFrame(RenderTarget target, Matrix4x4 projection, Matrix4x4 view, IEnumerable<SceneObject> objects)
 	{
 		if (objects == null)
 			throw new ArgumentNullException();
