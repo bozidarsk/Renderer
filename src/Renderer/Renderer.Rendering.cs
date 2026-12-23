@@ -229,7 +229,7 @@ internal static partial class Renderer
 
 		var stagingBuffer = stagingBufferCreateInfo.CreateBuffer(device, allocator);
 
-		var stagingBufferMemoryRequirements = stagingBuffer.MemoryRequirements;
+		var stagingBufferMemoryRequirements = stagingBuffer.GetMemoryRequirements();
 
 		var stagingBufferAllocateInfo = new MemoryAllocateInfo(
 			allocationSize: stagingBufferMemoryRequirements.Size,
@@ -255,7 +255,7 @@ internal static partial class Renderer
 
 		buffer = bufferCreateInfo.CreateBuffer(device, allocator);
 
-		var bufferMemoryRequirements = buffer.MemoryRequirements;
+		var bufferMemoryRequirements = buffer.GetMemoryRequirements();
 
 		var bufferAllocateInfo = new MemoryAllocateInfo(
 			allocationSize: bufferMemoryRequirements.Size,

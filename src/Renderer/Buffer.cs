@@ -148,7 +148,7 @@ public class Buffer : Asset
 
 		if (memory == null)
 		{
-			var memoryRequirements = this.VkBuffer.MemoryRequirements;
+			var memoryRequirements = this.VkBuffer.GetMemoryRequirements();
 
 			var allocateInfo = new MemoryAllocateInfo(
 				allocationSize: memoryRequirements.Size,

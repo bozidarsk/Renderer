@@ -272,7 +272,7 @@ public class Texture : Asset
 
 		if (imageMemory == null)
 		{
-			var mem = this.Image.MemoryRequirements;
+			var mem = this.Image.GetMemoryRequirements();
 			var imageMemoryAllocateInfo = new MemoryAllocateInfo(
 				allocationSize: mem.Size,
 				memoryTypeIndex: Renderer.FindMemoryType(mem.MemoryType, MemoryProperty.DeviceLocal)

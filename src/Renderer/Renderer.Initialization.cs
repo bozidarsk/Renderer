@@ -90,7 +90,7 @@ internal static partial class Renderer
 		if (physicalDevice == default)
 			throw new NullReferenceException("Physical device has not been initialized.");
 
-		var memProperties = physicalDevice.MemoryProperties;
+		var memProperties = physicalDevice.GetMemoryProperties();
 		int i = 0;
 
 		foreach (var x in memProperties.MemoryTypes)
@@ -166,25 +166,25 @@ internal static partial class Renderer
 
 	private static void InitializePhysicalDevice()
 	{
-		var devices = instance.PhysicalDevices;
+		var devices = instance.GetPhysicalDevices();
 
 		if (uint.TryParse(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_DEVICE_ID"), out var deviceId))
 		{
-			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.Properties.DeviceID == deviceId);
+			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.GetProperties().DeviceID == deviceId);
 
 			if (foundDevice != null)
 				physicalDevice = foundDevice;
 		}
 		else if (uint.TryParse(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_VENDOR_ID"), out var vendorId))
 		{
-			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.Properties.VendorID == vendorId);
+			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.GetProperties().VendorID == vendorId);
 
 			if (foundDevice != null)
 				physicalDevice = foundDevice;
 		}
 		else if (Enum.TryParse<PhysicalDeviceType>(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_TYPE"), true, out var type))
 		{
-			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.Properties.DeviceType == type);
+			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.GetProperties().DeviceType == type);
 
 			if (foundDevice != null)
 				physicalDevice = foundDevice;
@@ -194,13 +194,13 @@ internal static partial class Renderer
 			physicalDevice = devices.First();
 		}
 
-		Console.WriteLine($"Using physical device '{physicalDevice.Properties.DeviceName}'.");
+		Console.WriteLine($"Using physical device '{physicalDevice.GetProperties().DeviceName}'.");
 	}
 
 	private static void InitializeDevice()
 	{
 		uint graphicsQueueFamilyIndex, presentationQueueFamilyIndex, computeQueueFamilyIndex, transferQueueFamilyIndex;
-		var properties = physicalDevice.QueueFamilyProperties;
+		var properties = physicalDevice.GetQueueFamilyProperties();
 
 		{
 			graphicsQueueFamilyIndex = findQueueFamilyIndex(properties, (i, x) => (x.QueueFlags & QueueFlags.Graphics) != 0 && (x.QueueFlags & QueueFlags.Compute) == 0);
@@ -347,7 +347,7 @@ internal static partial class Renderer
 				"VK_KHR_dynamic_rendering",
 				"VK_KHR_synchronization2",
 			],
-			enabledFeatures: physicalDevice.Features
+			enabledFeatures: physicalDevice.GetFeatures()
 		);
 
 		deviceCreateInfo
@@ -455,7 +455,7 @@ internal static partial class Renderer
 		using var pipelineLayoutCreateInfo = new PipelineLayoutCreateInfo(
 			flags: default,
 			setLayouts: [descriptorSetLayout],
-			pushConstantRanges: [new(stage: ShaderStage.All, offset: 0, size: physicalDevice.Properties.Limits.MaxPushConstantsSize)]
+			pushConstantRanges: [new(stage: ShaderStage.All, offset: 0, size: physicalDevice.GetProperties().Limits.MaxPushConstantsSize)]
 		);
 
 		pipelineLayout = pipelineLayoutCreateInfo.CreatePipelineLayout(device, allocator);
