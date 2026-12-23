@@ -10,21 +10,14 @@ namespace Renderer;
 
 public class Scene : IDisposable
 {
-	internal readonly Renderer Renderer;
-	public readonly GLFW.Window Window;
+	public GLFW.Window Window { get; }
+	public SurfaceRenderTarget WindowRenderTarget { get; }
 
 	public SceneObject? Root { set; get; } = null;
 
-	public Vector2Int Size
-	{
-		get
-		{
-			var extent = Renderer.SwapchainExtent;
-			return new((int)extent.Width, (int)extent.Height);
-		}
-	}
+	public Extent2D Size => WindowRenderTarget.Extent;
 
-	public event EventHandler<DebugUtilsMessengerEventArgs>? DebugUtilsMessageReceived;
+	public static event EventHandler<DebugUtilsMessengerEventArgs>? DebugUtilsMessageReceived;
 
 	public void Run()
 	{
@@ -49,14 +42,12 @@ public class Scene : IDisposable
 				camera.Render(renderable.Where(x => (x.Layer & camera.Layer) != 0));
 		}
 
-		this.Renderer.DeviceWaitIdle();
+		Renderer.DeviceWaitIdle();
 	}
-
-	public void Resize() => Renderer.Resize();
 
 	public void Dispose()
 	{
-		this.Renderer.Dispose();
+		Renderer.Dispose();
 		this.Window.Dispose();
 		GLFW.Program.Terminate();
 	}
@@ -81,13 +72,10 @@ public class Scene : IDisposable
 
 		Window.SetHint(Hint.ClientApi, 0);
 
+		Renderer.DebugUtilsMessageReceived += static (s, e) => DebugUtilsMessageReceived?.Invoke(s, e);
+		Renderer.Initialize();
+
 		this.Window = new(width, height);
-		this.Renderer = new(this.Window);
-
-		this.Renderer.DebugUtilsMessageReceived += (s, e) => this.DebugUtilsMessageReceived?.Invoke(s, e);
-
-		this.Renderer.Initialize();
-
-		this.Window.OnFramebufferSize += (s, e) => Resize();
+		this.WindowRenderTarget = SurfaceRenderTarget.Create(this.Window);
 	}
 }

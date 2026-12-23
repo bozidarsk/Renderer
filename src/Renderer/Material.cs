@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Renderer;
 
-public class Material : Asset
+public class Material
 {
 	public ShaderProgram ShaderProgram { get; }
 	public IEnumerable<object?> Uniforms => uniforms.Values;
@@ -21,36 +21,40 @@ public class Material : Asset
 		}
 	}
 
-	protected override void Free()
+	public static Material Create(string[] shaders, UniformDescription[] uniforms)
 	{
-		renderer.ToBeDisposed(ShaderProgram);
-	}
-
-	public Material(string[] shaders, UniformDescription[]? uniforms)
-	{
-		if (shaders == null)
+		if (shaders == null || uniforms == null)
 			throw new ArgumentNullException();
 
-		this.ShaderProgram = new(shaders);
+		var shaderProgram = ShaderProgram.Create(shaders);
+		var uniformsMap = new Dictionary<string, object?>();
 
-		if (uniforms != null)
+		foreach (var x in uniforms)
 		{
-			foreach (var x in uniforms)
-			{
-				if (this.uniforms.ContainsKey(x.Name))
-					throw new InvalidOperationException($"Material already contains a property with the same name '{x.Name}'.");
+			if (uniformsMap.ContainsKey(x.Name))
+				throw new InvalidOperationException($"Material already contains a property with the same name '{x.Name}'.");
 
-				if (x.DefaultValue != null && x.DefaultValue.GetType() != x.Type)
-					throw new ArgumentException("The type of the default value must be the same as the type of the uniform.");
+			if (x.DefaultValue != null && x.DefaultValue.GetType() != x.Type)
+				throw new ArgumentException("The type of the default value must be the same as the type of the uniform.");
 
-				if (!x.Type.IsValueType)
-					this.uniforms[x.Name] = null;
-				else if (x.DefaultValue != null)
-					this.uniforms[x.Name] = x.DefaultValue;
-				else
-					this.uniforms[x.Name] = Activator.CreateInstance(x.Type);
-			}
+			if (x.DefaultValue != null)
+				uniformsMap[x.Name] = x.DefaultValue;
+			else if (x.Type.IsValueType)
+				uniformsMap[x.Name] = Activator.CreateInstance(x.Type);
+			else if (!x.Type.IsValueType)
+				uniformsMap[x.Name] = null;
 		}
+
+		return new(shaderProgram, uniformsMap);
+	}
+
+	internal Material(
+		ShaderProgram shaderProgram,
+		Dictionary<string, object?> uniforms
+	)
+	{
+		this.ShaderProgram = shaderProgram;
+		this.uniforms = uniforms;
 	}
 
 	public record UniformDescription(string Name, Type Type, object? DefaultValue = null);

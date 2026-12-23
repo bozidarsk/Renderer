@@ -11,12 +11,12 @@ using Renderer.UI;
 
 namespace Renderer;
 
-internal sealed partial class Renderer
+internal static partial class Renderer
 {
-	private readonly Dictionary<Type, (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes)> vertexInputDescriptions = new();
-	private readonly Dictionary<(ShaderProgram, RenderTarget?), Pipeline> graphicsPipelines = new();
+	private static readonly Dictionary<Type, (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes)> vertexInputDescriptions = new();
+	private static readonly Dictionary<(ShaderProgram, RenderTarget.Frame?), Pipeline> graphicsPipelines = new();
 
-	private (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes) CreateVertexInputDescriptions(Type vertexType)
+	private static (VertexInputBindingDescription2[] Bindings, VertexInputAttributeDescription2[] Attributes) CreateVertexInputDescriptions(Type vertexType)
 	{
 		if (vertexType == null)
 			throw new ArgumentNullException();
@@ -72,7 +72,7 @@ internal sealed partial class Renderer
 		return (bindingDescriptions2, attributeDescriptions2);
 	}
 
-	private Pipeline CreateGraphicsPipeline(ShaderProgram shaderProgram, RenderTarget? target = null)
+	private static Pipeline CreateGraphicsPipeline(ShaderProgram shaderProgram, RenderTarget.Frame frame)
 	{
 		var inputAssembly = new PipelineInputAssemblyStateCreateInfo(
 			flags: default,
@@ -138,7 +138,7 @@ internal sealed partial class Renderer
 			flags: default,
 			logicOpEnable: false,
 			logicOp: LogicOp.Copy,
-			attachments: (target != null) ? target.ColorAttachments.Select(x => x.Blending ?? defaultBlending).ToArray() : [defaultBlending],
+			attachments: frame.ColorAttachments.Select(x => x.Blending ?? defaultBlending).ToArray(),
 			blendConstants: default
 		);
 
@@ -152,11 +152,11 @@ internal sealed partial class Renderer
 			]
 		);
 
-		using var renderingInfo = new PipelineRenderingCreateInfo(
+		var renderingInfo = new PipelineRenderingCreateInfo(
 			viewMask: 0,
-			colorAttachmentFormats: (target != null) ? target.ColorAttachments.Select(x => x.Texture.Format).ToArray() : [this.swapchainImageFormat],
-			depthAttachmentFormat: (target != null) ? target.DepthAttachment?.Texture.Format ?? Format.Undefined : this.depthFormat,
-			stencilAttachmentFormat: (target != null) ? target.StencilAttachment?.Texture.Format ?? Format.Undefined : Format.Undefined
+			colorAttachmentFormats: frame.ColorAttachments.Select(x => x.Format).ToArray(),
+			depthAttachmentFormat: frame.DepthAttachment?.Format ?? Format.Undefined,
+			stencilAttachmentFormat: frame.StencilAttachment?.Format ?? Format.Undefined
 		);
 
 		using var graphicsPipelineCreateInfo = new GraphicsPipelineCreateInfo(
@@ -178,14 +178,16 @@ internal sealed partial class Renderer
 			basePipelineIndex: -1
 		);
 
-		graphicsPipelineCreateInfo.Chain(in renderingInfo);
+		graphicsPipelineCreateInfo.Chain(ref renderingInfo);
 
 		var pipeline = graphicsPipelineCreateInfo.CreateGraphicsPipeline(device, allocator);
+
+		renderingInfo.Dispose();
 
 		return pipeline;
 	}
 
-	private bool CreateUniformBuffer(CommandBuffer cmd, uint frameIndex, IEnumerable<object?> data, out Vulkan.Buffer? buffer, out DeviceMemory? bufferMemory, out DeviceSize size)
+	private static bool CreateUniformBuffer(CommandBuffer cmd, uint frameIndex, IEnumerable<object?> data, out Vulkan.Buffer? buffer, out DeviceMemory? bufferMemory, out DeviceSize size)
 	{
 		var bytes = new List<byte>();
 
@@ -227,7 +229,7 @@ internal sealed partial class Renderer
 
 		var stagingBuffer = stagingBufferCreateInfo.CreateBuffer(device, allocator);
 
-		var stagingBufferMemoryRequirements = stagingBuffer.MemoryRequirements;
+		var stagingBufferMemoryRequirements = stagingBuffer.GetMemoryRequirements();
 
 		var stagingBufferAllocateInfo = new MemoryAllocateInfo(
 			allocationSize: stagingBufferMemoryRequirements.Size,
@@ -253,7 +255,7 @@ internal sealed partial class Renderer
 
 		buffer = bufferCreateInfo.CreateBuffer(device, allocator);
 
-		var bufferMemoryRequirements = buffer.MemoryRequirements;
+		var bufferMemoryRequirements = buffer.GetMemoryRequirements();
 
 		var bufferAllocateInfo = new MemoryAllocateInfo(
 			allocationSize: bufferMemoryRequirements.Size,
@@ -292,7 +294,7 @@ internal sealed partial class Renderer
 		cmd.CopyBuffer(stagingBuffer, buffer, [copyRegion]);
 		cmd.PipelineBarrier2(dependencyInfo);
 
-		lock (disposingLock)
+		lock (toBeDisposedLock)
 		{
 			toBeDisposed[frameIndex].Add(stagingBufferMemory);
 			toBeDisposed[frameIndex].Add(stagingBuffer);
@@ -320,73 +322,8 @@ internal sealed partial class Renderer
 		};
 	}
 
-	private void StartRendering(CommandBuffer cmd, uint frameIndex, IEnumerable<SceneObject> objects, uint swapchainImageIndex, RenderTarget? target = null)
+	private static void StartRendering(CommandBuffer cmd, RenderTarget.Frame frame, uint frameIndex, IEnumerable<SceneObject> objects)
 	{
-		var extent = (target != null) ? new Extent2D((uint)target.Width, (uint)target.Height) : this.swapchainExtent;
-
-		var dependencyInfoBegin = target?.BeginDependencyInfo ?? new DependencyInfo(
-			dependencyFlags: default,
-			memoryBarriers: null,
-			bufferMemoryBarriers: null,
-			imageMemoryBarriers:
-			[
-				new ImageMemoryBarrier2(
-					srcStage: PipelineStage2.None,
-					srcAccess: Access2.None,
-					dstStage: PipelineStage2.ColorAttachmentOutput,
-					dstAccess: Access2.ColorAttachmentWrite,
-					oldLayout: ImageLayout.Undefined,
-					newLayout: ImageLayout.ColorAttachmentOptimal,
-					srcQueueFamilyIndex: ~0u,
-					dstQueueFamilyIndex: ~0u,
-					image: swapchainImages[swapchainImageIndex],
-					subresourceRange: new ImageSubresourceRange(ImageAspect.Color, 0, 1, 0, 1)
-				),
-				new ImageMemoryBarrier2(
-					srcStage: PipelineStage2.None,
-					srcAccess: Access2.None,
-					dstStage: PipelineStage2.EarlyFragmentTests,
-					dstAccess: Access2.DepthStencilAttachmentRead | Access2.DepthStencilAttachmentWrite,
-					oldLayout: ImageLayout.Undefined,
-					newLayout: ImageLayout.DepthAttachmentOptimal,
-					srcQueueFamilyIndex: ~0u,
-					dstQueueFamilyIndex: ~0u,
-					image: depthImage,
-					subresourceRange: new ImageSubresourceRange(ImageAspect.Depth, 0, 1, 0, 1)
-				)
-			]
-		);
-
-		var renderingInfo = target?.RenderingInfo ?? new RenderingInfo(
-			flags: default,
-			renderArea: new(offset: new(0, 0), extent: this.swapchainExtent),
-			layerCount: 1,
-			viewMask: 0,
-			colorAttachments: [
-				new RenderingAttachmentInfo(
-					imageView: swapchainImageViews[swapchainImageIndex],
-					imageLayout: ImageLayout.ColorAttachmentOptimal,
-					resolveMode: ResolveMode.None,
-					resolveImageView: null,
-					resolveImageLayout: ImageLayout.Undefined,
-					loadOp: AttachmentLoadOp.Clear,
-					storeOp: AttachmentStoreOp.Store,
-					clearValue: new(new ClearColorValue(0f, 0f, 0f, 0f))
-				)
-			],
-			depthAttachment: new RenderingAttachmentInfo(
-				imageView: depthImageView,
-				imageLayout: ImageLayout.DepthAttachmentOptimal,
-				resolveMode: ResolveMode.None,
-				resolveImageView: null,
-				resolveImageLayout: ImageLayout.Undefined,
-				loadOp: AttachmentLoadOp.Clear,
-				storeOp: AttachmentStoreOp.DontCare,
-				clearValue: new(new ClearDepthStencilValue(depth: 0, stencil: 0))
-			),
-			stencilAttachment: null
-		);
-
 		using var globalDescriptorWrite = new WriteDescriptorSet(
 			destinationSet: default,
 			destinationBinding: (uint)GLOBAL_UNIFORMS_BINDING,
@@ -406,7 +343,7 @@ internal sealed partial class Renderer
 
 			if (CreateUniformBuffer(cmd, frameIndex, material.Uniforms, out var uniformBuffer, out var uniformBufferMemory, out var uniformBufferSize))
 			{
-				lock (disposingLock)
+				lock (toBeDisposedLock)
 				{
 					toBeDisposed[frameIndex].Add(uniformBufferMemory!);
 					toBeDisposed[frameIndex].Add(uniformBuffer!);
@@ -416,18 +353,18 @@ internal sealed partial class Renderer
 			}
 		}
 
-		cmd.PipelineBarrier2(dependencyInfoBegin);
-		cmd.BeginRendering(renderingInfo);
+		cmd.PipelineBarrier2(frame.BeginDependencyInfo);
+		cmd.BeginRendering(frame.RenderingInfo);
 
 		foreach (var obj in objectsList)
 		{
 			var material = obj.GetComponent<MeshRenderer>().Material;
 			var mesh = obj.GetComponent<MeshFilter>().Mesh;
 
-			if (!graphicsPipelines.TryGetValue((material.ShaderProgram, target), out var graphicsPipeline))
+			if (!graphicsPipelines.TryGetValue((material.ShaderProgram, frame), out var graphicsPipeline))
 			{
-				graphicsPipeline = CreateGraphicsPipeline(material.ShaderProgram, target);
-				graphicsPipelines[(material.ShaderProgram, target)] = graphicsPipeline;
+				graphicsPipeline = CreateGraphicsPipeline(material.ShaderProgram, frame);
+				graphicsPipelines[(material.ShaderProgram, frame)] = graphicsPipeline;
 			}
 
 			if (!vertexInputDescriptions.TryGetValue(mesh.VertexType, out var vertexInputDescription))
@@ -437,8 +374,8 @@ internal sealed partial class Renderer
 			}
 
 			cmd.BindPipeline(graphicsPipeline, PipelineBindPoint.Graphics);
-			cmd.SetScissors(new Rect2D(offset: new(0, 0), extent: extent));
-			cmd.SetViewports(new Viewport(x: 0, y: 0, width: extent.Width, height: extent.Height, minDepth: 0f, maxDepth: 1f));
+			cmd.SetScissors(new Rect2D(offset: new(0, 0), extent: frame.Extent));
+			cmd.SetViewports(new Viewport(x: 0, y: 0, width: frame.Width, height: frame.Height, minDepth: 0f, maxDepth: 1f));
 			cmd.SetVertexInput(vertexInputDescription.Bindings, vertexInputDescription.Attributes);
 			cmd.BindVertexBuffers(mesh.VertexBuffer.VkBuffer);
 			cmd.BindIndexBuffer(mesh.IndexBuffer.VkBuffer, mesh.IndexType);
@@ -482,7 +419,7 @@ internal sealed partial class Renderer
 			{
 				cmd.PushDescriptorSet(PipelineBindPoint.Graphics, pipelineLayout, textures);
 
-				lock (disposingLock)
+				lock (toBeDisposedLock)
 					foreach (var x in textures)
 						toBeDisposed[frameIndex].Add(x);
 			}
@@ -490,46 +427,18 @@ internal sealed partial class Renderer
 			cmd.DrawIndexed(mesh.IndexCount);
 		}
 
-		var dependencyInfoEnd = target?.EndDependencyInfo ?? new DependencyInfo(
-			dependencyFlags: default,
-			memoryBarriers: null,
-			bufferMemoryBarriers: null,
-			imageMemoryBarriers:
-			[
-				new ImageMemoryBarrier2(
-					srcStage: PipelineStage2.ColorAttachmentOutput,
-					srcAccess: Access2.ColorAttachmentWrite,
-					dstStage: PipelineStage2.BottomOfPipe,
-					dstAccess: Access2.None,
-					oldLayout: ImageLayout.ColorAttachmentOptimal,
-					newLayout: ImageLayout.PresentSrcKHR,
-					srcQueueFamilyIndex: ~0u,
-					dstQueueFamilyIndex: ~0u,
-					image: swapchainImages[swapchainImageIndex],
-					subresourceRange: new ImageSubresourceRange(ImageAspect.Color, 0, 1, 0, 1)
-				)
-			]
-		);
-
 		cmd.EndRendering();
-		cmd.PipelineBarrier2(dependencyInfoEnd);
-
-		if (target == null)
-		{
-			renderingInfo.Dispose();
-			dependencyInfoBegin.Dispose();
-			dependencyInfoEnd.Dispose();
-		}
+		cmd.PipelineBarrier2(frame.EndDependencyInfo);
 	}
 
-	public async Task DrawFrame(Matrix4x4 projection, Matrix4x4 view, IEnumerable<SceneObject> objects, RenderTarget? target = null)
+	public static async Task DrawFrame(RenderTarget target, Matrix4x4 projection, Matrix4x4 view, IEnumerable<SceneObject> objects)
 	{
 		if (objects == null)
 			throw new ArgumentNullException();
 
 		uint frameIndex = currentFrame;
 
-		lock (disposingLock)
+		lock (toBeDisposedLock)
 		{
 			foreach (var x in toBeDisposed[frameIndex])
 				x.Dispose();
@@ -541,22 +450,9 @@ internal sealed partial class Renderer
 		globalUniforms[0] = new GlobalUniforms(view.Inversed, projection, view.t);
 		globalUniformBuffers[frameIndex].Unmap();
 
-		uint imageIndex = (target == null) ? swapchain.GetNextImage(semaphore: null, fence: imageAvailableFence[frameIndex]) : ~0u;
-
-		if (target == null)
-		{
-			await Task.Run(() =>
-				{
-					imageAvailableFence[frameIndex].Wait();
-					imageAvailableFence[frameIndex].Reset();
-				}
-			);
-		}
-
-		await graphicsQueueContext.SubmitAsync(cmd => StartRendering(cmd, frameIndex, objects, imageIndex, target));
-
-		if (target == null)
-			presentationQueueContext.Present(swapchains: [swapchain], imageIndices: [imageIndex]);
+		var frame = await target.GetNextFrameAsync();
+		await graphicsQueueContext.SubmitAsync(cmd => StartRendering(cmd, frame, frameIndex, objects));
+		target.Present();
 
 		if (++currentFrame >= maxFrames)
 			currentFrame = 0;

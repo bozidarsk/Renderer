@@ -9,7 +9,7 @@ using Vulkan;
 
 namespace Renderer;
 
-public class Mesh : Asset
+public class Mesh
 {
 	public Buffer VertexBuffer { get; }
 	public Buffer IndexBuffer { get; }
@@ -21,12 +21,6 @@ public class Mesh : Asset
 	internal IndexType IndexType { get; }
 
 	public static readonly Mesh Empty = Mesh.CreateAsync<DefaultVertex>([new DefaultVertex()], [0, 0, 0]).Result;
-
-	protected override void Free()
-	{
-		renderer.ToBeDisposed(VertexBuffer);
-		renderer.ToBeDisposed(IndexBuffer);
-	}
 
 	private static async Task<Mesh> FromArraysAsync<TVertex, TIndex>(TVertex[] vertices, TIndex[] indices)
 		where TVertex : struct, IVertex
@@ -97,7 +91,14 @@ public class Mesh : Asset
 		return await FromArraysAsync(vertices, indices);
 	}
 
-	private Mesh(Buffer vertexBuffer, int vertexCount, Type vertexType, Buffer indexBuffer, int indexCount, Type indexType)
+	internal Mesh(
+		Buffer vertexBuffer,
+		int vertexCount,
+		Type vertexType,
+		Buffer indexBuffer,
+		int indexCount,
+		Type indexType
+	)
 	{
 		this.VertexBuffer = vertexBuffer;
 		this.IndexBuffer = indexBuffer;
