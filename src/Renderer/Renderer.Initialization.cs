@@ -332,6 +332,10 @@ internal static partial class Renderer
 			runtimeDescriptorArray: false
 		);
 
+		var timelineSemaphoreFeatures = new PhysicalDeviceTimelineSemaphoreFeatures(
+			timelineSemaphore: true
+		);
+
 		using var deviceCreateInfo = new DeviceCreateInfo(
 			flags: default,
 			queueCreateInfos: new[] { graphicsDeviceQueueCreateInfo, presentationDeviceQueueCreateInfo, computeDeviceQueueCreateInfo, transferDeviceQueueCreateInfo }.DistinctBy(x => x.QueueFamilyIndex).ToArray(),
@@ -358,6 +362,7 @@ internal static partial class Renderer
 			.Chain(ref vertexInputDynamicStateFeatures)
 			.Chain(ref indexTypeUInt8Features)
 			.Chain(ref extendedDynamicStateFeatures)
+			.Chain(ref timelineSemaphoreFeatures)
 		;
 
 		device = deviceCreateInfo.CreateDevice(physicalDevice, allocator);
