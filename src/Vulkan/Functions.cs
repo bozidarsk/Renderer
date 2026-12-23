@@ -1184,6 +1184,22 @@ internal static unsafe class Functions
 			(physicalDevice, out properties)
 	;
 
+	public static void vkGetPhysicalDeviceProperties2(
+		PhysicalDeviceHandle physicalDevice,
+		ref PhysicalDeviceProperties2 properties
+	) => (
+		(delegate* unmanaged[Cdecl]<PhysicalDeviceHandle, ref PhysicalDeviceProperties2, void>)GetFunction())
+			(physicalDevice, ref properties)
+	;
+
+	public static void vkGetPhysicalDeviceProperties2KHR(
+		PhysicalDeviceHandle physicalDevice,
+		ref PhysicalDeviceProperties2 properties
+	) => (
+		(delegate* unmanaged[Cdecl]<PhysicalDeviceHandle, ref PhysicalDeviceProperties2, void>)GetFunction())
+			(physicalDevice, ref properties)
+	;
+
 	public static void vkGetPhysicalDeviceQueueFamilyProperties(
 		PhysicalDeviceHandle physicalDevice,
 		out uint count,

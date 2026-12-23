@@ -32,7 +32,7 @@ public sealed class Surface : VulkanObject<Surface>
 	/// <remarks>
 	/// <list type="bullet">
 	/// <item>
-	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySurfaceKHRKHR.html">vkDestroySurfaceKHRKHR</see></term>
+	/// <term><see href="https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySurfaceKHR.html">vkDestroySurfaceKHR</see></term>
 	/// <description>Provided by: VK_KHR_surface</description>
 	/// </item>
 	/// </list>

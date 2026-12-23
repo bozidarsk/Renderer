@@ -4,6 +4,8 @@ The renderer checks for the following environment variables, in this order:
 - `VK_PHYSICAL_DEVICE_DEVICE_ID` - Gpu device id. (value must be a base 10 integer)
 - `VK_PHYSICAL_DEVICE_VENDOR_ID` - Gpu vendor id. (value must be a base 10 integer)
 - `VK_PHYSICAL_DEVICE_TYPE` - Gpu type. (see [Vulkan.PhysicalDeviceType](https://github.com/bozidarsk/Renderer/tree/main/src/Vulkan/PhysicalDeviceType.cs))
+## Debugging
+Enable or disable the vulkan validation layers with the `VK_ENABLE_VALIDATION_LAYERS` environment variable - set it to **0** or **1**. By default they are disabled.
 
 # Scene
 It uses a **left handed, +y up** coordinate system. There is one root `SceneObject` and from there everything grows as a tree. Every `SceneObject` has a `Layer` property, which is used to determine by which camera the object will be rendered - it is a mask. For an object to be rendered by a camera the expression `(camera.Layer & object.Layer) != 0` must be true. An object can receive events when the scene started/first loaded, before every frame and when a collision happens.
@@ -43,4 +45,6 @@ The renderer only uses a depth buffer (not stencil), and the value is reversed (
 ## Uniforms
 Properteis that do not change for every object are passed as a uniform buffer at binding 0. Properties (not defined by user) that change for every object are passed as push constants. Everything else (properties set from a material) gets packed into a uniform buffer at binding 1. The type of a material property must be a non-generic value type (otherwise it is ignored), and they all go into the uniform buffer.
 ## Textures
-Textures are passed only for sampling (readonly) as a texture/sampler pair. Each shader stage has a default maximum of 16 texture/sampler pairs. Every pair gets their own binding, starting from 2. This maximum value can be changed by the `VK_MAX_TEXTURES` environment variable.
+Textures are passed only for sampling (readonly) as a texture/sampler pair. Each shader stage has a default maximum of 8 texture/sampler pairs. This maximum value can be changed by the `VK_MAX_TEXTURES` environment variable. Every texture/sampler pair gets their own binding, starting from 2.
+## Buffers
+Each shader stage has a default maximum of 8 buffers. This maximum value can be changed by the `VK_MAX_BUFFERS` environment variable. Every buffer gets its own binding, starting from 2 + `VK_MAX_TEXTURES`.

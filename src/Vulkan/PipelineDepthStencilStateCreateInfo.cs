@@ -28,9 +28,9 @@ public readonly struct PipelineDepthStencilStateCreateInfo : IChainable
 	public readonly float MinDepthBounds;
 	public readonly float MaxDepthBounds;
 
-	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	public unsafe ref T Chain<T>(ref T next) where T : struct, IChainable
 	{
-		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref next);
 
 		return ref next;
 	}

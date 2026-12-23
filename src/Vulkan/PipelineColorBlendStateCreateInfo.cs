@@ -28,9 +28,9 @@ public unsafe struct PipelineColorBlendStateCreateInfo : IDisposable, IChainable
 	public PipelineColorBlendAttachmentState[]? Attachments => attachments.ToArray(attachmentCount);
 	public (float r, float g, float b, float a) BlendConstants => (blendConstants[0], blendConstants[1], blendConstants[2], blendConstants[3]);
 
-	public unsafe ref readonly T Chain<T>(ref readonly T next) where T : struct, IChainable
+	public unsafe ref T Chain<T>(ref T next) where T : struct, IChainable
 	{
-		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref Unsafe.AsRef(in next));
+		Unsafe.AsRef(in Next) = (nint)Unsafe.AsPointer(ref next);
 
 		return ref next;
 	}
