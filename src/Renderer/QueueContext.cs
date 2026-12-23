@@ -29,7 +29,7 @@ internal sealed class QueueContext : IDisposable
 
 	static QueueContext()
 	{
-		semaphoreCreateInfo.Chain(in semaphoreTypeCreateInfo);
+		semaphoreCreateInfo.Chain(ref semaphoreTypeCreateInfo);
 	}
 
 	private void Run()

@@ -152,7 +152,7 @@ internal static partial class Renderer
 			]
 		);
 
-		using var renderingInfo = new PipelineRenderingCreateInfo(
+		var renderingInfo = new PipelineRenderingCreateInfo(
 			viewMask: 0,
 			colorAttachmentFormats: frame.ColorAttachments.Select(x => x.Format).ToArray(),
 			depthAttachmentFormat: frame.DepthAttachment?.Format ?? Format.Undefined,
@@ -178,9 +178,11 @@ internal static partial class Renderer
 			basePipelineIndex: -1
 		);
 
-		graphicsPipelineCreateInfo.Chain(in renderingInfo);
+		graphicsPipelineCreateInfo.Chain(ref renderingInfo);
 
 		var pipeline = graphicsPipelineCreateInfo.CreateGraphicsPipeline(device, allocator);
+
+		renderingInfo.Dispose();
 
 		return pipeline;
 	}

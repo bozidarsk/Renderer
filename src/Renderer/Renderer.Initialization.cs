@@ -351,13 +351,13 @@ internal static partial class Renderer
 		);
 
 		deviceCreateInfo
-			.Chain(in descriptorIndexingFeatures)
-			.Chain(in synchronization2Features)
-			.Chain(in dynamicRenderingFeatures)
-			.Chain(in extendedDynamicState3Features)
-			.Chain(in vertexInputDynamicStateFeatures)
-			.Chain(in indexTypeUInt8Features)
-			.Chain(in extendedDynamicStateFeatures)
+			.Chain(ref descriptorIndexingFeatures)
+			.Chain(ref synchronization2Features)
+			.Chain(ref dynamicRenderingFeatures)
+			.Chain(ref extendedDynamicState3Features)
+			.Chain(ref vertexInputDynamicStateFeatures)
+			.Chain(ref indexTypeUInt8Features)
+			.Chain(ref extendedDynamicStateFeatures)
 		;
 
 		device = deviceCreateInfo.CreateDevice(physicalDevice, allocator);
