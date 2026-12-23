@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Globalization;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 
@@ -167,34 +168,41 @@ internal static partial class Renderer
 	private static void InitializePhysicalDevice()
 	{
 		var devices = instance.GetPhysicalDevices();
+		PhysicalDevice? selectedDevice = null;
 
-		if (uint.TryParse(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_DEVICE_ID"), out var deviceId))
-		{
-			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.GetProperties().DeviceID == deviceId);
+		if (uint.TryParse(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_DEVICE_ID"), NumberStyles.HexNumber, null, out var deviceId))
+			selectedDevice ??= devices.FirstOrDefault(x => x.GetProperties().DeviceID == deviceId) ?? throw new VulkanException($"No physical device has DeviceID of '0x{deviceId:X}'.");
 
-			if (foundDevice != null)
-				physicalDevice = foundDevice;
-		}
-		else if (uint.TryParse(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_VENDOR_ID"), out var vendorId))
-		{
-			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.GetProperties().VendorID == vendorId);
+		if (uint.TryParse(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_VENDOR_ID"), NumberStyles.HexNumber, null, out var vendorId))
+			selectedDevice ??= devices.FirstOrDefault(x => x.GetProperties().VendorID == vendorId) ?? throw new VulkanException($"No physical device has VendorID of '0x{vendorId:X}'.");
 
-			if (foundDevice != null)
-				physicalDevice = foundDevice;
-		}
-		else if (Enum.TryParse<PhysicalDeviceType>(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_TYPE"), true, out var type))
-		{
-			PhysicalDevice? foundDevice = devices.FirstOrDefault(x => x.GetProperties().DeviceType == type);
+		if (Enum.TryParse<PhysicalDeviceType>(Environment.GetEnvironmentVariable("VK_PHYSICAL_DEVICE_TYPE"), true, out var type))
+			selectedDevice ??= devices.FirstOrDefault(x => x.GetProperties().DeviceType == type) ?? throw new VulkanException($"No physical device has DeviceType of '{type}'.");
 
-			if (foundDevice != null)
-				physicalDevice = foundDevice;
-		}
-		else
-		{
-			physicalDevice = devices.First();
-		}
+		selectedDevice ??= devices.FirstOrDefault() ?? throw new VulkanException("Failed to select a physical device.");
 
-		Console.WriteLine($"Using physical device '{physicalDevice.GetProperties().DeviceName}'.");
+		var properties2 = new PhysicalDeviceProperties2(
+			properties: default
+		);
+
+		var pushDescriptorProperties = new PhysicalDevicePushDescriptorProperties(
+			maxPushDescriptors: default
+		);
+
+		properties2
+			.Chain(ref pushDescriptorProperties)
+		;
+
+		selectedDevice.GetProperties2(ref properties2);
+
+		if (properties2.Properties.ApiVersion < instance.ApiVersion)
+			throw new VulkanException($"Selected physical device '{properties2.Properties.DeviceName}' does not have the minimum api version of '0x{instance.ApiVersion:X}'.");
+
+		if (pushDescriptorProperties.MaxPushDescriptors < 2 + MAX_TEXTURES + MAX_BUFFERS)
+			throw new VulkanException($"Selected physical device '{properties2.Properties.DeviceName}' has {pushDescriptorProperties.MaxPushDescriptors} push descriptors, but minimum {2 + MAX_TEXTURES + MAX_BUFFERS} are required.");
+
+		physicalDevice = selectedDevice;
+		Console.WriteLine($"Using physical device '{properties2.Properties.DeviceName}'.");
 	}
 
 	private static void InitializeDevice()
