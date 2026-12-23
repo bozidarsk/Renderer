@@ -21,7 +21,7 @@ internal static partial class Renderer
 	private static uint maxFrames => 5;
 
 	private static Instance instance;
-	private static DebugUtilsMessenger debugUtilsMessenger;
+	private static DebugUtilsMessenger? debugUtilsMessenger;
 	private static PhysicalDevice physicalDevice;
 	private static Device device;
 	private static PipelineLayout pipelineLayout;
@@ -151,6 +151,9 @@ internal static partial class Renderer
 
 	private static void InitializeDebugUtilsMessenger()
 	{
+		if (!int.TryParse(Environment.GetEnvironmentVariable("VK_ENABLE_VALIDATION_LAYERS"), out var enable) || enable == 0)
+			return;
+
 		var debugUtilsMessengerCreateInfo = new DebugUtilsMessengerCreateInfo(
 			flags: default,
 			messageSeverity: DebugUtilsMessageSeverity.InfoEXT | DebugUtilsMessageSeverity.VerboseEXT | DebugUtilsMessageSeverity.WarningEXT | DebugUtilsMessageSeverity.ErrorEXT,
@@ -533,7 +536,7 @@ internal static partial class Renderer
 		pipelineLayout.Dispose();
 		descriptorSetLayout.Dispose();
 		device.Dispose();
-		debugUtilsMessenger.Dispose();
+		debugUtilsMessenger?.Dispose();
 		instance.Dispose();
 	}
 }
