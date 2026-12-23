@@ -4,6 +4,8 @@ The renderer checks for the following environment variables, in this order:
 - `VK_PHYSICAL_DEVICE_DEVICE_ID` - Gpu device id. (value must be a base 10 integer)
 - `VK_PHYSICAL_DEVICE_VENDOR_ID` - Gpu vendor id. (value must be a base 10 integer)
 - `VK_PHYSICAL_DEVICE_TYPE` - Gpu type. (see [Vulkan.PhysicalDeviceType](https://github.com/bozidarsk/Renderer/tree/main/src/Vulkan/PhysicalDeviceType.cs))
+## Debugging
+Enable or disable the vulkan validation layers with the `VK_ENABLE_VALIDATION_LAYERS` environment variable - set it to **0** or **1**. By default they are disabled.
 
 # Scene
 It uses a **left handed, +y up** coordinate system. There is one root `SceneObject` and from there everything grows as a tree. Every `SceneObject` has a `Layer` property, which is used to determine by which camera the object will be rendered - it is a mask. For an object to be rendered by a camera the expression `(camera.Layer & object.Layer) != 0` must be true. An object can receive events when the scene started/first loaded, before every frame and when a collision happens.
