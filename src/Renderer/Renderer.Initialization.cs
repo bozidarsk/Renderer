@@ -3,12 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Globalization;
-using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 
 using Vulkan;
-
-using VkBuffer = Vulkan.Buffer;
 
 namespace Renderer;
 
