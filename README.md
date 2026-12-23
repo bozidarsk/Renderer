@@ -46,3 +46,5 @@ The renderer only uses a depth buffer (not stencil), and the value is reversed (
 Properteis that do not change for every object are passed as a uniform buffer at binding 0. Properties (not defined by user) that change for every object are passed as push constants. Everything else (properties set from a material) gets packed into a uniform buffer at binding 1. The type of a material property must be a non-generic value type (otherwise it is ignored), and they all go into the uniform buffer.
 ## Textures
 Textures are passed only for sampling (readonly) as a texture/sampler pair. Each shader stage has a default maximum of 8 texture/sampler pairs. Every pair gets their own binding, starting from 2. This maximum value can be changed by the `VK_MAX_TEXTURES` environment variable.
+## Buffers
+Each shader stage has a default maximum of 8 buffers. Every buffer gets its own binding, starting from 2 + `VK_MAX_TEXTURES`. This maximum value can be changed by the `VK_MAX_BUFFERS` environment variable.
