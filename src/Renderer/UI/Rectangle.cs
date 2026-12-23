@@ -55,7 +55,7 @@ public class Rectangle : UIObject
 			).Result
 		),
 		new MeshRenderer(
-			new Material(
+			Material.Create(
 				shaders: ["Shaders/rectangle.vert.hlsl", "Shaders/rectangle.frag.hlsl"],
 				uniforms: [new("COLOR", typeof(Color), Color.White)]
 			)

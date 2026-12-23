@@ -17,10 +17,10 @@ public class Texture : Asset
 	public ImageUsage Usage { get; }
 	public ImageAspect Aspect { get; }
 
-	internal Image Image { private set; get; }
-	internal ImageView ImageView { private set; get; }
-	internal DeviceMemory ImageMemory { private set; get; }
-	internal Sampler Sampler { private set; get; }
+	internal Image Image { get; }
+	internal ImageView ImageView { get; }
+	internal DeviceMemory ImageMemory { get; }
+	internal Sampler Sampler { get; }
 
 	private static readonly Dictionary<ImageLayout, (Access, PipelineStage)> imageTransitionParameters = new()
 	{
@@ -33,12 +33,12 @@ public class Texture : Asset
 		{ ImageLayout.Undefined, (0, PipelineStage.TopOfPipe) },
 	};
 
-	protected override void Free()
+	public override void Free()
 	{
-		renderer.ToBeDisposed(Sampler);
-		renderer.ToBeDisposed(ImageView);
-		renderer.ToBeDisposed(Image);
-		renderer.ToBeDisposed(ImageMemory);
+		Renderer.ToBeDisposed(Sampler);
+		Renderer.ToBeDisposed(ImageView);
+		Renderer.ToBeDisposed(Image);
+		Renderer.ToBeDisposed(ImageMemory);
 	}
 
 	public async Task CopyToAsync(Buffer destination, ulong? bufferOffset = null, Offset3D? imageOffset = null, Extent3D? imageExtent = null)
@@ -60,7 +60,7 @@ public class Texture : Asset
 			imageExtent: imageExtent ?? new(width: (uint)this.Width, height: (uint)this.Height, depth: (uint)this.Depth)
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyImageToBuffer(this.Image, destination.VkBuffer, ImageLayout.TransferSrcOptimal, region));
+		await Renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyImageToBuffer(this.Image, destination.VkBuffer, ImageLayout.TransferSrcOptimal, region));
 	}
 
 	public async Task TransitionLayout(ImageLayout from, ImageLayout to)
@@ -88,7 +88,7 @@ public class Texture : Asset
 			)
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd =>
+		await Renderer.GraphicsQueueContext.SubmitAsync(cmd =>
 			cmd.PipelineBarrier(
 				srcStage: sourceStage,
 				dstStage: destinationStage,
@@ -100,15 +100,37 @@ public class Texture : Asset
 		);
 	}
 
-	public static Texture Create(int width, int height, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, 1, format, ImageType.TwoDimensional, usage, aspect);
-	public static Texture Create(int width, int height, int depth, Format format, ImageUsage usage, ImageAspect aspect) => new(width, height, depth, format, ImageType.ThreeDimensional, usage, aspect);
+	public static Texture Create(int width, int height, Format format, ImageUsage usage, ImageAspect aspect)
+	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		return new(width, height, 1, format, ImageType.TwoDimensional, usage, aspect);
+	}
+
+	public static Texture Create(int width, int height, int depth, Format format, ImageUsage usage, ImageAspect aspect)
+	{
+		if (width <= 0 || height <= 0 || depth <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		return new(width, height, depth, format, ImageType.ThreeDimensional, usage, aspect);
+	}
 
 	public static async Task<Texture> CreateAsync(int width, int height, uint[] data)
 	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, 1, Format.B8G8R8A8UNorm, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -118,10 +140,19 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, int depth, uint[] data)
 	{
+		if (width <= 0 || height <= 0 || depth <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, depth, Format.B8G8R8A8UNorm, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -131,10 +162,19 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, Color[] data)
 	{
+		if (width <= 0 || height <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, 1, Format.R32G32B32A32SFloat, ImageType.TwoDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -144,10 +184,19 @@ public class Texture : Asset
 
 	public static async Task<Texture> CreateAsync(int width, int height, int depth, Color[] data)
 	{
+		if (width <= 0 || height <= 0 || depth <= 0)
+			throw new ArgumentOutOfRangeException();
+
+		if (data == null)
+			throw new ArgumentNullException();
+
+		if (data.Length == 0)
+			throw new ArgumentException("Data array must not be empty.");
+
 		var texture = new Texture(width, height, depth, Format.R32G32B32A32SFloat, ImageType.ThreeDimensional, ImageUsage.TransferDst | ImageUsage.Sampled, ImageAspect.Color);
 		await texture.TransitionLayout(ImageLayout.Undefined, ImageLayout.TransferDstOptimal);
 
-		using var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
+		var buffer = await Buffer.CreateAsync(data, BufferUsage.TransferSrc);
 
 		await buffer.CopyToAsync(texture);
 		await texture.TransitionLayout(ImageLayout.TransferDstOptimal, ImageLayout.ShaderReadOnlyOptimal);
@@ -159,6 +208,9 @@ public class Texture : Asset
 	{
 		if (filename == null)
 			throw new ArgumentNullException();
+
+		if (!File.Exists(filename))
+			throw new FileNotFoundException($"Texture file '{filename}' does not exist.");
 
 		var extension = Path.GetExtension(filename).ToLower();
 
@@ -172,11 +224,20 @@ public class Texture : Asset
 		}
 	}
 
-	private Texture(int width, int height, int depth, Format format, ImageType type, ImageUsage usage, ImageAspect aspect)
+	internal Texture(
+		int width,
+		int height,
+		int depth,
+		Format format,
+		ImageType type,
+		ImageUsage usage,
+		ImageAspect aspect,
+		Image? image = null,
+		ImageView? imageView = null,
+		DeviceMemory? imageMemory = null,
+		Sampler? sampler = null
+	)
 	{
-		if (width <= 0 || height <= 0 || depth <= 0)
-			throw new ArgumentOutOfRangeException();
-
 		this.Width = width;
 		this.Height = height;
 		this.Depth = depth;
@@ -185,76 +246,104 @@ public class Texture : Asset
 		this.Usage = usage;
 		this.Aspect = aspect;
 
-		using var imageCreateInfo = new ImageCreateInfo(
-			flags: default,
-			imageType: type,
-			format: format,
-			extent: new(width: (uint)this.Width, height: (uint)this.Height, depth: (uint)this.Depth),
-			mipLevels: 1,
-			arrayLayers: 1,
-			samples: 1,
-			tiling: ImageTiling.Optimal,
-			usage: usage,
-			sharingMode: SharingMode.Concurrent,
-			queueFamilyIndices: renderer.QueueFamilyIndices,
-			initialLayout: ImageLayout.Undefined
-		);
+		if (image == null)
+		{
+			using var imageCreateInfo = new ImageCreateInfo(
+				flags: default,
+				imageType: type,
+				format: format,
+				extent: new(width: (uint)this.Width, height: (uint)this.Height, depth: (uint)this.Depth),
+				mipLevels: 1,
+				arrayLayers: 1,
+				samples: 1,
+				tiling: ImageTiling.Optimal,
+				usage: usage,
+				sharingMode: SharingMode.Concurrent,
+				queueFamilyIndices: Renderer.QueueFamilyIndices,
+				initialLayout: ImageLayout.Undefined
+			);
 
-		this.Image = imageCreateInfo.CreateImage(renderer.Device, renderer.Allocator);
+			this.Image = imageCreateInfo.CreateImage(Renderer.Device, Renderer.Allocator);
+		}
+		else
+		{
+			this.Image = image;
+		}
 
-		var mem = this.Image.MemoryRequirements;
-		var imageMemoryAllocateInfo = new MemoryAllocateInfo(
-			allocationSize: mem.Size,
-			memoryTypeIndex: renderer.FindMemoryType(mem.MemoryType, MemoryProperty.DeviceLocal)
-		);
+		if (imageMemory == null)
+		{
+			var mem = this.Image.GetMemoryRequirements();
+			var imageMemoryAllocateInfo = new MemoryAllocateInfo(
+				allocationSize: mem.Size,
+				memoryTypeIndex: Renderer.FindMemoryType(mem.MemoryType, MemoryProperty.DeviceLocal)
+			);
 
-		this.ImageMemory = imageMemoryAllocateInfo.CreateDeviceMemory(renderer.Device, renderer.Allocator);
-		this.ImageMemory.Bind(this.Image);
+			this.ImageMemory = imageMemoryAllocateInfo.CreateDeviceMemory(Renderer.Device, Renderer.Allocator);
+			this.ImageMemory.Bind(this.Image);
+		}
+		else
+		{
+			this.ImageMemory = imageMemory;
+		}
 
-		var imageViewCreateInfo = new ImageViewCreateInfo(
-			flags: default,
-			image: this.Image,
-			viewType: this.Type switch
-			{
-				ImageType.OneDimensional => ImageViewType.OneDimensional,
-				ImageType.TwoDimensional => ImageViewType.TwoDimensional,
-				ImageType.ThreeDimensional => ImageViewType.ThreeDimensional,
-				_ => throw new InvalidOperationException($"Cannot map {nameof(Vulkan.ImageType)}.{this.Type} to {nameof(Vulkan.ImageViewType)}.")
-			},
-			format: format,
-			components: new(r: ComponentSwizzle.Identity, g: ComponentSwizzle.Identity, b: ComponentSwizzle.Identity, a: ComponentSwizzle.Identity),
-			subresourceRange: new(
-				aspect: aspect,
-				baseMipLevel: 0,
-				levelCount: 1,
-				baseArrayLayer: 0,
-				layerCount: 1
-			)
-		);
+		if (imageView == null)
+		{
+			var imageViewCreateInfo = new ImageViewCreateInfo(
+				flags: default,
+				image: this.Image,
+				viewType: this.Type switch
+				{
+					ImageType.OneDimensional => ImageViewType.OneDimensional,
+					ImageType.TwoDimensional => ImageViewType.TwoDimensional,
+					ImageType.ThreeDimensional => ImageViewType.ThreeDimensional,
+					_ => throw new InvalidOperationException($"Cannot map {nameof(Vulkan.ImageType)}.{this.Type} to {nameof(Vulkan.ImageViewType)}.")
+				},
+				format: format,
+				components: new(r: ComponentSwizzle.Identity, g: ComponentSwizzle.Identity, b: ComponentSwizzle.Identity, a: ComponentSwizzle.Identity),
+				subresourceRange: new(
+					aspect: aspect,
+					baseMipLevel: 0,
+					levelCount: 1,
+					baseArrayLayer: 0,
+					layerCount: 1
+				)
+			);
 
-		this.ImageView = imageViewCreateInfo.CreateImageView(renderer.Device, renderer.Allocator);
+			this.ImageView = imageViewCreateInfo.CreateImageView(Renderer.Device, Renderer.Allocator);
+		}
+		else
+		{
+			this.ImageView = imageView;
+		}
 
-		var filter = ((renderer.PhysicalDevice.GetFormatProperties(this.Format).OptimalTilingFeatures & FormatFeatures.SampledImageFilterLinear) != 0) ? Filter.Linear : Filter.Nearest;
+		if (sampler == null)
+		{
+			var filter = ((Renderer.PhysicalDevice.GetFormatProperties(this.Format).OptimalTilingFeatures & FormatFeatures.SampledImageFilterLinear) != 0) ? Filter.Linear : Filter.Nearest;
 
-		var samplerCreateInfo = new SamplerCreateInfo(
-			flags: default,
-			magFilter: filter,
-			minFilter: filter,
-			mipmapMode: SamplerMipmapMode.Linear,
-			addressModeU: SamplerAddressMode.Repeat,
-			addressModeV: SamplerAddressMode.Repeat,
-			addressModeW: SamplerAddressMode.Repeat,
-			mipLodBias: 0f,
-			anisotropyEnable: false,
-			maxAnisotropy: 1f,
-			compareEnable: false,
-			compareOp: CompareOp.Always,
-			minLod: 0f,
-			maxLod: 0f,
-			borderColor: BorderColor.FloatOpaqueBlack,
-			unnormalizedCoordinates: false
-		);
+			var samplerCreateInfo = new SamplerCreateInfo(
+				flags: default,
+				magFilter: filter,
+				minFilter: filter,
+				mipmapMode: SamplerMipmapMode.Linear,
+				addressModeU: SamplerAddressMode.Repeat,
+				addressModeV: SamplerAddressMode.Repeat,
+				addressModeW: SamplerAddressMode.Repeat,
+				mipLodBias: 0f,
+				anisotropyEnable: false,
+				maxAnisotropy: 1f,
+				compareEnable: false,
+				compareOp: CompareOp.Always,
+				minLod: 0f,
+				maxLod: 0f,
+				borderColor: BorderColor.FloatOpaqueBlack,
+				unnormalizedCoordinates: false
+			);
 
-		this.Sampler = samplerCreateInfo.CreateSampler(renderer.Device, renderer.Allocator);
+			this.Sampler = samplerCreateInfo.CreateSampler(Renderer.Device, Renderer.Allocator);
+		}
+		else
+		{
+			this.Sampler = sampler;
+	 	}
 	}
 }

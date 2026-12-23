@@ -18,13 +18,13 @@ public class Buffer : Asset
 	internal Vulkan.Buffer VkBuffer { get; }
 	internal DeviceMemory Memory { get; }
 
-	protected override void Free()
+	public override void Free()
 	{
 		if (mapped)
 			Memory.Unmap();
 
-		renderer.ToBeDisposed(VkBuffer);
-		renderer.ToBeDisposed(Memory);
+		Renderer.ToBeDisposed(VkBuffer);
+		Renderer.ToBeDisposed(Memory);
 	}
 
 	public async Task CopyToAsync(Buffer destination, ulong? sourceOffset = null, ulong? destinationOffset = null, ulong? size = null)
@@ -38,7 +38,7 @@ public class Buffer : Asset
 			size: size ?? this.Size
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBuffer(this.VkBuffer, destination.VkBuffer, region));
+		await Renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBuffer(this.VkBuffer, destination.VkBuffer, region));
 	}
 
 	public async Task CopyToAsync(Texture destination, ulong? bufferOffset = null, Offset3D? imageOffset = null, Extent3D? imageExtent = null)
@@ -60,7 +60,7 @@ public class Buffer : Asset
 			imageExtent: imageExtent ?? new(width: (uint)destination.Width, height: (uint)destination.Height, depth: (uint)destination.Depth)
 		);
 
-		await renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBufferToImage(this.VkBuffer, destination.Image, ImageLayout.TransferDstOptimal, region));
+		await Renderer.TransferQueueContext.SubmitAsync(cmd => cmd.CopyBufferToImage(this.VkBuffer, destination.Image, ImageLayout.TransferDstOptimal, region));
 	}
 
 	public unsafe Span<T> Map<T>() where T : struct
@@ -86,16 +86,25 @@ public class Buffer : Asset
 		mapped = false;
 	}
 
-	public static Buffer Create(ulong size, BufferUsage usage, MemoryProperty memoryProperty) => new(size, usage, memoryProperty);
+	public static Buffer Create(ulong size, BufferUsage usage, MemoryProperty memoryProperty)
+	{
+		if (size == 0)
+			throw new ArgumentException("Cannot create a zero-sized buffer.");
+
+		return new(size, usage, memoryProperty);
+	}
 
 	public static async Task<Buffer> CreateAsync<T>(T[] data, BufferUsage usage) where T : struct
 	{
 		if (data == null)
 			throw new ArgumentNullException();
 
+		if (data.Length == 0)
+			throw new ArgumentException("Cannot create a zero-sized buffer.");
+
 		DeviceSize size = (ulong)Marshal.SizeOf(typeof(T)) * (ulong)data.LongLength;
 
-		using var hostBuffer = new Buffer(size, BufferUsage.TransferSrc, MemoryProperty.HostVisible | MemoryProperty.HostCoherent);
+		var hostBuffer = new Buffer(size, BufferUsage.TransferSrc, MemoryProperty.HostVisible | MemoryProperty.HostCoherent);
 
 		var map = hostBuffer.Map<T>();
 		data.CopyTo(map);
@@ -103,41 +112,55 @@ public class Buffer : Asset
 
 		var deviceBuffer = new Buffer(size, BufferUsage.TransferDst | usage, MemoryProperty.DeviceLocal);
 
-		if (hostBuffer.renderer != deviceBuffer.renderer)
-			throw new InvalidOperationException();
-
 		await hostBuffer.CopyToAsync(deviceBuffer);
 
 		return deviceBuffer;
 	}
 
-	private Buffer(ulong size, BufferUsage usage, MemoryProperty memoryProperty)
+	internal Buffer(
+		ulong size,
+		BufferUsage usage,
+		MemoryProperty memoryProperty,
+		Vulkan.Buffer? buffer = null,
+		DeviceMemory? memory = null
+	)
 	{
-		if (size == 0)
-			throw new ArgumentOutOfRangeException(nameof(size), "Cannot create a zero-sized buffer.");
-
 		this.Size = size;
 		this.Usage = usage;
 		this.MemoryProperty = memoryProperty;
 
-		using var createInfo = new BufferCreateInfo(
-			flags: default,
-			size: size,
-			usage: usage,
-			sharingMode: SharingMode.Concurrent,
-			queueFamilyIndices: renderer.QueueFamilyIndices
-		);
+		if (buffer == null)
+		{
+			using var createInfo = new BufferCreateInfo(
+				flags: default,
+				size: size,
+				usage: usage,
+				sharingMode: SharingMode.Concurrent,
+				queueFamilyIndices: Renderer.QueueFamilyIndices
+			);
 
-		this.VkBuffer = createInfo.CreateBuffer(renderer.Device, renderer.Allocator);
+			this.VkBuffer = createInfo.CreateBuffer(Renderer.Device, Renderer.Allocator);
+		}
+		else
+		{
+			this.VkBuffer = buffer;
+		}
 
-		var memoryRequirements = this.VkBuffer.MemoryRequirements;
+		if (memory == null)
+		{
+			var memoryRequirements = this.VkBuffer.GetMemoryRequirements();
 
-		var allocateInfo = new MemoryAllocateInfo(
-			allocationSize: memoryRequirements.Size,
-			memoryTypeIndex: renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
-		);
+			var allocateInfo = new MemoryAllocateInfo(
+				allocationSize: memoryRequirements.Size,
+				memoryTypeIndex: Renderer.FindMemoryType(memoryRequirements.MemoryType, memoryProperty)
+			);
 
-		this.Memory = allocateInfo.CreateDeviceMemory(renderer.Device, renderer.Allocator);
-		this.Memory.Bind(this.VkBuffer);
+			this.Memory = allocateInfo.CreateDeviceMemory(Renderer.Device, Renderer.Allocator);
+			this.Memory.Bind(this.VkBuffer);
+		}
+		else
+		{
+			this.Memory = memory;
+	 	}
 	}
 }
